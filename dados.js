@@ -1,0 +1,247 @@
+// =====================================================================
+//  EDITE AQUI — todo o conteúdo do portfólio vem deste arquivo.
+//  Itens marcados com "TODO" precisam ser trocados pelos seus dados.
+// =====================================================================
+
+const DADOS = {
+  nome: "Ana Paula Mourão Greghi",
+  cargo: "Desenvolvedora Full Stack",
+  resumo:
+    "Engenheira de Software formada pela UTFPR. Construo APIs e interfaces web responsivas " +
+    "com C#/.NET, JavaScript e PHP, do back-end à tela que o usuário vê.",
+  foto: "", // opcional: "assets/foto.jpg" (quadrada, ~400x400). Vazio = mostra as iniciais.
+  curriculo: "", // opcional: "assets/curriculo.pdf"
+
+  sobre: [
+    "Sou desenvolvedora full stack, formada em Engenharia de Software pela UTFPR (2023). " +
+      "Gosto de trabalhar nas duas pontas do sistema: desenhar APIs bem estruturadas e " +
+      "construir interfaces responsivas, claras e fáceis de usar.",
+    "Na Londrina S/A, projetei e implementei APIs de integração entre front-end e back-end e " +
+      "desenvolvi interfaces com C#, HTML, CSS e JavaScript. Também tenho experiência com " +
+      "desenvolvimento mobile, metodologias ágeis e testes de software, em ambientes Windows e Linux.",
+    "No TCC, desenvolvi uma aplicação web para a UTFPR em PHP com Laravel, explorando Realidade " +
+      "Virtual e Inteligência Artificial. Na graduação, participei da liderança de diretórios " +
+      "estudantis, o que fortaleceu minha organização e comunicação em equipe.",
+  ],
+
+  habilidades: {
+    "Front-end": ["HTML", "CSS", "JavaScript", "Design responsivo"],
+    "Back-end": ["C#", ".NET", "Blazor", "PHP", "Laravel", "APIs REST"],
+    "Práticas": ["Metodologias ágeis", "Testes de software", "Desenvolvimento mobile"],
+    "Ferramentas": ["Git", "GitHub", "Windows", "Linux"],
+  },
+
+  // Coloque de 3 a 6 projetos. Os melhores primeiro.
+  projetos: [
+    {
+      titulo: "Acolher · Clínica de Psicologia",
+      descricao:
+        "Site one page para uma clínica de psicologia fictícia, com agendamento online em etapas: " +
+        "horários calculados pelo expediente de cada profissional, feriados nacionais (inclusive os móveis), " +
+        "antecedência mínima, validação de formulário e consentimento LGPD. Regras cobertas por testes " +
+        "automatizados e publicação contínua via GitHub Actions.",
+      tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "xUnit", "CSS", "GitHub Actions"],
+      demo: "https://anagreghi.github.io/clinica-psicologia/",
+      codigo: "https://github.com/anagreghi/clinica-psicologia",
+      imagem: "assets/clinica-psicologia.jpg",
+    },
+    {
+      titulo: "Acolher · API de agendamento",
+      descricao:
+        "API REST que é o back-end de agendamento da clínica: disponibilidade de horários, criação, consulta " +
+        "e cancelamento de sessões. Banco com EF Core e migrations, proteção contra reserva dupla (inclusive " +
+        "concorrente), código de acesso guardado como hash, erros em Problem Details, rate limiting, " +
+        "documentação OpenAPI e testes de integração.",
+      tecnologias: ["C#", "ASP.NET Core", "EF Core", "SQLite", "OpenAPI", "xUnit", "Docker"],
+      demo: "", // TODO: endereço do Render quando a API for publicada (ex.: https://acolher-api.onrender.com/docs)
+      codigo: "https://github.com/anagreghi/clinica-api",
+      imagem: "assets/clinica-api.jpg",
+    },
+    {
+      titulo: "Novelo · E-commerce de fios",
+      descricao:
+        "Loja virtual fictícia de fios para tricô e crochê: catálogo com busca sem acento, filtros por " +
+        "categoria, fibra, espessura e preço, ordenação, página de produto com variações de cor e tamanho, " +
+        "calculadora de novelos por projeto, carrinho salvo no navegador com cupom e frete por CEP, e " +
+        "checkout em etapas até a confirmação do pedido.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "<dialog>", "SVG"],
+      demo: "projetos/loja/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/loja",
+      imagem: "assets/loja.jpg",
+    },
+    {
+      titulo: "Ateliê Cedro · Configurador de violão",
+      descricao:
+        "Site de uma luthieria fictícia com configurador de produto: o visitante escolhe modelo, madeiras, " +
+        "roseta e acabamento, e o violão desenhado em SVG, o preço e o prazo mudam na hora. Inclui etapas " +
+        "da construção em gráfico de barras e fila de encomendas por trimestre.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
+      demo: "projetos/luthier/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/luthier",
+      imagem: "assets/luthier.jpg",
+    },
+    {
+      titulo: "Prensa · Personalizador de impressão",
+      descricao:
+        "Oficina fictícia de letterpress em que o visitante digita o próprio texto e escolhe tipos, tinta e " +
+        "papel, vendo a prova impressa e os tipos espelhados no componedor. Tem calculadora de orçamento por " +
+        "tiragem e número de cores e agenda de oficinas com as próximas datas calculadas.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "Container queries"],
+      demo: "projetos/tipografia/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/tipografia",
+      imagem: "assets/tipografia.jpg",
+    },
+    {
+      titulo: "Guaraipo · Loja de mel nativo",
+      descricao:
+        "Loja fictícia de mel de abelhas sem ferrão: prateleira ilustrada e navegável por teclado, perfil de " +
+        "sabor de cada mel, sacola em modal com quantidades e total, calendário de colheita e corte " +
+        "ilustrado de uma caixa de abelhas.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "<dialog>"],
+      demo: "projetos/meliponario/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/meliponario",
+      imagem: "assets/meliponario.jpg",
+    },
+    {
+      titulo: "Lá 440 · Agendamento de afinador",
+      descricao:
+        "Agendamento online para um afinador de pianos fictício: calendário mensal com dias e horários " +
+        "livres, taxa de deslocamento por região e resumo do pedido. O teclado do topo toca as notas com " +
+        "Web Audio API.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "Web Audio API"],
+      demo: "projetos/piano/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/piano",
+      imagem: "assets/piano.jpg",
+    },
+    {
+      titulo: "Oficina Ladrilho · Galeria de antes e depois",
+      descricao:
+        "Portfólio de obras de uma oficina fictícia de restauro: comparador de antes e depois arrastável e " +
+        "acessível por teclado, pisos gerados com padrões SVG, galeria filtrável e obra ampliada em modal " +
+        "com navegação.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "clip-path"],
+      demo: "projetos/ladrilho/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/ladrilho",
+      imagem: "assets/ladrilho.jpg",
+    },
+    {
+      titulo: "Micélio · Revista de cultivo",
+      descricao:
+        "Revista online fictícia sobre cultivo de cogumelos: busca sem acento com destaque nos resultados, " +
+        "filtro por assunto, lista para ler depois salva no navegador e página de cada artigo com rota " +
+        "própria e tempo de leitura.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Hash routing"],
+      demo: "projetos/cogumelos/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/cogumelos",
+      imagem: "assets/cogumelos.jpg",
+    },
+    {
+      titulo: "Ponteio · Site de festival",
+      descricao:
+        "Festival fictício de viola caipira com contagem regressiva, programação em grade por palco e " +
+        "horário, agenda pessoal salva no navegador com aviso de shows no mesmo horário e venda de " +
+        "ingressos com quantidades e total.",
+      tecnologias: ["HTML", "CSS Grid", "JavaScript", "localStorage", "SVG"],
+      demo: "projetos/festival/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/festival",
+      imagem: "assets/festival.jpg",
+    },
+    {
+      titulo: "Folha Alta · Quiz de plantas",
+      descricao:
+        "Quiz de recomendação para uma loja fictícia de plantas: quatro perguntas em etapas, pontuação de " +
+        "compatibilidade em porcentagem e alerta das espécies tóxicas para gatos e cães. A ilustração da " +
+        "janela muda conforme as respostas.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
+      demo: "projetos/plantas/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/plantas",
+      imagem: "assets/plantas.jpg",
+    },
+    {
+      titulo: "Ponteiro · Área do cliente",
+      descricao:
+        "Portal de uma relojoaria fictícia: consulta da ordem de serviço por código, linha do tempo do " +
+        "conserto, aprovação do orçamento item a item com total recalculado e gráfico do teste de precisão " +
+        "do relógio.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
+      demo: "projetos/relojoaria/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/relojoaria",
+      imagem: "assets/relojoaria.jpg",
+    },
+    {
+      titulo: "OWASP Top 10 em C#",
+      descricao:
+        "Guia de segurança em aplicações web: para cada item do OWASP Top 10, um exemplo de código " +
+        "vulnerável em C#, a versão corrigida e a explicação do risco, de controle de acesso e injeção a SSRF.",
+      tecnologias: ["C#", "ASP.NET", "Segurança", "OWASP"],
+      demo: "",
+      codigo: "https://github.com/anagreghi/OWASP2023",
+      imagem: "",
+    },
+    {
+      titulo: "Gestão de alunos com CQRS",
+      descricao:
+        "API e cliente desktop para matrícula, transferência e cancelamento de alunos, separando comandos e " +
+        "consultas (CQRS), com decorators de auditoria e de nova tentativa no banco e base própria para leitura.",
+      tecnologias: ["C#", "ASP.NET Core", "CQRS", "NHibernate", "Dapper", "WPF", "SQL Server"],
+      demo: "",
+      codigo: "https://github.com/anagreghi/StudentManagementCQRS",
+      imagem: "",
+    },
+    {
+      titulo: "Refatoração de modelo de domínio anêmico",
+      descricao:
+        "API de uma locadora de filmes online refatorada passo a passo de um modelo anêmico para um domínio " +
+        "rico: Value Objects, regras de negócio movidas dos serviços para as entidades e camada de aplicação organizada.",
+      tecnologias: ["C#", "ASP.NET Core", "DDD", "NHibernate"],
+      demo: "",
+      codigo: "https://github.com/anagreghi/AnemicDomainModel",
+      imagem: "",
+    },
+    {
+      titulo: "BankSolution",
+      descricao: "Resolução de teste técnico para vaga de desenvolvedor C#.",
+      tecnologias: ["C#"],
+      demo: "",
+      codigo: "https://github.com/anagreghi/BankSolution",
+      imagem: "",
+    },
+    {
+      titulo: "Este portfólio",
+      descricao:
+        "Site pessoal estático e responsivo, com tema claro/escuro e conteúdo separado do código " +
+        "(tudo vem de um único arquivo de dados). Feito sem frameworks.",
+      tecnologias: ["HTML", "CSS", "JavaScript"],
+      demo: "https://anagreghi.github.io",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io",
+      imagem: "",
+    },
+  ],
+
+  // Experiência profissional e formação, da mais recente para a mais antiga.
+  experiencia: [
+    {
+      periodo: "Concluído em 2023",
+      cargo: "Bacharelado em Engenharia de Software",
+      empresa: "UTFPR",
+      descricao:
+        "TCC: aplicação web para a UTFPR em PHP/Laravel, explorando Realidade Virtual e Inteligência " +
+        "Artificial. Liderança em diretórios estudantis durante a graduação.",
+    },
+    {
+      periodo: "2019 — 2020",
+      cargo: "Desenvolvedora Full Stack",
+      empresa: "Londrina S/A",
+      descricao:
+        "Design e implementação de APIs para integrar front-end e back-end. Desenvolvimento de " +
+        "interfaces responsivas com C#, HTML, CSS e JavaScript.",
+    },
+  ],
+
+  contato: {
+    email: "greghiapm@gmail.com",
+    telefone: "(14) 99804-3007", // vira botão de WhatsApp e link para ligar; vazio = não aparece
+    github: "https://github.com/anagreghi",
+    linkedin: "", // TODO: https://www.linkedin.com/in/SEU-PERFIL
+  },
+};
