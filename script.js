@@ -104,12 +104,11 @@ function interacoes() {
   });
 
   // animação ao rolar
-  document.querySelectorAll(".secao").forEach((s) => s.classList.add("revelar"));
   const obs = new IntersectionObserver(
     (entradas) => entradas.forEach((en) => {
       if (en.isIntersecting) { en.target.classList.add("visivel"); obs.unobserve(en.target); }
     }),
-    { threshold: 0.12 }
+    { threshold: 0, rootMargin: "0px 0px -8% 0px" }
   );
   document.querySelectorAll(".revelar").forEach((e) => obs.observe(e));
 }
