@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ateliê Cedro luthieria</title>
+<meta name="claude:search" content="Site de um ateliê de luthieria que constrói violões sob encomenda. O visitante escolhe modelo, madeira do tampo, do fundo, roseta e acabamento, e o desenho do violão, o preço e o prazo mudam na hora. Mostra as etapas de construção em semanas, serviços de regulagem e a fila de encomendas. Configurador de produto, site de artesão, projeto de portfólio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a0b10);--ink:light-dark(#2a0d15,#f5e6e9);--soft:light-dark(#6e4a53,#c7a7af);
+--wine:light-dark(#5b1526,#33101a);--on:#f8ebd4;--acc:#f2c86b;--card:light-dark(#fbf3f4,#26121a);--line:light-dark(#ead4d9,#3d1e28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,4.6vw,54px)}
+h2{font-size:clamp(32px,3.8vw,46px);margin-bottom:12px}
+h3{font-size:22px}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;max-width:62ch;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--wine);color:var(--on);padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font:24px "Young Serif",Georgia,serif;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+nav a:not(.logo){text-decoration:none;font-weight:600;padding:10px 2px}
+nav a:not(.logo):hover{color:var(--acc)}
+header{background:var(--wine);color:var(--on)}
+header .lead{color:#e3c6cc}
+.cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);margin-top:32px;align-items:center}
+#gtr{width:100%;max-height:78vh;display:block}
+.panel{display:grid;gap:18px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-weight:700;margin-bottom:8px;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid #8a4352;background:transparent;color:var(--on);font:500 15px Figtree,sans-serif;cursor:pointer;display:flex;gap:8px;align-items:center;text-align:left}
+.opts button[aria-pressed=true]{background:var(--on);color:#3a0c18;border-color:var(--on)}
+.opts button small{opacity:.75;font-size:13px}
+.sw{width:18px;height:18px;border-radius:5px;flex:none;border:1px solid #0003}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.total{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;border-top:1px solid #8a4352;padding-top:18px}
+.total b{font:clamp(32px,4vw,44px) "Young Serif",Georgia,serif;color:var(--acc)}
+.total span{font-size:15px;color:#e3c6cc}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--acc);color:#3a0c18}
+.steps{display:grid;gap:12px;margin-top:28px}
+.row{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr);gap:16px;align-items:center}
+.row small{display:block;color:var(--soft);font-size:14px}
+.track{position:relative;height:30px;background:var(--card);border-radius:8px}
+.seg{position:absolute;inset-block:0;background:var(--wine);color:var(--on);border-radius:8px;font-size:13px;font-weight:600;display:flex;align-items:center;padding-inline:8px;white-space:nowrap;overflow:hidden}
+:root .seg{background:light-dark(#5b1526,#8a3346)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-left:calc(min(16em,40%) + 16px);margin-top:6px}
+.alt{background:var(--card)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.svc div{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:8px;align-content:start}
+.svc p{margin:0;color:var(--soft);font-size:15px}
+.svc b{font:22px "Young Serif",Georgia,serif;color:light-dark(#5b1526,#f2c86b)}
+.queue{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.queue div{border-radius:16px;padding:16px;border:1.5px solid var(--line)}
+.queue .busy{background:var(--card);color:var(--soft)}
+.queue .free{border-color:light-dark(#5b1526,#f2c86b);border-width:2px}
+.queue b{display:block;font:22px "Young Serif",Georgia,serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+form{display:grid;gap:14px;background:var(--card);border-radius:22px;padding:clamp(18px,3vw,30px)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+#resumo{font-size:15px;background:var(--bg);border-radius:12px;padding:12px 14px;border:1px dashed var(--line)}
+#ok{display:none;font-size:15px}#ok.on{display:block}
+footer{background:var(--wine);color:var(--on)}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer small{font-size:14px;color:#e3c6cc}
+@media(max-width:820px){.cfg,.two{grid-template-columns:minmax(0,1fr)}#gtr{max-height:60vh}.row{grid-template-columns:minmax(0,1fr)}.axis{margin-left:0}nav .links{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#topo"><svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M11 2C6 2 4 5 4 8c0 3 2 4 2 5s-5 3-5 8c0 5 5 7 10 7s10-2 10-7c0-5-5-7-5-8s2-2 2-5c0-3-2-6-7-6z" fill="currentColor"/><circle cx="11" cy="11" r="2.6" fill="var(--wine)"/></svg>Ateliê Cedro</a>
+  <span class="links"><a href="#processo">Como construímos</a> <a href="#servicos">Serviços</a> <a href="#fila">Fila</a></span>
+  <a class="btn" href="#fila">Reservar vaga</a>
+</div></nav>
+
+<header id="topo" class="band"><div class="in">
+  <h1>Monte o seu violão, madeira por madeira</h1>
+  <p class="lead">Cada instrumento é construído à mão, um de cada vez, em Curitiba. Escolha as madeiras e veja o desenho, o preço e o prazo mudarem.</p>
+  <div class="cfg">
+    <svg id="gtr" viewBox="0 0 400 770" role="img" aria-label="Desenho do violão configurado"></svg>
+    <div class="panel" id="panel"></div>
+  </div>
+</div></header>
+
+<section id="processo" class="band"><div class="in">
+  <h2>Catorze semanas de bancada</h2>
+  <p class="lead">As madeiras já chegam secas há pelo menos cinco anos. A partir daí, cada etapa espera a anterior assentar; não há como apressar cola, curvatura ou goma-laca.</p>
+  <div class="steps" id="steps"></div>
+  <div class="axis" aria-hidden="true"><span>sem. 0</span><span>4</span><span>8</span><span>12</span><span>14</span></div>
+</div></section>
+
+<section id="servicos" class="band alt"><div class="in">
+  <h2>Também cuidamos do instrumento que você já tem</h2>
+  <p class="lead">Atendimento com hora marcada. O orçamento sai depois de o instrumento passar pela bancada.</p>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section id="fila" class="band"><div class="in">
+  <h2>Fila de construção</h2>
+  <p class="lead">São quatro instrumentos por trimestre. A reserva garante a vaga e as madeiras; o sinal é de 30% e o restante, na entrega.</p>
+  <div class="queue" id="queue"></div>
+  <div class="two" style="margin-top:40px">
+    <div>
+      <h3>Reservar a próxima vaga livre</h3>
+      <p class="lead">A configuração escolhida lá em cima vem junto. Ela ainda pode mudar na primeira conversa, quando você toca os modelos da oficina.</p>
+    </div>
+    <form id="f">
+      <div id="resumo"></div>
+      <label for="nome">Nome<input id="nome" required autocomplete="name"></label>
+      <label for="mail">E-mail<input id="mail" type="email" required autocomplete="email"></label>
+      <label for="obs">O que você toca, e onde?<textarea id="obs" rows="3" placeholder="Choro em roda, estúdio, palco…"></textarea></label>
+      <button class="btn" type="submit">Reservar</button>
+      <p id="ok" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <span class="logo">Ateliê Cedro</span>
+  <small>Ateliê fictício, criado como projeto de portfólio. Preços, prazos e fila são exemplos.</small>
+</div></footer>
+
+<script>
+{
+const G={
+  modelo:{t:'Modelo',o:[{id:'cl',n:'Clássico, nylon',p:6800,w:0},{id:'sete',n:'Sete cordas',p:8900,w:2},{id:'folk',n:'Folk, aço',p:7400,w:1}]},
+  tampo:{t:'Tampo',o:[{id:'abeto',n:'Abeto alemão',c:'#efd59c',p:0},{id:'cedro',n:'Cedro canadense',c:'#c98a52',p:0}]},
+  fundo:{t:'Laterais e fundo',o:[{id:'pf',n:'Pau-ferro',c:'#4e2a18',p:0},{id:'imb',n:'Imbuia',c:'#6b4a2c',p:600},{id:'mog',n:'Mogno africano',c:'#8a3d22',p:400}]},
+  roseta:{t:'Roseta',o:[{id:'mos',n:'Mosaico de madeiras',p:0},{id:'mad',n:'Madrepérola',p:350},{id:'lisa',n:'Filetes simples',p:-200}]},
+  acab:{t:'Acabamento',o:[{id:'goma',n:'Goma-laca à boneca',p:900,w:3},{id:'nitro',n:'Nitrocelulose',p:0,w:0}]},
+};
+const st={modelo:'cl',tampo:'abeto',fundo:'pf',roseta:'mos',acab:'goma'};
+const pick=k=>G[k].o.find(o=>o.id===st[k]);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const sinal=p=>p>0?'+'+brl(p):p<0?'−'+brl(-p):'';
+const panel=document.getElementById('panel'),svg=document.getElementById('gtr');
+
+const body='M200 330C140 330 95 360 95 420C95 470 125 485 125 505C125 525 60 550 60 610C60 690 130 727 200 727C270 727 340 690 340 610C340 550 275 525 275 505C275 485 305 470 305 420C305 360 260 330 200 330Z';
+const roset=r=>{
+  if(r==='lisa')return'<circle cx="200" cy="445" r="50" fill="none" stroke="#3a2016" stroke-width="2"/><circle cx="200" cy="445" r="55" fill="none" stroke="#3a2016" stroke-width="2"/>';
+  if(r==='mad')return'<circle cx="200" cy="445" r="53" fill="none" stroke="#dfe9ee" stroke-width="10"/><circle cx="200" cy="445" r="53" fill="none" stroke="#9fc3d4" stroke-width="4" stroke-dasharray="3 5"/>';
+  return'<circle cx="200" cy="445" r="53" fill="none" stroke="#3a2016" stroke-width="12"/><circle cx="200" cy="445" r="53" fill="none" stroke="#e0b35f" stroke-width="8" stroke-dasharray="4 4"/><circle cx="200" cy="445" r="53" fill="none" stroke="#8a3d22" stroke-width="3" stroke-dasharray="2 6"/>';
+};
+const draw=()=>{
+  const m=st.modelo,top=pick('tampo').c,fun=pick('fundo').c,nc=m==='sete'?7:6,folk=m==='folk';
+  const fy=[0,1,2,3,4,5,6,7,8,9,10,11,12].map(i=>92+248*(1-2**(-i/12))*1.9).filter(y=>y<338);
+  const sx=i=>200+(i-(nc-1)/2)*(folk?6:5.6);
+  const ex=i=>200+(i-(nc-1)/2)*(folk?7.6:7.2);
+  svg.innerHTML=`<defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+  <linearGradient id="nk" x1="0" x2="1"><stop offset="0" stop-color="#3a2016"/><stop offset="1" stop-color="#1c0e08"/></linearGradient></defs>
+  <ellipse cx="216" cy="742" rx="150" ry="16" fill="#000" opacity=".3"/>
+  <path d="${body}" fill="${fun}" transform="translate(7 9)"/>
+  <path d="${body}" fill="${top}" stroke="${fun}" stroke-width="9"/>
+  <path d="${body}" fill="none" stroke="#f8ebd4" stroke-width="2" opacity=".7"/>
+  <path d="${body}" fill="url(#gl)"/>
+  ${folk?'<path d="M240 470q36 30 44 90q-30-30-54-40z" fill="#1c0e08" opacity=".85"/>':''}
+  ${roset(st.roseta)}
+  <circle cx="200" cy="445" r="42" fill="#140906"/>
+  <path d="M168 425a40 40 0 0 1 50-20" stroke="#000" stroke-width="6" fill="none" opacity=".4"/>
+  <rect x="${200-(folk?22:20)}" y="70" width="${folk?44:40}" height="328" rx="3" fill="url(#nk)"/>
+  ${fy.map(y=>`<line x1="${folk?178:180}" x2="${folk?222:220}" y1="${y}" y2="${y}" stroke="#d9d4cc" stroke-width="2"/>`).join('')}
+  ${folk?[1,2,3].map(i=>`<circle cx="200" cy="${(fy[i*2]+fy[i*2+1])/2}" r="3" fill="#efe8dc"/>`).join(''):''}
+  <path d="M166 14h68l-4 76h-60z" fill="${fun}"/>
+  ${folk?'':'<rect x="182" y="26" width="10" height="52" rx="4" fill="#140906"/><rect x="208" y="26" width="10" height="52" rx="4" fill="#140906"/>'}
+  ${[0,1,2].map(i=>`<circle cx="160" cy="${32+i*20}" r="7" fill="#d9c9a0"/><circle cx="240" cy="${32+i*20}" r="7" fill="#d9c9a0"/>`).join('')}
+  ${nc===7?'<circle cx="160" cy="92" r="7" fill="#d9c9a0"/>':''}
+  <rect x="${folk?160:150}" y="${folk?600:603}" width="${folk?80:100}" height="20" rx="${folk?10:4}" fill="#24120a"/>
+  <rect x="${folk?168:156}" y="${folk?604:606}" width="${folk?64:88}" height="4" rx="2" fill="#f4eee2"/>
+  ${Array.from({length:nc},(_,i)=>`<line x1="${sx(i)}" y1="88" x2="${ex(i)}" y2="610" stroke="${folk?'#cfd3d6':i<3?'#f1ece2':'#c9a46a'}" stroke-width="${1+i*.28}"/>`).join('')}
+  <rect x="${200-(folk?22:20)}" y="86" width="${folk?44:40}" height="5" fill="#f4eee2"/>`;
+};
+const render=()=>{
+  const ks=Object.keys(G),tot=ks.reduce((s,k)=>s+pick(k).p,0),sem=14+ks.reduce((s,k)=>s+(pick(k).w||0),0);
+  panel.innerHTML=ks.map(k=>`<fieldset><legend>${G[k].t}</legend><div class="opts">${G[k].o.map(o=>`<button type="button" data-k="${k}" data-id="${o.id}" aria-pressed="${st[k]===o.id}">${o.c?`<span class="sw" style="background:${o.c}"></span>`:''}<span>${o.n}${k!=='modelo'&&o.p?` <small>${sinal(o.p)}</small>`:''}</span></button>`).join('')}</div></fieldset>`).join('')+
+  `<div class="total"><b>${brl(tot)}</b><span>${sem} semanas de construção</span><a class="btn" href="#fila">Reservar com esta configuração</a></div>`;
+  draw();
+  document.getElementById('resumo').textContent=ks.map(k=>pick(k).n).join(' · ')+` — ${brl(tot)}, ${sem} semanas`;
+};
+panel.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;st[b.dataset.k]=b.dataset.id;render();panel.querySelector(`[data-k="${b.dataset.k}"][data-id="${b.dataset.id}"]`).focus()});
+render();
+
+const et=[
+  ['Seleção e casamento das tábuas','Tampo e fundo abertos em livro',0,1],
+  ['Leque harmônico do tampo','As travessas que definem a voz',1,2],
+  ['Laterais curvadas a quente','Ferro de dobrar e molde',2,1],
+  ['Montagem da caixa','Cola animal, uma junta por dia',3,3],
+  ['Braço, escala e trastes','Ébano, raio e nivelamento',6,2],
+  ['Acabamento','Dezenas de camadas finas',8,5],
+  ['Regulagem e primeiras horas','Ação, oitavas e cordas assentadas',13,1],
+];
+document.getElementById('steps').innerHTML=et.map(e=>`<div class="row"><div><b>${e[0]}</b><small>${e[1]}</small></div><div class="track"><div class="seg" style="left:${e[2]/14*100}%;width:${e[3]/14*100}%">${e[3]>1?e[3]+' sem.':''}</div></div></div>`).join('');
+
+const sv=[
+  ['Regulagem completa','Altura de cordas, tensor, oitavas e limpeza. Pronto em três dias.','a partir de R$ 220'],
+  ['Troca de trastes','Retirada, nivelamento da escala e trastes novos em alpaca ou inox.','a partir de R$ 780'],
+  ['Colagem de cavalete','Cavalete descolando ou tampo estufado atrás dele.','a partir de R$ 450'],
+  ['Restauro','Trincas, tampo afundado, acabamento antigo. Orçamento após avaliação.','sob avaliação'],
+];
+document.getElementById('svc').innerHTML=sv.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p><b>${s[2]}</b></div>`).join('');
+
+const meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const hoje=new Date();let tri=Math.floor(hoje.getMonth()/3),ano=hoje.getFullYear();
+const ocup=[4,4,3,1,0];
+document.getElementById('queue').innerHTML=ocup.map((o,i)=>{
+  const t=(tri+i)%4,a=ano+Math.floor((tri+i)/4),livre=4-o;
+  return`<div class="${livre?'free':'busy'}"><b>${meses[t*3]}–${meses[t*3+2]} ${a}</b>${livre?`${livre} ${livre>1?'vagas livres':'vaga livre'}`:'Fila completa'}</div>`;
+}).join('');
+
+const ok=document.getElementById('ok');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();ok.textContent='Reserva registrada só nesta demonstração: o site é fictício e nada foi enviado.';ok.classList.add('on')});
+}
+</script>
+</body>
+</html>

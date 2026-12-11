@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meliponário Guaraipo</title>
+<meta name="claude:search" content="Site de um meliponário que vende mel de abelhas nativas sem ferrão, como jataí, mandaçaia e guaraipo. O visitante escolhe potes numa prateleira ilustrada, compara doçura, acidez e aroma de cada mel, monta uma sacola e vê o corte de uma caixa de abelhas com os potes de cerume. Tem calendário de colheita e plano de adoção de colmeia. Loja de produtor, site de mel artesanal, projeto de portfólio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1d13);--ink:light-dark(#16301d,#eef6ea);--soft:light-dark(#4f6a55,#a9c2ad);
+--mata:light-dark(#1e4d2b,#132f1b);--on:#f3f8ef;--mel:#f2b01e;--flor:#e8578f;--card:light-dark(#fff6df,#1a2c1e);--line:light-dark(#e9dcb8,#2d4433)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,4.8vw,56px)}
+h2{font-size:clamp(32px,3.8vw,46px);margin-bottom:12px}
+h3{font-size:26px}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;max-width:62ch;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--mata);color:var(--on);padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font:26px "DM Serif Display",Georgia,serif;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+nav a:not(.logo){text-decoration:none;font-weight:600;padding:10px 2px}
+nav a:not(.logo):hover{color:var(--mel)}
+#bag{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--mel);background:transparent;color:var(--on);font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:800 16px "Nunito Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--mel);color:#2a1d02}
+button:focus-visible,a:focus-visible{outline:3px solid var(--flor);outline-offset:3px}
+header{background:var(--mata);color:var(--on)}
+header .lead{color:#cfe2cf}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:24px}
+#shelf{width:100%;display:block}
+#shelf .jar{cursor:pointer}
+#shelf .jar:focus-visible{outline:none}
+#shelf .jar:focus-visible .glass,#shelf .jar.sel .glass{stroke:var(--mel);stroke-width:5}
+.det{display:grid;gap:14px}
+.det i{font-size:15px;color:#cfe2cf}
+.det dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
+.det dt{color:#cfe2cf}.det dd{margin:0;font-weight:600}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.bar div{height:12px;border-radius:6px;background:#ffffff22;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--mel);border-radius:6px}
+.buy{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.buy b{font:36px "DM Serif Display",Georgia,serif;color:var(--mel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.facts{display:grid;gap:18px;margin-top:20px}
+.facts div{border-left:4px solid var(--mel);padding-left:16px}
+.facts p{margin:4px 0 0;color:var(--soft)}
+#hive{width:100%;display:block}
+.alt{background:var(--card)}
+.cal{display:grid;gap:12px;margin-top:28px}
+.cr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:16px;align-items:center}
+.ct{position:relative;height:30px;background:var(--bg);border-radius:8px;border:1px solid var(--line)}
+.ct span{position:absolute;inset-block:3px;border-radius:6px;background:var(--mel)}
+.ct span.fim{background:var(--flor)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-left:calc(min(9em,35%) + 16px);font-size:13px;color:var(--soft);text-align:center;margin-top:6px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:14px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;background:var(--mel)}
+.legend span.f::before{background:var(--flor)}
+.adote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.plan{background:var(--mata);color:var(--on);border-radius:24px;padding:clamp(22px,3vw,36px);display:grid;gap:14px}
+.plan b{font:clamp(40px,5vw,56px) "DM Serif Display",Georgia,serif;color:var(--mel)}
+.plan ul{margin:0;padding-left:20px;display:grid;gap:6px}
+#msg{min-height:1.6em;font-size:15px;color:#cfe2cf}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(440px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.dlg{padding:24px;display:grid;gap:14px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}
+.li button,.x{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 18px "Nunito Sans",sans-serif;cursor:pointer}
+.qty{display:flex;align-items:center;gap:6px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+footer{background:var(--mata);color:var(--on)}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer small{font-size:14px;color:#cfe2cf}
+@media(max-width:860px){.hero,.two,.adote{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.cr{grid-template-columns:minmax(0,1fr)}.months{margin-left:0}}
+@media(max-width:480px){.months span:nth-child(even){visibility:hidden}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#topo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><ellipse cx="15" cy="17" rx="6" ry="9" fill="#f2b01e"/><path d="M9 15h12M9 19h12" stroke="#1e4d2b" stroke-width="2"/><ellipse cx="8" cy="9" rx="6" ry="4" fill="#f3f8ef" opacity=".8" transform="rotate(-25 8 9)"/><ellipse cx="22" cy="9" rx="6" ry="4" fill="#f3f8ef" opacity=".8" transform="rotate(25 22 9)"/></svg>Guaraipo</a>
+  <span class="links"><a href="#diferente">O mel das nativas</a> <a href="#colheita">Colheita</a> <a href="#adote">Adote uma caixa</a></span>
+  <button id="bag" type="button">Sacola (0)</button>
+</div></nav>
+
+<header id="topo" class="band"><div class="in">
+  <h1>Mel de abelhas nativas sem ferrão, colhido pote por pote</h1>
+  <p class="lead">Cinco espécies da Mata Atlântica criadas no Sul de Minas. Toque num pote da prateleira para conhecer o mel.</p>
+  <div class="hero">
+    <svg id="shelf" viewBox="0 0 620 380" role="group" aria-label="Prateleira com cinco potes de mel"></svg>
+    <div class="det" id="det" aria-live="polite"></div>
+  </div>
+</div></header>
+
+<section id="diferente" class="band"><div class="in two">
+  <div>
+    <h2>Por que esse mel não é igual ao do mercado</h2>
+    <p class="lead">As abelhas nativas não fazem favos de cera hexagonais para guardar mel: elas constroem potes de cerume, uma mistura de cera e resina de plantas.</p>
+    <div class="facts">
+      <div><b>Mais líquido e mais ácido</b><p>Tem mais água que o mel de abelha europeia, por isso escorre como xarope e tem sabor mais azedinho.</p></div>
+      <div><b>Fica na geladeira</b><p>A umidade alta faz o mel fermentar fora do frio. Depois de aberto, guarde refrigerado.</p></div>
+      <div><b>Colheita pequena</b><p>Uma caixa de jataí rende pouco por ano, e só colhemos o excedente que a colônia não vai usar.</p></div>
+    </div>
+  </div>
+  <svg id="hive" viewBox="0 0 560 470" role="img" aria-label="Corte de uma caixa de abelhas nativas mostrando potes de mel, potes de pólen, discos de cria e o tubo de entrada"></svg>
+</div></section>
+
+<section id="colheita" class="band alt"><div class="in">
+  <h2>Quando cada mel fica pronto</h2>
+  <p class="lead">A colheita acompanha as floradas. Fora desses meses o pote pode faltar na loja.</p>
+  <div class="cal" id="cal"></div>
+  <div class="months" aria-hidden="true"></div>
+  <div class="legend"><span>Colheita</span><span class="f">Últimos potes</span></div>
+</div></section>
+
+<section id="adote" class="band"><div class="in adote">
+  <div>
+    <h2>Adote uma caixa</h2>
+    <p class="lead">Uma colônia ganha o seu nome e você acompanha a vida dela pelo ano: fotos da divisão, da colheita e um convite para abrir a caixa com a gente no meliponário.</p>
+  </div>
+  <div class="plan">
+    <span>Plano anual</span>
+    <b>R$ 480</b>
+    <ul><li>Placa com o seu nome na caixa</li><li>Quatro potes de 150 g da sua colônia por ano</li><li>Uma visita guiada ao meliponário</li><li>Relatório da colônia a cada estação</li></ul>
+    <button class="btn" type="button" id="adotar">Adotar uma caixa</button>
+    <p id="msg" role="status"></p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <span class="logo">Guaraipo</span>
+  <small>Meliponário fictício, criado como projeto de portfólio. Preços, sabores e calendário são exemplos.</small>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dlg">
+  <h3 id="dt">Sua sacola</h3>
+  <div id="items"></div>
+  <div class="tot"><span>Total</span><span id="tt"></span></div>
+  <p id="cmsg" style="margin:0;font-size:15px"></p>
+  <div class="buy"><button class="btn" type="button" id="fin">Finalizar pedido</button><button class="x" type="button" id="fechar" style="padding:0 16px;font-size:16px">Fechar</button></div>
+</div></dialog>
+
+<script>
+{
+const meis=[
+  {id:'jat',n:'Jataí',s:'Tetragonisca angustula',c:'#f7cf55',fl:'Silvestre, com muito assa-peixe',col:[8,11],p:89,sab:[4,3,5],nota:'Delicado e perfumado, o mais conhecido das nativas.'},
+  {id:'man',n:'Mandaçaia',s:'Melipona quadrifasciata',c:'#eaa21f',fl:'Laranjeira e capoeira',col:[9,1],p:96,sab:[5,2,4],nota:'Encorpado, doce, com fundo cítrico da florada de laranjeira.'},
+  {id:'gua',n:'Guaraipo',s:'Melipona bicolor',c:'#c9781a',fl:'Mata ciliar',col:[10,1],p:118,sab:[3,4,3],nota:'Espécie que dá nome à casa. Raro, colhido em pouca quantidade.'},
+  {id:'mdg',n:'Mandaguari',s:'Scaptotrigona postica',c:'#a5531a',fl:'Eucalipto e silvestre',col:[8,10],p:79,sab:[3,5,2],nota:'O mais ácido e escuro da prateleira, bom com queijo.'},
+  {id:'mir',n:'Mirim-guaçu',s:'Plebeia remota',c:'#f3dc8c',fl:'Flores miúdas do campo',col:[10,12],p:104,sab:[4,3,4],nota:'Clarinho e suave, de abelhas do tamanho de um mosquito.'},
+];
+const meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const $=id=>document.getElementById(id);
+let sel='jat';const bag={};
+
+const shelf=$('shelf');
+const jar=(m,i)=>{
+  const x=20+i*120,h=[190,170,200,160,180][i],y=300-h,w=96;
+  return`<g class="jar${m.id===sel?' sel':''}" data-id="${m.id}" tabindex="0" role="button" aria-label="Mel de ${m.n}">
+  <ellipse cx="${x+w/2+10}" cy="304" rx="${w/2+4}" ry="8" fill="#000" opacity=".25"/>
+  <rect class="glass" x="${x}" y="${y}" width="${w}" height="${h}" rx="20" fill="#e9f3ff" fill-opacity=".18" stroke="#e9f3ff" stroke-opacity=".7" stroke-width="3"/>
+  <rect x="${x+6}" y="${y+26}" width="${w-12}" height="${h-32}" rx="15" fill="${m.c}"/>
+  <rect x="${x+6}" y="${y+26}" width="${w-12}" height="10" rx="5" fill="#fff" opacity=".35"/>
+  <rect x="${x+14}" y="${y+34}" width="9" height="${h-52}" rx="4.5" fill="#fff" opacity=".45"/>
+  <rect x="${x+w-22}" y="${y+40}" width="6" height="${h-64}" rx="3" fill="#000" opacity=".12"/>
+  <rect x="${x+4}" y="${y-22}" width="${w-8}" height="26" rx="5" fill="#2c2318"/>
+  <rect x="${x+4}" y="${y-22}" width="${w-8}" height="7" rx="3" fill="#5b4a35"/>
+  <rect x="${x+12}" y="${y+h/2-6}" width="${w-24}" height="52" rx="4" fill="#fbf8ef"/>
+  <text x="${x+w/2}" y="${y+h/2+16}" text-anchor="middle" font-family="DM Serif Display,Georgia,serif" font-size="14" fill="#16301d">${m.n.split('-')[0]}</text>
+  <text x="${x+w/2}" y="${y+h/2+36}" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-size="12" fill="#4f6a55">150 g</text></g>`;
+};
+const drawShelf=()=>{shelf.innerHTML=`
+  <path d="M10 40q40-30 80 0" stroke="#3f7a4a" stroke-width="5" fill="none"/>
+  <path d="M560 30c20 10 40 40 30 70" stroke="#3f7a4a" stroke-width="5" fill="none"/>
+  <ellipse cx="596" cy="96" rx="9" ry="14" fill="#3f7a4a" transform="rotate(-20 596 96)"/>
+  <ellipse cx="574" cy="54" rx="9" ry="14" fill="#4f8f58" transform="rotate(40 574 54)"/>
+  <circle cx="44" cy="30" r="7" fill="#e8578f"/><circle cx="74" cy="22" r="5" fill="#e8578f"/>
+  ${meis.map(jar).join('')}
+  <rect x="0" y="300" width="620" height="22" rx="4" fill="#8a5a2e"/>
+  <rect x="0" y="300" width="620" height="5" fill="#b07a44"/>
+  <rect x="0" y="322" width="620" height="10" fill="#5e3c1d"/>
+  <rect x="40" y="332" width="16" height="44" fill="#5e3c1d"/><rect x="564" y="332" width="16" height="44" fill="#5e3c1d"/>`};
+
+const det=$('det');
+const drawDet=()=>{
+  const m=meis.find(x=>x.id===sel),[a,b]=m.col;
+  det.innerHTML=`<div><h3>${m.n}</h3><i>${m.s}</i></div><p style="margin:0">${m.nota}</p>
+  <dl><dt>Florada</dt><dd>${m.fl}</dd><dt>Colheita</dt><dd>${meses[a-1]} a ${meses[b-1]}</dd></dl>
+  <div class="bars">${['Doçura','Acidez','Aroma floral'].map((t,i)=>`<div class="bar"><span style="background:none">${t}</span><div><span style="width:${m.sab[i]*20}%"></span></div></div>`).join('')}</div>
+  <div class="buy"><b>${brl(m.p)}</b><button class="btn" type="button" id="add">Pôr na sacola</button></div>`;
+};
+const choose=id=>{sel=id;drawShelf();drawDet();shelf.querySelector(`[data-id="${id}"]`).focus()};
+shelf.addEventListener('click',e=>{const g=e.target.closest('.jar');if(g)choose(g.dataset.id)});
+shelf.addEventListener('keydown',e=>{const g=e.target.closest('.jar');if(!g)return;
+  const i=meis.findIndex(m=>m.id===g.dataset.id);
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(g.dataset.id)}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(meis[(i+(e.key==='ArrowRight'?1:4))%5].id)}});
+drawShelf();drawDet();
+
+const dlg=$('dlg'),bagBtn=$('bag');
+const drawBag=()=>{
+  const ids=Object.keys(bag).filter(k=>bag[k]>0),n=ids.reduce((s,k)=>s+bag[k],0);
+  bagBtn.textContent=`Sacola (${n})`;
+  $('items').innerHTML=ids.length?ids.map(k=>{const m=meis.find(x=>x.id===k);return`<div class="li"><span><b>${m.n}</b><br><small>${brl(m.p)} cada</small></span><span class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Tirar um">−</button><b>${bag[k]}</b><button type="button" data-k="${k}" data-d="1" aria-label="Pôr mais um">+</button></span></div>`}).join(''):'<p class="lead" style="margin:0">A sacola está vazia. Escolha um pote na prateleira.</p>';
+  $('tt').textContent=brl(ids.reduce((s,k)=>s+bag[k]*meis.find(x=>x.id===k).p,0));
+};
+det.addEventListener('click',e=>{if(e.target.id!=='add')return;bag[sel]=(bag[sel]||0)+1;drawBag();e.target.textContent='Mais um na sacola'});
+$('items').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;bag[b.dataset.k]=Math.max(0,bag[b.dataset.k]+ +b.dataset.d);drawBag()});
+bagBtn.addEventListener('click',()=>{$('cmsg').textContent='';drawBag();dlg.showModal()});
+$('fechar').addEventListener('click',()=>dlg.close());
+$('fin').addEventListener('click',()=>{$('cmsg').textContent=Object.values(bag).some(v=>v>0)?'Pedido montado só nesta demonstração: o meliponário é fictício e nada foi cobrado.':'Ponha ao menos um pote na sacola.'});
+drawBag();
+
+const pot=(x,y,r,c,lab)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*1.2}" fill="${c}" stroke="#7a4a1c" stroke-width="2.5"/><ellipse cx="${x-r*.35}" cy="${y-r*.45}" rx="${r*.25}" ry="${r*.35}" fill="#fff" opacity=".45"/>`;
+const honey=[[250,120],[290,110],[330,124],[370,112],[408,128],[270,160],[312,158],[352,166],[392,160],[430,168]];
+const pollen=[[150,150],[185,132],[175,175],[140,190]];
+$('hive').innerHTML=`
+  <rect x="60" y="60" width="440" height="380" rx="10" fill="#a8743f"/>
+  <rect x="60" y="60" width="440" height="14" rx="6" fill="#c98f52"/>
+  <rect x="84" y="84" width="392" height="332" rx="6" fill="#3b2412"/>
+  <rect x="84" y="230" width="392" height="10" fill="#a8743f"/>
+  <rect x="40" y="40" width="480" height="28" rx="6" fill="#7a4f27"/>
+  <g>${honey.map(([x,y])=>pot(x,y,19,'#f2b01e')).join('')}</g>
+  <g>${pollen.map(([x,y])=>pot(x,y,15,'#e9d36a')).join('')}</g>
+  <path d="M100 200q40-30 80 0t80 0t80 0t80 0" stroke="#c78b4a" stroke-width="2" fill="none" opacity=".6"/>
+  <g>${[0,1,2,3].map(i=>`<ellipse cx="280" cy="${290+i*30}" rx="${130-i*14}" ry="14" fill="#d9a35c" stroke="#8a5a2a" stroke-width="2"/>`).join('')}
+  ${[0,1,2,3].map(i=>Array.from({length:9-i*2},(_,j)=>`<circle cx="${280+(j-(8-i*2)/2)*24}" cy="${290+i*30}" r="5" fill="#f4dcb0"/>`).join('')).join('')}</g>
+  <path d="M60 300h-30a10 10 0 0 0 0 20h30" fill="#efd27a" stroke="#c9a24a" stroke-width="2"/>
+  <g font-family="Nunito Sans,sans-serif" font-size="15" font-weight="800">
+    <rect x="300" y="10" width="200" height="26" rx="13" fill="var(--bg)"/>
+    <text x="400" y="28" text-anchor="middle" fill="var(--ink)">Potes de mel</text>
+    <path d="M400 36v62" stroke="var(--ink)" stroke-width="2"/>
+    <text x="110" y="226" fill="#f3e3c6">Potes de pólen</text>
+    <text x="280" y="408" text-anchor="middle" fill="#f3e3c6">Discos de cria</text>
+    <text x="4" y="290" fill="var(--ink)">Entrada</text>
+  </g>`;
+
+const cal=$('cal');
+cal.innerHTML=meis.map(m=>{let[a,b]=m.col;const seg=(s,e,cls)=>`<span class="${cls}" style="left:${(s-1)/12*100}%;width:${(e-s+1)/12*100}%"></span>`;
+  const parts=a<=b?[seg(a,b,''),b<12?seg(b+1,b+1,'fim'):'']:[seg(a,12,''),seg(1,b,''),seg(b+1,b+1,'fim')];
+  return`<div class="cr"><b>${m.n}</b><div class="ct">${parts.join('')}</div></div>`}).join('');
+document.querySelector('.months').innerHTML=meses.map(m=>`<span>${m}</span>`).join('');
+
+$('adotar').addEventListener('click',()=>{$('msg').textContent='Adoção registrada só nesta demonstração: o meliponário é fictício e nada foi cobrado.'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prensa Tipografia</title>
+<meta name="claude:search" content="Site de uma oficina de tipografia em tipos móveis de madeira, impressão letterpress. O visitante digita o próprio texto, escolhe a família de tipos, a cor da tinta e o papel, vê a prova impressa e os tipos espelhados no componedor. Tem calculadora de orçamento por tiragem, acervo de tipos e agenda de oficinas. Visual azul cobalto, branco e vermelho, como um cartaz de gráfica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700&family=Bungee&family=Rye&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1024);--ink:light-dark(#121638,#eef0fb);--soft:light-dark(#4d5278,#aab0d6);
+--cob:light-dark(#1d3fc4,#16297f);--red:#e8392b;--card:light-dark(#eef1fd,#171c3d);--line:light-dark(#d5dbf6,#2a3166)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,4.8vw,56px)}
+h2{font-size:clamp(32px,3.8vw,46px);margin-bottom:12px}
+h3{font-size:22px}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;max-width:62ch;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--cob);color:#fff;padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font:24px "Alfa Slab One",Georgia,serif;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+.logo i{display:inline-grid;place-items:center;width:32px;height:32px;background:var(--red);color:#fff;font-style:normal;border-radius:4px;transform:scaleX(-1)}
+nav a:not(.logo){text-decoration:none;font-weight:600;padding:10px 2px}
+nav a:not(.logo):hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;font:700 16px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--red);color:#fff}
+header{background:var(--cob);color:#fff}
+header .lead{color:#d6ddff}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.ctl{display:grid;gap:16px}
+label,legend{display:grid;gap:6px;font-weight:600;font-size:15px}
+fieldset{border:0;padding:0;margin:0}
+input,select,textarea{font:16px Archivo,sans-serif;padding:12px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+header input{border-color:#4a66dd}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:4px 14px;border-radius:6px;border:1.5px solid #6d86ea;background:transparent;color:#fff;font:16px Archivo,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chips button[aria-pressed=true]{background:#fff;color:#16297f;border-color:#fff}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid #fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd2cc;outline-offset:3px}
+.stage{display:grid;gap:22px}
+.paper{container-type:inline-size;aspect-ratio:3/2;border-radius:4px;display:grid;place-content:center;text-align:center;padding:6%;box-shadow:0 2px 0 #0002,14px 18px 0 #0b1a5e;position:relative;overflow:hidden}
+.paper::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");mix-blend-mode:multiply;pointer-events:none}
+#prova{line-height:1;word-break:break-word;text-shadow:0 1px 0 #ffffff55,0 -1px 0 #0000001f}
+#sub{font:600 clamp(11px,3.2cqw,22px) Archivo,sans-serif;margin-top:4cqw;letter-spacing:.02em}
+.stick{background:#3c4045;border-radius:6px;padding:12px 12px 16px;display:flex;gap:4px;overflow-x:auto;box-shadow:inset 0 -6px 0 #23262a}
+.blk{flex:none;width:44px;height:56px;border-radius:3px;background:linear-gradient(#e2b47a,#b9824a);display:grid;place-items:center;box-shadow:inset -3px -3px 0 #8f5f30,inset 2px 2px 0 #f2d1a2;font-size:34px;color:#2a1a12}
+.blk span{transform:scaleX(-1)}
+.blk.sp{width:18px;background:#8f5f30;box-shadow:none}
+.cap{font-size:14px;color:#d6ddff;margin:-12px 0 0}
+.alt{background:var(--card)}
+.spec{border-top:2px solid var(--ink);margin-top:28px}
+.spec div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.spec p{margin:0;font-size:clamp(32px,6vw,64px);line-height:1.1;overflow-wrap:anywhere}
+.spec small{color:var(--soft);font-size:14px;text-align:right}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.calc{display:grid;gap:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,30px)}
+input[type=range]{padding:0;accent-color:var(--red);border:0;background:none}
+.sum{display:grid;gap:4px;border-top:2px solid var(--ink);padding-top:16px}
+.sum b{font:clamp(34px,4.5vw,50px) "Alfa Slab One",Georgia,serif;color:var(--red)}
+.sum span{color:var(--soft);font-size:15px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin-top:28px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.flow div{padding:20px;border-right:2px solid var(--ink);display:grid;gap:8px;align-content:start}
+.flow div:last-child{border-right:0}
+.flow svg{width:44px;height:44px}
+.flow p{margin:0;color:var(--soft);font-size:15px}
+.oficinas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.of{border:2px solid var(--ink);border-radius:8px;padding:20px;display:grid;gap:10px}
+.of b{font:24px "Alfa Slab One",Georgia,serif}
+.meter{height:10px;background:var(--card);border-radius:5px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red)}
+.of button{justify-self:start}
+.of button[disabled]{background:var(--card);color:var(--soft);cursor:default}
+#ofmsg{margin-top:16px;min-height:1.6em;color:var(--soft)}
+footer{background:var(--cob);color:#fff}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer small{font-size:14px;color:#d6ddff}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.flow div{border-right:0;border-bottom:2px solid var(--ink)}.flow div:last-child{border-bottom:0}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#topo"><i>P</i>Prensa</a>
+  <span class="links"><a href="#acervo">Acervo</a> <a href="#orcamento">Orçamento</a> <a href="#oficinas">Oficinas</a></span>
+  <a class="btn" href="#orcamento">Pedir orçamento</a>
+</div></nav>
+
+<header id="topo" class="band"><div class="in">
+  <h1>Impressão com tipos móveis de madeira, letra por letra</h1>
+  <p class="lead">Convites, cartazes e cartões compostos à mão e impressos numa prensa de 1952. Escreva o seu texto e veja como ele sai do papel.</p>
+  <div class="hero">
+    <div class="ctl">
+      <label for="txt">Linha principal<input id="txt" maxlength="22" value="Ana &amp; Bruno"></label>
+      <label for="txt2">Linha de baixo<input id="txt2" maxlength="40" value="14 de março · Sítio das Palmeiras"></label>
+      <fieldset><legend>Família de tipos</legend><div class="chips" id="fam"></div></fieldset>
+      <fieldset><legend>Tinta</legend><div class="chips" id="tin"></div></fieldset>
+      <fieldset><legend>Papel</legend><div class="chips" id="pap"></div></fieldset>
+    </div>
+    <div class="stage">
+      <div class="paper" id="paper" role="img" aria-label="Prova impressa do texto digitado"><div id="prova"></div><div id="sub"></div></div>
+      <div class="stick" id="stick" aria-hidden="true"></div>
+      <p class="cap">No componedor os tipos ficam espelhados: é assim que a prensa os lê.</p>
+    </div>
+  </div>
+</div></header>
+
+<section id="acervo" class="band"><div class="in">
+  <h2>O acervo de tipos</h2>
+  <p class="lead">Quatro famílias de madeira, compradas de gráficas que fecharam no interior de São Paulo e de Minas. Cada caixa tem um número limitado de cada letra, por isso um texto muito longo às vezes pede outra família.</p>
+  <div class="spec" id="spec"></div>
+</div></section>
+
+<section id="orcamento" class="band alt"><div class="in two">
+  <div>
+    <h2>Quanto custa imprimir</h2>
+    <p class="lead">A composição é feita uma vez, por isso o preço por unidade cai conforme a tiragem cresce. Cada cor a mais é uma nova passada na prensa.</p>
+    <div class="flow" id="flow"></div>
+  </div>
+  <div class="calc">
+    <label for="prod">Peça<select id="prod"></select></label>
+    <label for="qtd">Tiragem: <span id="qv"></span><input id="qtd" type="range" min="50" max="500" step="50" value="150"></label>
+    <fieldset><legend>Cores</legend><div class="chips" id="cores" style="--x:1"></div></fieldset>
+    <div class="sum"><b id="tot"></b><span id="un"></span><span id="pz"></span></div>
+  </div>
+</div></section>
+
+<section id="oficinas" class="band"><div class="in">
+  <h2>Oficinas de sábado</h2>
+  <p class="lead">Quatro horas na bancada: você compõe, trava, tinta e imprime um cartaz seu, e leva dez cópias para casa. Oito pessoas por turma, R$ 320 com material.</p>
+  <div class="oficinas" id="ofs"></div>
+  <p id="ofmsg" role="status"></p>
+</div></section>
+
+<footer class="band"><div class="in">
+  <span class="logo"><i>P</i>Prensa</span>
+  <small>Oficina fictícia, criada como projeto de portfólio. Preços, datas e vagas são exemplos.</small>
+</div></footer>
+
+<script>
+{
+const fams=[
+  {id:'egip',n:'Egípcia Larga',f:'"Alfa Slab One",Georgia,serif',k:1,q:'Corpo 8 cíceros · 1.240 tipos'},
+  {id:'didot',n:'Didot Contraste',f:'"Abril Fatface",Georgia,serif',k:1.05,q:'Corpo 10 cíceros · 860 tipos'},
+  {id:'tosc',n:'Toscana',f:'Rye,Georgia,serif',k:.92,q:'Corpo 12 cíceros · 410 tipos'},
+  {id:'bloco',n:'Grotesca Bloco',f:'Bungee,Impact,sans-serif',k:.85,q:'Corpo 6 cíceros · 1.580 tipos'},
+];
+const tintas=[{id:'ver',n:'Vermelho',c:'#d8322a'},{id:'cob',n:'Cobalto',c:'#1d3fc4'},{id:'pre',n:'Preto',c:'#1b1b1f'},{id:'ver2',n:'Verde-garrafa',c:'#1f6b4a'}];
+const papeis=[{id:'alg',n:'Algodão 600 g',c:'#fbfaf6'},{id:'kraft',n:'Kraft',c:'#c9a274'},{id:'rosa',n:'Rosa-claro',c:'#f6d8d6'}];
+const st={fam:'egip',tin:'ver',pap:'alg',cor:1};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chips=(el,arr,key)=>{el.innerHTML=arr.map(o=>`<button type="button" data-id="${o.id}" aria-pressed="${st[key]===o.id}">${o.c?`<span class="dot" style="background:${o.c}"></span>`:''}${o.n}</button>`).join('')};
+const bind=(el,arr,key)=>{el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.id;chips(el,arr,key);el.querySelector(`[data-id="${b.dataset.id}"]`).focus();draw()});chips(el,arr,key)};
+const draw=()=>{
+  const fam=fams.find(f=>f.id===st.fam),tin=tintas.find(t=>t.id===st.tin),pap=papeis.find(p=>p.id===st.pap);
+  const t=$('txt').value||' ',len=Math.max(t.length,4);
+  const p=$('prova');p.textContent=t;p.style.fontFamily=fam.f;p.style.color=tin.c;
+  p.style.fontSize=Math.min(26,150/len)*fam.k+'cqw';
+  $('sub').textContent=$('txt2').value;$('sub').style.color=tin.c;
+  $('paper').style.background=pap.c;
+  $('stick').innerHTML=[...t].reverse().map(ch=>ch===' '?'<div class="blk sp"></div>':`<div class="blk" style="font-family:${fam.f.replace(/"/g,"'")}"><span>${esc(ch)}</span></div>`).join('');
+};
+bind($('fam'),fams,'fam');bind($('tin'),tintas,'tin');bind($('pap'),papeis,'pap');
+$('txt').addEventListener('input',draw);$('txt2').addEventListener('input',draw);
+draw();
+
+$('spec').innerHTML=fams.map(f=>`<div><p style="font-family:${f.f.replace(/"/g,"'")}">${f.n}</p><small>${f.q}</small></div>`).join('');
+
+const ico={
+  comp:'<path d="M6 30h32v8H6z" fill="var(--red)"/><path d="M9 14h7v16H9zM18 10h7v20h-7zM27 16h7v14h-7z" fill="currentColor"/>',
+  trav:'<rect x="5" y="7" width="34" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 14h20v16H12z" fill="var(--red)"/>',
+  tint:'<circle cx="22" cy="22" r="14" fill="var(--red)"/><path d="M4 22h36" stroke="currentColor" stroke-width="4"/>',
+  impr:'<path d="M6 34h32" stroke="currentColor" stroke-width="4"/><path d="M10 8h24v10H10z" fill="currentColor"/><path d="M22 18v10" stroke="currentColor" stroke-width="4"/><path d="M12 28h20v4H12z" fill="var(--red)"/>',
+  sec:'<path d="M4 12h36" stroke="currentColor" stroke-width="3"/><path d="M10 12h10v22H10zM26 12h10v18H26z" fill="var(--red)"/>',
+};
+const etapas=[['comp','Composição','Letra a letra no componedor, com os espaços em chumbo.'],['trav','Travamento','A forma vai para a rama e é presa com cunhas.'],['tint','Tintagem','Os rolos espalham a tinta, misturada na hora.'],['impr','Impressão','Uma folha por vez, uma cor por passada.'],['sec','Secagem','Dois dias no varal antes do corte.']];
+$('flow').innerHTML=etapas.map(e=>`<div><svg viewBox="0 0 44 44" aria-hidden="true">${ico[e[0]]}</svg><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join('');
+
+const prods=[{n:'Convite 15 × 21 cm',u:8.5,c:420,d:12},{n:'Cartão de visita',u:1.9,c:260,d:7},{n:'Cartaz 33 × 48 cm',u:24,c:380,d:10}];
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+$('prod').innerHTML=prods.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('');
+const coresEl=$('cores'),cores=[{id:1,n:'Uma cor'},{id:2,n:'Duas cores'},{id:3,n:'Três cores'}];
+coresEl.innerHTML=cores.map(c=>`<button type="button" data-id="${c.id}">${c.n}</button>`).join('');
+coresEl.querySelectorAll('button').forEach(b=>{b.style.color='inherit';b.style.borderColor='var(--line)'});
+const calc=()=>{
+  const p=prods[$('prod').value],q=+$('qtd').value,k=st.cor;
+  coresEl.querySelectorAll('button').forEach(b=>{const on=+b.dataset.id===k;b.setAttribute('aria-pressed',on);b.style.background=on?'var(--ink)':'transparent';b.style.color=on?'var(--bg)':'inherit'});
+  const tot=p.c*k+p.u*q*(1+.35*(k-1));
+  $('qv').textContent=q+' unidades';$('tot').textContent=brl(tot);
+  $('un').textContent=brl(tot/q)+' por unidade, composição incluída';
+  $('pz').textContent=`Pronto em ${p.d+(k-1)*2} dias úteis`;
+};
+coresEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.cor=+b.dataset.id;calc()}});
+$('prod').addEventListener('change',calc);$('qtd').addEventListener('input',calc);
+calc();
+
+const sab=[],d=new Date();d.setHours(12);
+while(sab.length<3){d.setDate(d.getDate()+1);if(d.getDay()===6)sab.push(new Date(d))}
+const ocup=[7,4,8];
+$('ofs').innerHTML=sab.map((s,i)=>{const l=8-ocup[i];return`<div class="of"><b>${s.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</b><span>Sábado, das 9h às 13h</span><div class="meter"><i style="width:${ocup[i]/8*100}%"></i></div><span>${l?`${l} de 8 vagas livres`:'Turma completa'}</span><button class="btn" type="button" data-i="${i}" ${l?'':'disabled'}>${l?'Reservar vaga':'Lista de espera em breve'}</button></div>`}).join('');
+$('ofs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)$('ofmsg').textContent=`Vaga de ${sab[b.dataset.i].toLocaleDateString('pt-BR',{day:'numeric',month:'long'})} separada só nesta demonstração: o site é fictício e nada foi enviado.`});
+}
+</script>
+</body>
+</html>

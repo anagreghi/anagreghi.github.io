@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relojoaria Ponteiro</title>
+<meta name="claude:search" content="Área do cliente de uma relojoaria de conserto. O cliente digita o código da ordem de serviço e acompanha o reparo numa linha do tempo, aprova ou recusa cada item do orçamento com o total recalculado, e vê o teste de marcha do relógio em segundos por dia em cada posição. Ilustração de um movimento mecânico com engrenagens girando. Rastreio de pedido, portal do cliente, acompanhamento de ordem de serviço, projeto de portfólio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#121316,#eeeff2);--soft:light-dark(#5b5f69,#a8acb6);
+--blue:light-dark(#2346c8,#7f9bff);--brass:#c9a14a;--ok:light-dark(#1f7a4a,#5fd396);--card:light-dark(#f4f5f7,#1a1c20);--line:light-dark(#e2e4e9,#2c2f36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.4vw,50px)}
+h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:12px}
+h3{font-size:22px;font-weight:600}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;max-width:62ch;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font:600 24px Jost,sans-serif;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+nav a:not(.logo){text-decoration:none;font-weight:500;padding:10px 2px}
+nav a:not(.logo):hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;font:600 16px Jost,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--blue);color:#fff}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#mv{width:100%;max-width:520px;display:block;margin-inline:auto}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp var(--t,20s) linear infinite}
+.rev{animation-direction:reverse}
+.bal{transform-box:fill-box;transform-origin:center;animation:bal .5s ease-in-out infinite alternate}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes bal{from{transform:rotate(-110deg)}to{transform:rotate(110deg)}}
+@media(prefers-reduced-motion:reduce){.spin,.bal{animation:none}}
+.find{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 8px}
+.find input{flex:1 1 200px;font:600 18px Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:12px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px}
+.ex{font-size:14px;color:var(--soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ex button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Jost,sans-serif;cursor:pointer}
+#err{color:#c62828;min-height:1.5em;margin:6px 0 0;font-weight:500}
+.os{border:1.5px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-top:16px;display:grid;gap:18px}
+.os .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.os .top span{color:var(--soft);font-size:15px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;font-weight:600;font-size:14px;background:var(--card)}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.pill.wait i{background:#e08a00}.pill.done i{background:var(--ok)}
+ol.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding-bottom:16px;position:relative}
+.tl li::before{content:"";position:absolute;left:13px;top:24px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;font-size:14px;font-weight:700;position:relative;z-index:1}
+.tl .done .dot{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tl .done::before{background:var(--ink)}
+.tl .now .dot{border-color:var(--blue);box-shadow:0 0 0 5px light-dark(#2346c822,#7f9bff33)}
+.tl .now b{color:var(--blue)}
+.tl small{color:var(--soft);font-size:14px;display:block}
+.tl time{font-size:14px;color:var(--soft);white-space:nowrap}
+.alt{background:var(--card)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.items{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.it input{width:22px;height:22px;accent-color:var(--blue);margin:0}
+.it small{grid-column:2/4;color:var(--soft);font-size:14px}
+.it .pr{font-weight:600;white-space:nowrap}
+.it.req{cursor:default}
+.it.off .pr,.it.off b{text-decoration:line-through;color:var(--soft)}
+.sum{background:var(--bg);border-radius:16px;padding:24px;display:grid;gap:10px;border:1.5px solid var(--line)}
+.sum .tot{font:600 clamp(36px,4.5vw,48px) Jost,sans-serif}
+.sum .row{display:flex;justify-content:space-between;color:var(--soft);font-size:15px}
+.sum .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+#amsg{min-height:1.5em;margin:0;font-size:15px}
+.mr{display:grid;gap:10px;margin-top:24px;max-width:900px}
+.mrow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 5em;gap:14px;align-items:center;font-size:15px}
+.axisz{position:relative;height:28px;background:var(--card);border-radius:6px}
+.axisz::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.band8{position:absolute;top:0;bottom:0;background:light-dark(#1f7a4a1f,#5fd39626);border-radius:4px}
+.mbar{position:absolute;top:6px;bottom:6px;background:var(--blue);border-radius:4px}
+.mrow b{text-align:right}
+.legend{font-size:14px;color:var(--soft);margin-top:10px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:24px;border-top:1.5px solid var(--ink)}
+.svc div{padding:18px 18px 18px 0;display:grid;gap:4px}
+.svc b{font-size:20px;color:var(--blue)}
+.svc p{margin:0;color:var(--soft)}
+footer{background:var(--ink);color:var(--bg)}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer small{font-size:14px;opacity:.8}
+[hidden]{display:none!important}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}#mv{max-width:340px}nav .links{display:none}.mrow{grid-template-columns:minmax(0,1fr) 4em}.mrow .axisz{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#topo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M13 6v7l5 3" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>Ponteiro</a>
+  <span class="links"><a href="#orcamento">Orçamento</a> <a href="#marcha">Teste de marcha</a> <a href="#servicos">Serviços</a></span>
+</div></nav>
+
+<header id="topo" class="band"><div class="in hero">
+  <svg id="mv" viewBox="0 0 400 400" role="img" aria-label="Movimento mecânico de relógio com engrenagens e balanço em funcionamento"></svg>
+  <div>
+    <h1>Acompanhe o conserto do seu relógio</h1>
+    <p class="lead">Digite o código que está no recibo da ordem de serviço.</p>
+    <form class="find" id="ff"><input id="code" aria-label="Código da ordem de serviço" placeholder="PT-0000" autocomplete="off" value="PT-4821"><button class="btn" type="submit">Consultar</button></form>
+    <div class="ex">Códigos de exemplo: <span id="exs"></span></div>
+    <p id="err" role="alert"></p>
+    <div class="os" id="os" aria-live="polite"></div>
+  </div>
+</div></header>
+
+<section id="orcamento" class="band alt"><div class="in">
+  <h2 id="oh">Orçamento</h2>
+  <p class="lead" id="ol"></p>
+  <div class="two" style="margin-top:24px">
+    <div class="items" id="items"></div>
+    <div class="sum">
+      <span>Total aprovado</span>
+      <div class="tot" id="tot"></div>
+      <div class="row"><span>Prazo depois da aprovação</span><b id="prazo"></b></div>
+      <div class="row"><span>Garantia</span><b>1 ano no serviço</b></div>
+      <div class="acts" id="acts"><button class="btn" type="button" id="aprovar">Aprovar orçamento</button><button class="btn sec" type="button" id="recusar">Recusar e retirar</button></div>
+      <p id="amsg" role="status"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="marcha" class="band"><div class="in">
+  <h2>Teste de marcha</h2>
+  <p class="lead" id="ml"></p>
+  <div class="mr" id="mr"></div>
+  <p class="legend">Segundos por dia em cada posição. A faixa verde é a nossa meta para um relógio mecânico antigo depois da revisão: até 8 segundos para mais ou para menos.</p>
+</div></section>
+
+<section id="servicos" class="band alt"><div class="in">
+  <h2>Serviços</h2>
+  <div class="svc">
+    <div><b>a partir de R$ 650</b><h3>Revisão de mecânico</h3><p>Desmontagem, limpeza, lubrificação e regulagem.</p></div>
+    <div><b>a partir de R$ 90</b><h3>Bateria e vedação</h3><p>Troca com teste de estanqueidade na hora.</p></div>
+    <div><b>a partir de R$ 380</b><h3>Vidro de safira</h3><p>Cortado na medida da caixa original.</p></div>
+    <div><b>sob avaliação</b><h3>Relógio de bolso</h3><p>Peças feitas à mão quando não existem mais.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <span class="logo">Ponteiro</span>
+  <small>Relojoaria fictícia, criada como projeto de portfólio. Ordens, valores e testes são exemplos.</small>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const gear=(r,n,fill)=>{let d='';const ri=r-r*0.12;for(let i=0;i<n;i++){const a=i/n*2*Math.PI,s=Math.PI/n*.5;const pts=[[ri,a-s*1.4],[r,a-s*.7],[r,a+s*.7],[ri,a+s*1.4]];pts.forEach(([R,A],j)=>{d+=(i===0&&j===0?'M':'L')+(R*Math.cos(A)).toFixed(1)+' '+(R*Math.sin(A)).toFixed(1)})}return`<path d="${d}Z" fill="${fill}"/>`};
+const wheel=(x,y,r,n,t,rev,sp)=>`<g transform="translate(${x} ${y})"><g class="spin${rev?' rev':''}" style="--t:${t}s">${gear(r,n,'#c9a14a')}<circle r="${r*.78}" fill="#b08a36"/>${sp?Array.from({length:4},(_,i)=>`<rect x="-3" y="${-r*.72}" width="6" height="${r*1.44}" fill="#c9a14a" transform="rotate(${i*45})"/>`).join(''):''}<circle r="${r*.22}" fill="#c9a14a"/></g><circle r="5" fill="#c2185b"/><circle r="2" fill="#f7a8c4"/></g>`;
+$('mv').innerHTML=`
+<circle cx="200" cy="200" r="196" fill="#8a8f99"/><circle cx="200" cy="200" r="186" fill="#d8dbe0"/><circle cx="200" cy="200" r="172" fill="#9da3ad"/>
+<defs><clipPath id="mc"><circle cx="200" cy="200" r="168"/></clipPath></defs><circle cx="200" cy="200" r="168" fill="#c3c8cf"/>
+<g stroke="#b3b8c0" stroke-width="2" opacity=".8" clip-path="url(#mc)">${Array.from({length:18},(_,i)=>`<path d="M${40+i*18} 60Q${200} ${200} ${40+i*18} 340" fill="none"/>`).join('')}</g>
+${wheel(150,160,62,60,40,0,1)}
+${wheel(250,150,38,40,26,1,1)}
+${wheel(240,245,30,30,14,0,1)}
+${wheel(175,270,22,24,8,1,0)}
+<path d="M60 120Q120 70 200 74L300 92Q330 110 322 140L260 120Q200 106 120 140Z" fill="#aeb4bc" stroke="#8a8f99" stroke-width="2"/>
+<g transform="translate(285 285)">
+  <circle r="46" fill="#aeb4bc" stroke="#8a8f99" stroke-width="2"/>
+  <g class="bal"><circle r="38" fill="none" stroke="#c9a14a" stroke-width="7"/><path d="M-38 0H38M0 -38V38" stroke="#c9a14a" stroke-width="4"/><circle r="38" fill="none" stroke="#9a7428" stroke-width="1.5"/></g>
+  <path d="M0 0m3 0a3 3 0 1 1-6 0a6 6 0 1 1 12 0a9 9 0 1 1-18 0a12 12 0 1 1 24 0a15 15 0 1 1-30 0" fill="none" stroke="#2346c8" stroke-width="1.4"/>
+  <circle r="5" fill="#c2185b"/>
+</g>
+<g fill="#5b616b">${[[70,200],[330,200],[200,40],[110,320],[120,90],[300,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8"/><path d="M${x-6} ${y}h12" stroke="#c3c8cf" stroke-width="2.5"/>`).join('')}</g>
+<g fill="#c2185b">${[[90,240],[330,160],[150,95]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5"/>`).join('')}</g>
+<text x="200" y="372" text-anchor="middle" font-family="Jost,sans-serif" font-size="14" fill="#5b616b">21 rubis</text>`;
+
+const ETAPAS=[['rec','Recebido','Relógio fotografado e lacrado'],['diag','Diagnóstico','Aberto na bancada e avaliado'],['aprov','Aguardando aprovação','O orçamento está logo abaixo'],['rev','Em revisão','Desmontagem, limpeza e montagem'],['teste','Teste de marcha','Cinco posições, durante três dias'],['pronto','Pronto para retirada','Rua Augusta, 1500, de terça a sábado']];
+const OS={
+  'PT-4821':{r:'Automático dos anos 1970, caixa de aço 36 mm',cl:'Marcos',e:'aprov',dt:{rec:'2026-12-01',diag:'2026-12-04'},pz:'3 semanas',
+    it:[['Revisão completa do movimento','Desmontagem, limpeza em ultrassom, lubrificação e regulagem.',650,1],['Troca da coroa e do tubo','A coroa atual não veda mais. Recomendado.',120,0,1],['Vidro de safira','Troca do acrílico riscado por safira.',380,0,0],['Polimento da caixa','Remove riscos finos, mantendo os chanfros.',180,0,1],['Pulseira de couro','Couro marrom costurado à mão, 18 mm.',160,0,0]],m:null},
+  'PT-4907':{r:'Relógio de bolso de corda manual, cerca de 1920',cl:'Helena',e:'teste',dt:{rec:'2026-10-20',diag:'2026-10-24',aprov:'2026-10-25',rev:'2026-11-28'},pz:'5 semanas',
+    it:[['Revisão completa do movimento','',780,1],['Eixo do balanço feito à mão','Peça sem reposição no mercado.',540,1],['Vidro mineral abaulado','',150,0,1]],m:[4,6,2,5,3],ok:1},
+  'PT-4955':{r:'Quartzo, caixa de titânio 40 mm',cl:'Rafael',e:'pronto',dt:{rec:'2026-12-08',diag:'2026-12-08',aprov:'2026-12-08',rev:'2026-12-09',teste:'2026-12-10',pronto:'2026-12-10'},pz:'2 dias',
+    it:[['Troca de bateria','',90,1],['Vedação e teste de estanqueidade','Testado a 5 atm.',110,1,1]],m:null,ok:1},
+};
+let cur=null;
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const fd=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d).toLocaleDateString('pt-BR',{day:'numeric',month:'short'})};
+const hojeISO=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+$('exs').innerHTML=Object.keys(OS).map(k=>`<button type="button">${k}</button>`).join('');
+$('exs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('code').value=b.textContent;load(b.textContent)});
+$('ff').addEventListener('submit',e=>{e.preventDefault();load($('code').value.trim().toUpperCase())});
+
+const drawOS=()=>{
+  const o=OS[cur],ei=ETAPAS.findIndex(x=>x[0]===o.e);
+  const cls=o.e==='aprov'?'wait':o.e==='pronto'?'done':'';
+  $('os').innerHTML=`<div class="top"><div><h3>${cur}</h3><span>${o.r}</span></div><span class="pill ${cls}"><i></i>${ETAPAS[ei][1]}</span></div>
+  <ol class="tl">${ETAPAS.map((x,i)=>`<li class="${i<ei||o.e==='pronto'?'done':i===ei?'now':''}"><span class="dot">${i<ei||o.e==='pronto'?'✓':''}</span><div><b>${x[1]}</b><small>${x[2]}</small></div><time>${o.dt[x[0]]?fd(o.dt[x[0]]):''}</time></li>`).join('')}</ol>`;
+};
+const drawOrc=()=>{
+  const o=OS[cur],lock=o.e!=='aprov';
+  $('oh').textContent=`Orçamento de ${cur}`;
+  $('ol').textContent=lock?'Este orçamento já foi aprovado. Os itens ficam aqui para consulta.':`${o.cl}, os itens obrigatórios já estão marcados. Escolha os opcionais e aprove para a revisão começar.`;
+  $('items').innerHTML=o.it.map((x,i)=>`<label class="it${x[3]?' req':''}${x[4]?'':' off'}"><input type="checkbox" data-i="${i}" ${x[4]||x[3]?'checked':''} ${x[3]||lock?'disabled':''}><b>${x[0]}${x[3]?' · obrigatório':''}</b><span class="pr">${brl(x[2])}</span>${x[1]?`<small>${x[1]}</small>`:''}</label>`).join('');
+  o.it.forEach(x=>{if(x[3])x[4]=1});
+  $('items').querySelectorAll('.it').forEach((l,i)=>l.classList.toggle('off',!o.it[i][4]));
+  $('tot').textContent=brl(o.it.reduce((s,x)=>s+(x[4]?x[2]:0),0));
+  $('prazo').textContent=o.pz;
+  $('acts').hidden=lock;
+};
+$('items').addEventListener('change',e=>{const i=+e.target.dataset.i;OS[cur].it[i][4]=e.target.checked?1:0;drawOrc();$('items').querySelector(`[data-i="${i}"]`).focus()});
+$('aprovar').addEventListener('click',()=>{const o=OS[cur];o.e='rev';o.dt.aprov=hojeISO();drawOS();drawOrc();$('amsg').textContent='Aprovado nesta demonstração. A linha do tempo passou para "Em revisão"; nada foi enviado à relojoaria, que é fictícia.'});
+$('recusar').addEventListener('click',()=>{$('amsg').textContent='Na loja de verdade, o relógio seria remontado e liberado para retirada sem custo. Aqui nada foi enviado.'});
+const drawM=()=>{
+  const o=OS[cur],pos=['Mostrador para cima','Mostrador para baixo','Coroa para baixo','Coroa para cima','Coroa para a esquerda'],mx=12;
+  if(!o.m){$('ml').textContent=o.e==='pronto'?'Relógios de quartzo não passam por este teste: a precisão vem do cristal.':'O teste começa depois da revisão. Até lá, esta é a nossa meta para o seu relógio.';$('mr').innerHTML=pos.map(p=>`<div class="mrow"><span>${p}</span><div class="axisz"><span class="band8" style="left:${50-8/mx*50}%;width:${8/mx*100}%"></span></div><b>—</b></div>`).join('');return}
+  $('ml').textContent=`Resultado de ${cur} depois de três dias na bancada. Todas as posições dentro da meta.`;
+  $('mr').innerHTML=o.m.map((v,i)=>{const w=Math.abs(v)/mx*50;return`<div class="mrow"><span>${pos[i]}</span><div class="axisz"><span class="band8" style="left:${50-8/mx*50}%;width:${8/mx*100}%"></span><span class="mbar" style="left:${v<0?50-w:50}%;width:${w}%"></span></div><b>${v>0?'+':''}${v} s/dia</b></div>`}).join('');
+};
+const load=c=>{
+  if(!OS[c]){$('err').textContent=`Não encontramos a ordem ${c||'sem código'}. Confira o recibo ou use um dos códigos de exemplo.`;return}
+  $('err').textContent='';$('amsg').textContent='';cur=c;drawOS();drawOrc();drawM();
+};
+load('PT-4821');
+}
+</script>
+</body>
+</html>

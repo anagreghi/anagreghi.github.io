@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lá 440 afinação de pianos</title>
+<meta name="claude:search" content="Site de agendamento de um afinador de pianos. O visitante toca um teclado ilustrado, escolhe o serviço e a região, navega num calendário mensal, vê os horários livres de cada dia e monta o agendamento com a taxa de deslocamento calculada. Visual preto e branco de teclas de piano com vermelho de feltro. Sistema de reservas, agenda online, projeto de portfólio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f0);--soft:light-dark(#5c5c5c,#b3b3ae);
+--hero:#141414;--felt:#c0213a;--card:light-dark(#f4f4f2,#1d1d1d);--line:light-dark(#e2e2de,#2e2e2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,5.2vw,60px)}
+h2{font-size:clamp(32px,3.8vw,46px);margin-bottom:12px}
+h3{font-size:22px}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;max-width:62ch;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--hero);color:#fff;padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font:700 24px "Bodoni Moda",Georgia,serif;text-decoration:none;margin-right:auto}
+.logo span{color:var(--felt)}
+nav a:not(.logo){text-decoration:none;font-weight:500;padding:10px 2px}
+nav a:not(.logo):hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:4px;font:700 16px Karla,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--felt);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,rect:focus-visible{outline:3px solid var(--felt);outline-offset:3px}
+header{background:var(--hero);color:#fff;padding-bottom:0}
+header .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+header .lead{color:#c9c9c4}
+.facts{display:flex;gap:28px;flex-wrap:wrap}
+.facts b{display:block;font:700 34px "Bodoni Moda",Georgia,serif}
+.facts span{color:#c9c9c4;font-size:15px}
+.kb{margin-top:32px;background:linear-gradient(#3a0a12,#1c0509);padding:16px 2vw 0;border-radius:10px 10px 0 0;border-top:6px solid var(--felt)}
+#kb{width:100%;display:block}
+#kb rect{cursor:pointer}
+.hint{color:#c9c9c4;font-size:14px;margin:10px 0 0}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.opt{display:grid;gap:10px}
+.opt button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;padding:14px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px Karla,sans-serif;cursor:pointer;min-height:44px}
+.opt button small{grid-column:1/-1;color:var(--soft);font-size:14px}
+.opt button b{font-weight:700}
+.opt button[aria-pressed=true]{border-color:var(--felt);box-shadow:inset 0 0 0 1.5px var(--felt)}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+select,input{font:16px Karla,sans-serif;padding:12px 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.cal{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:16px}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.calh button{min-width:44px;min-height:44px;border-radius:6px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.calh button:disabled{opacity:.3}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.grid .wd{font-size:13px;color:var(--soft);padding:4px 0}
+.grid button{aspect-ratio:1;min-height:40px;border-radius:6px;border:0;background:var(--card);color:var(--ink);font:500 16px Karla,sans-serif;cursor:pointer;position:relative}
+.grid button:disabled{background:transparent;color:var(--soft);opacity:.45;cursor:default;text-decoration:line-through}
+.grid button.few::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--felt)}
+.grid button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.slots button{min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Karla,sans-serif;cursor:pointer}
+.slots button:disabled{text-decoration:line-through;opacity:.4;cursor:default}
+.slots button[aria-pressed=true]{background:var(--felt);color:#fff;border-color:var(--felt)}
+.leg{font-size:14px;color:var(--soft);margin-top:10px}
+.sum{margin-top:28px;background:var(--hero);color:#fff;border-radius:10px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}
+.sum dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}
+.sum dt{color:#c9c9c4}.sum dd{margin:0;font-weight:700}
+.sum .tot{font:700 clamp(34px,4vw,44px) "Bodoni Moda",Georgia,serif}
+.sum form{display:grid;gap:10px}
+.sum input{background:#222;color:#fff;border-color:#444}
+#ok{font-size:15px;color:#f3c3cb;min-height:1.6em;margin:0}
+.alt{background:var(--card)}
+.when{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:28px}
+.when div{background:var(--bg);border-radius:10px;padding:22px;display:grid;gap:6px;align-content:start}
+.when p{margin:0;color:var(--soft)}
+footer{background:var(--hero);color:#fff}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer small{font-size:14px;color:#c9c9c4}
+@media(max-width:860px){header .top,.step,.sum{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#topo">Lá <span>440</span></a>
+  <span class="links"><a href="#agendar">Agendar</a> <a href="#quando">Quando afinar</a></span>
+  <a class="btn" href="#agendar">Marcar visita</a>
+</div></nav>
+
+<header id="topo" class="band"><div class="in">
+  <div class="top">
+    <div>
+      <h1>Afinação de pianos na sua casa, com hora marcada</h1>
+      <p class="lead">Pianos verticais e de cauda em São Paulo e Grande SP. Escolha o dia e o horário livres na agenda e receba a confirmação no WhatsApp.</p>
+    </div>
+    <div class="facts"><div><b>1h30</b><span>visita média de afinação</span></div><div><b>2 vezes</b><span>por ano, o ideal para quem toca sempre</span></div></div>
+  </div>
+  <div class="kb">
+    <svg id="kb" viewBox="0 0 1050 230" role="group" aria-label="Teclado de duas oitavas: toque as teclas para ouvir"></svg>
+    <p class="hint">Toque as teclas. O lá marcado vibra a 440 Hz, a nota de referência de toda afinação.</p>
+  </div>
+</div></header>
+
+<section id="agendar" class="band alt"><div class="in">
+  <h2>Agende a visita</h2>
+  <p class="lead">Dias com ponto vermelho têm poucos horários sobrando. Domingos não há atendimento.</p>
+  <div class="step">
+    <div class="opt" id="svc" role="group" aria-label="Serviço"></div>
+    <div>
+      <label for="reg">Região<select id="reg"></select></label>
+      <div class="cal" style="margin-top:16px">
+        <div class="calh"><button type="button" id="prev" aria-label="Mês anterior">‹</button><b id="mes"></b><button type="button" id="next" aria-label="Próximo mês">›</button></div>
+        <div class="grid" id="grid"></div>
+        <div class="slots" id="slots"></div>
+        <p class="leg" id="leg">Escolha um dia para ver os horários.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sum">
+    <div><dl id="res"></dl><div class="tot" id="tot"></div></div>
+    <form id="f">
+      <label for="nome">Nome<input id="nome" required autocomplete="name"></label>
+      <label for="tel">WhatsApp<input id="tel" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label>
+      <button class="btn" type="submit" id="go" disabled>Confirmar agendamento</button>
+      <p id="ok" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+<section id="quando" class="band"><div class="in">
+  <h2>Quando o piano pede afinação</h2>
+  <p class="lead">A afinação se perde com o tempo e, mais rápido, com a mudança de umidade, que faz o tampo harmônico inchar e encolher.</p>
+  <div class="when">
+    <div><h3>Uma ou duas vezes por ano</h3><p>Para pianos tocados com frequência. Em casa de uso leve, uma vez por ano costuma bastar.</p></div>
+    <div><h3>Depois de uma mudança</h3><p>Espere algumas semanas o piano se acostumar ao novo ambiente e só então afine.</p></div>
+    <div><h3>Teclas lentas ou presas</h3><p>Aí não é afinação, é regulagem da mecânica. Escolha o serviço completo.</p></div>
+    <div><h3>Antes de comprar usado</h3><p>Uma avaliação mostra o estado das cordas, cravelhas e martelos antes de você pagar.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <span class="logo">Lá <span>440</span></span>
+  <small>Serviço fictício, criado como projeto de portfólio. Preços e horários são exemplos. (11) 5555-0440</small>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const kb=$('kb');
+const nomes=['dó','ré','mi','fá','sol','lá','si'];
+const blackAfter=[0,1,3,4,5];
+let ctx;
+const tocar=f=>{try{ctx=ctx||new AudioContext();const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.25,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.6);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.7)}catch(e){}};
+const semi=[0,2,4,5,7,9,11];
+let w='',b='';
+for(let i=0;i<14;i++){
+  const oct=Math.floor(i/7),n=i%7,s=semi[n]+12*oct,f=261.63*2**(s/12),x=i*75,la=oct===0&&n===5;
+  w+=`<rect x="${x+2}" y="0" width="71" height="222" rx="5" fill="${la?'#fbe9ec':'#fbfbf8'}" data-f="${f}" tabindex="0" aria-label="${nomes[n]}${la?', 440 hertz':''}"/><rect x="${x+2}" y="208" width="71" height="14" rx="5" fill="#d9d9d2" pointer-events="none"/>`;
+  if(la)w+=`<text x="${x+37}" y="190" text-anchor="middle" font-family="Karla,sans-serif" font-weight="700" font-size="18" fill="#c0213a" pointer-events="none">Lá 440</text>`;
+  if(blackAfter.includes(n))b+=`<rect x="${x+52}" y="0" width="44" height="138" rx="4" fill="#161616" data-f="${f*2**(1/12)}" tabindex="0" aria-label="${nomes[n]} sustenido"/><rect x="${x+58}" y="4" width="32" height="120" rx="3" fill="#3a3a3a" pointer-events="none"/>`;
+}
+kb.innerHTML=w+b;
+const hit=e=>{const r=e.target.closest('rect[data-f]');if(!r)return;tocar(+r.dataset.f);const o=r.getAttribute('fill');r.setAttribute('fill',o==='#161616'?'#c0213a':'#e9c7cd');setTimeout(()=>r.setAttribute('fill',o),180)};
+kb.addEventListener('click',hit);
+kb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(e)}});
+
+const svcs=[{id:'af',n:'Afinação',p:280,d:'Uma passada completa nas 88 notas, com ajuste fino de uníssonos.'},{id:'reg',n:'Afinação e regulagem',p:650,d:'Inclui a mecânica: teclas, martelos e abafadores.'},{id:'av',n:'Avaliação para compra',p:200,d:'Laudo do estado do piano antes de você fechar negócio.'}];
+const regs=[['Centro e Zona Sul',0],['Zona Oeste',30],['Zona Norte e Leste',50],['Grande São Paulo',90]];
+const st={svc:'af',reg:0,mo:0,day:null,slot:null};
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+$('reg').innerHTML=regs.map((r,i)=>`<option value="${i}">${r[0]}${r[1]?` (+${brl(r[1])} de deslocamento)`:''}</option>`).join('');
+const drawSvc=()=>{$('svc').innerHTML=svcs.map(s=>`<button type="button" data-id="${s.id}" aria-pressed="${st.svc===s.id}"><b>${s.n}</b><b>${brl(s.p)}</b><small>${s.d}</small></button>`).join('')};
+$('svc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.svc=b.dataset.id;drawSvc();$('svc').querySelector(`[data-id="${st.svc}"]`).focus();sum()});
+$('reg').addEventListener('change',e=>{st.reg=+e.target.value;sum()});
+
+const horas=['8h30','10h30','14h','16h'];
+const hoje=new Date();hoje.setHours(0,0,0,0);
+const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const taken=(d,i)=>(d.getDate()*7+d.getMonth()*3+i*5)%4===0||(d.getDate()+i)%6===0;
+const livres=d=>horas.filter((_,i)=>!taken(d,i)).length;
+const drawCal=()=>{
+  const base=new Date(hoje.getFullYear(),hoje.getMonth()+st.mo,1),y=base.getFullYear(),m=base.getMonth();
+  $('mes').textContent=`${meses[m]} de ${y}`;$('prev').disabled=st.mo===0;$('next').disabled=st.mo===2;
+  const n=new Date(y,m+1,0).getDate(),pad=base.getDay();
+  let h=['D','S','T','Q','Q','S','S'].map(x=>`<span class="wd">${x}</span>`).join('')+'<span></span>'.repeat(pad);
+  for(let i=1;i<=n;i++){
+    const d=new Date(y,m,i),k=d.getTime(),off=d<=hoje||d.getDay()===0||livres(d)===0,l=livres(d);
+    h+=`<button type="button" data-k="${k}" ${off?'disabled':''} class="${!off&&l<=2?'few':''}" aria-pressed="${st.day===k}" aria-label="${i} de ${meses[m]}${off?', sem horários':`, ${l} horários livres`}">${i}</button>`;
+  }
+  $('grid').innerHTML=h;
+};
+const drawSlots=()=>{
+  if(!st.day){$('slots').innerHTML='';return}
+  const d=new Date(st.day);
+  $('slots').innerHTML=horas.map((x,i)=>`<button type="button" data-s="${x}" ${taken(d,i)?'disabled':''} aria-pressed="${st.slot===x}">${x}</button>`).join('');
+  $('leg').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+};
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;st.day=+b.dataset.k;st.slot=null;drawCal();drawSlots();sum();$('grid').querySelector(`[data-k="${st.day}"]`).focus()});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;st.slot=b.dataset.s;drawSlots();sum();$('slots').querySelector(`[data-s="${st.slot}"]`).focus()});
+$('prev').addEventListener('click',()=>{st.mo--;drawCal()});
+$('next').addEventListener('click',()=>{st.mo++;drawCal()});
+
+const sum=()=>{
+  const s=svcs.find(x=>x.id===st.svc),r=regs[st.reg];
+  const dia=st.day?new Date(st.day).toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}):'escolha no calendário';
+  $('res').innerHTML=`<dt>Serviço</dt><dd>${s.n}</dd><dt>Região</dt><dd>${r[0]}</dd><dt>Quando</dt><dd>${dia}${st.slot?' às '+st.slot:''}</dd>`;
+  $('tot').textContent=brl(s.p+r[1]);
+  $('go').disabled=!(st.day&&st.slot);
+};
+$('f').addEventListener('submit',e=>{e.preventDefault();$('ok').textContent='Agendamento montado só nesta demonstração: o serviço é fictício e nada foi enviado.'});
+drawSvc();drawCal();drawSlots();sum();
+}
+</script>
+</body>
+</html>

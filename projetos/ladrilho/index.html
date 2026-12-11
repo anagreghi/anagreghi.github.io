@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficina Ladrilho restauro</title>
+<meta name="claude:search" content="Portfólio de obras de uma oficina que restaura e fabrica ladrilho hidráulico. Na abertura, um comparador de antes e depois que se arrasta sobre um piso gasto e restaurado; abaixo, uma galeria filtrável de obras que abrem ampliadas, e as etapas de fabricação do ladrilho. Visual vermelho óxido, ocre e preto. Galeria de projetos, antes e depois, portfólio de arquitetura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#161210);--ink:light-dark(#1d1d1b,#f3efe9);--soft:light-dark(#5f5a55,#b9b1a8);
+--oxi:light-dark(#a3261d,#6e1912);--ocre:#e0a526;--card:light-dark(#f5f1ec,#221c19);--line:light-dark(#e4ddd4,#3a302b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1;margin:0}
+h1{font-size:clamp(42px,6vw,72px)}
+h2{font-size:clamp(36px,4.4vw,54px);margin-bottom:12px}
+h3{font-size:26px}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;max-width:62ch;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--oxi);color:#fff;padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font:800 28px "Big Shoulders Display",Impact,sans-serif;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+nav a:not(.logo){text-decoration:none;font-weight:600;padding:10px 2px}
+nav a:not(.logo):hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:2px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--ocre);color:#1d1d1b}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
+header{background:var(--oxi);color:#fff}
+header .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,56px);align-items:center}
+header .lead{color:#f4d3cf}
+.nums{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+.nums b{display:block;font:800 44px "Big Shoulders Display",Impact,sans-serif;color:var(--ocre)}
+.nums span{font-size:15px;color:#f4d3cf}
+.cmp{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;--x:50%;user-select:none;touch-action:pan-y;box-shadow:12px 12px 0 #1d1d1b}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cmp .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.cmp .handle::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;color:#1d1d1b;display:grid;place-items:center;font:700 18px Inter,sans-serif}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp:has(input:focus-visible){outline:3px solid var(--ocre);outline-offset:4px}
+.tag{position:absolute;top:12px;padding:4px 10px;background:#1d1d1bcc;color:#fff;font-size:14px;font-weight:600;border-radius:2px;pointer-events:none}
+.tag.a{left:12px}.tag.b{right:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.filters button{min-height:44px;padding:0 18px;border-radius:2px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.gal button{all:unset;cursor:pointer;display:grid;gap:10px;border-radius:2px}
+.gal button:focus-visible{outline:3px solid var(--ocre);outline-offset:4px}
+.gal svg{width:100%;aspect-ratio:1;display:block;border-radius:2px;transition:transform .2s}
+.gal button:hover svg{transform:translateY(-4px)}
+.gal span{color:var(--soft);font-size:15px}
+.gal b{font-size:18px}
+#count{color:var(--soft);font-size:15px}
+.alt{background:var(--card)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;margin-top:28px;border-top:3px solid var(--ink)}
+.how div{padding:20px 20px 20px 0;display:grid;gap:8px;align-content:start}
+.how svg{width:64px;height:64px}
+.how p{margin:0;color:var(--soft)}
+dialog{border:0;padding:0;max-width:min(980px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);border-radius:4px}
+dialog::backdrop{background:#000b}
+.dl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding:24px;align-items:start}
+.dl .cmp{box-shadow:none}
+.dl dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:16px 0}
+.dl dt{color:var(--soft)}.dl dd{margin:0;font-weight:600}
+.x{min-height:44px;padding:0 18px;border-radius:2px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+footer{background:#1d1d1b;color:#fff}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer small{font-size:14px;color:#cfc7be}
+@media(max-width:860px){header .top,.dl{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(prefers-reduced-motion:reduce){.gal svg{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#topo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" fill="#e0a526"/><path d="M14 2L26 14L14 26L2 14Z" fill="#1d1d1b"/><circle cx="14" cy="14" r="4" fill="#fff"/></svg>Oficina Ladrilho</a>
+  <span class="links"><a href="#obras">Obras</a> <a href="#fabrica">Como fazemos</a></span>
+  <a class="btn" href="#contato">Pedir visita técnica</a>
+</div></nav>
+
+<header id="topo" class="band"><div class="in top">
+  <div>
+    <h1>Pisos de ladrilho hidráulico devolvidos ao desenho original</h1>
+    <p class="lead">Restauramos pisos antigos peça por peça e fabricamos réplicas para completar o que se perdeu. Arraste a linha sobre a foto para comparar.</p>
+    <div class="nums"><div><b>140</b><span>desenhos em molde de latão</span></div><div><b>1 a 1</b><span>peças moldadas uma de cada vez</span></div></div>
+  </div>
+  <div class="cmp" id="hero" style="--x:55%"></div>
+</div></header>
+
+<section id="obras" class="band"><div class="in">
+  <h2>Obras</h2>
+  <p class="lead">Toque numa obra para ampliar. Nas de restauro, dá para comparar o antes e o depois.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filtrar obras"></div>
+  <p id="count" role="status"></p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="fabrica" class="band alt"><div class="in">
+  <h2>Ladrilho hidráulico não vai ao forno</h2>
+  <p class="lead">É cimento e pigmento prensados, e a cura é feita na água. Por isso cada peça leva semanas entre o molde e o piso.</p>
+  <div class="how" id="how"></div>
+</div></section>
+
+<section id="contato" class="band"><div class="in">
+  <h2>Visita técnica</h2>
+  <p class="lead">Avaliamos o piso no local, levantamos quantas peças precisam ser refeitas e se o desenho já existe no nosso acervo de moldes. A visita custa R$ 250 em São Paulo e é abatida do orçamento se a obra for fechada.</p>
+  <p class="lead">(11) 5555-0170 · contato@oficinaladrilho.exemplo</p>
+</div></section>
+
+<footer class="band"><div class="in">
+  <span class="logo">Oficina Ladrilho</span>
+  <small>Oficina fictícia, criada como projeto de portfólio. As obras são ilustrações, não fotos de projetos reais.</small>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dl">
+  <div class="cmp" id="big"></div>
+  <div>
+    <h3 id="dt"></h3>
+    <p id="dd" class="lead" style="font-size:16px"></p>
+    <dl id="dm"></dl>
+    <div class="row"><button class="x" type="button" id="prev">‹ Anterior</button><button class="x" type="button" id="next">Próxima ›</button><button class="x" type="button" id="close">Fechar</button></div>
+  </div>
+</div></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const PAL={
+  ocre:['#f4efe6','#e0a526','#1d1d1b','#a3261d'],
+  verde:['#eef0ea','#7f9f92','#1d1d1b','#c9b27c'],
+  azul:['#f2f2ee','#2f5f8a','#1d1d1b','#d9a441'],
+  rosa:['#f6eee9','#c9706a','#3b2a26','#8aa39b'],
+  pb:['#f4f2ee','#1d1d1b','#8b8680','#c9c4bd'],
+};
+const motif=(t,p)=>{
+  const [bg,a,b,c]=p;
+  const q=[
+    `<rect width="100" height="100" fill="${bg}"/><path d="M50 8L92 50L50 92L8 50Z" fill="${a}"/><path d="M50 28L72 50L50 72L28 50Z" fill="${bg}"/><circle cx="50" cy="50" r="9" fill="${c}"/><path d="M0 0h18A18 18 0 0 1 0 18ZM100 0v18A18 18 0 0 1 82 0ZM0 100v-18A18 18 0 0 1 18 100ZM100 100h-18A18 18 0 0 1 100 82Z" fill="${b}"/>`,
+    `<rect width="100" height="100" fill="${a}"/><circle cx="50" cy="50" r="38" fill="${bg}"/><path d="M50 14Q62 38 86 50Q62 62 50 86Q38 62 14 50Q38 38 50 14Z" fill="${c}"/><circle cx="50" cy="50" r="7" fill="${b}"/><path d="M0 0L14 0L0 14ZM100 0L86 0L100 14ZM0 100L0 86L14 100ZM100 100L86 100L100 86Z" fill="${b}"/>`,
+    `<rect width="100" height="100" fill="${bg}"/><path d="M0 0H50V50H0ZM50 50H100V100H50Z" fill="${a}"/><path d="M50 0A50 50 0 0 1 100 50H50ZM0 50H50V100A50 50 0 0 1 0 50Z" fill="${c}"/><circle cx="50" cy="50" r="12" fill="${b}"/>`,
+    `<rect width="100" height="100" fill="${bg}"/><path d="M0 50Q25 20 50 50T100 50" stroke="${a}" stroke-width="12" fill="none"/><path d="M50 0Q20 25 50 50T50 100" stroke="${c}" stroke-width="12" fill="none"/><rect x="40" y="40" width="20" height="20" fill="${b}" transform="rotate(45 50 50)"/><path d="M0 0h100v100H0Z" fill="none" stroke="${b}" stroke-width="4"/>`,
+  ];
+  return q[t];
+};
+let uid=0;
+const floor=(t,pal,n,damaged)=>{
+  const id='p'+(uid++),p=PAL[pal],s=400/n;
+  let dmg='';
+  if(damaged){
+    let r=t*7+n;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+    dmg+=`<rect width="400" height="300" fill="#5a4630" opacity=".32"/>`;
+    for(let i=0;i<5;i++){const x=Math.floor(rnd()*n)*s,y=Math.floor(rnd()*(300/s))*s;dmg+=`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#8d8a84"/><rect x="${x}" y="${y}" width="${s}" height="${s}" fill="none" stroke="#6b6863" stroke-width="2"/>`}
+    for(let i=0;i<6;i++){let x=rnd()*400,y=rnd()*300,d=`M${x} ${y}`;for(let k=0;k<5;k++){x+=rnd()*50-25;y+=rnd()*50-10;d+=`L${x} ${y}`}dmg+=`<path d="${d}" stroke="#2a2118" stroke-width="2" fill="none" opacity=".7"/>`}
+    for(let i=0;i<4;i++)dmg+=`<ellipse cx="${rnd()*400}" cy="${rnd()*300}" rx="${30+rnd()*40}" ry="${20+rnd()*30}" fill="#3b2c1c" opacity=".22"/>`;
+  }
+  return`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="${id}" width="${s}" height="${s}" patternUnits="userSpaceOnUse"><g transform="scale(${s/100})">${motif(t,p)}</g></pattern></defs><rect width="400" height="300" fill="url(#${id})"/>${dmg}</svg>`;
+};
+const cmp=(el,t,pal,n,withBefore)=>{
+  el.innerHTML=floor(t,pal,n,false)+(withBefore?floor(t,pal,n,true).replace('<svg','<svg class="before"')+'<span class="tag a">Antes</span><span class="tag b">Depois</span><div class="handle"></div><input type="range" min="0" max="100" value="55" aria-label="Comparar antes e depois">':'');
+  const r=el.querySelector('input');
+  if(r)r.addEventListener('input',()=>el.style.setProperty('--x',r.value+'%'));
+};
+cmp($('hero'),0,'ocre',6,true);
+
+const obras=[
+  {n:'Casa da Rua Itápolis',l:'Pacaembu, São Paulo',ti:'Restauro',t:0,p:'ocre',m:64,a:2025,d:'Piso de 1938 na sala e no corredor, com 210 peças refeitas a partir de um molde que já tínhamos.'},
+  {n:'Bar do Largo',l:'Santa Cecília, São Paulo',ti:'Piso novo',t:2,p:'pb',m:48,a:2025,d:'Desenho geométrico em preto e cinza, assentado em diagonal no salão.'},
+  {n:'Sobrado em Paranapiacaba',l:'Santo André',ti:'Restauro',t:1,p:'verde',m:36,a:2024,d:'Peças inglesas do começo do século passado, limpas, consolidadas e completadas.'},
+  {n:'Cozinha Vila Mariana',l:'Vila Mariana, São Paulo',ti:'Réplica',t:3,p:'azul',m:18,a:2024,d:'Réplica de um desenho achado numa caixa de peças soltas da obra.'},
+  {n:'Capela de fazenda',l:'Itu',ti:'Restauro',t:2,p:'rosa',m:90,a:2023,d:'Nave inteira, com faixa de borda reconstruída a partir de fotografias antigas.'},
+  {n:'Ateliê de cerâmica',l:'Pinheiros, São Paulo',ti:'Piso novo',t:0,p:'verde',m:30,a:2023,d:'Paleta de verde e areia escolhida para conversar com as peças da cliente.'},
+  {n:'Varanda em Campinas',l:'Cambuí, Campinas',ti:'Réplica',t:1,p:'ocre',m:22,a:2022,d:'Varanda externa com peças de reposição na mesma cor do piso de 1950.'},
+  {n:'Escadaria do edifício Aurora',l:'Centro, São Paulo',ti:'Restauro',t:3,p:'pb',m:55,a:2022,d:'Patamares de escada com desgaste forte na passagem, refeitos sem trocar o resto.'},
+];
+const tipos=['Todas','Restauro','Réplica','Piso novo'];
+let fil='Todas',vis=[],cur=0;
+const drawFil=()=>{$('filters').innerHTML=tipos.map(t=>`<button type="button" aria-pressed="${t===fil}">${t}</button>`).join('')};
+const drawGal=()=>{
+  vis=obras.filter(o=>fil==='Todas'||o.ti===fil);
+  $('count').textContent=`${vis.length} ${vis.length===1?'obra':'obras'}`;
+  $('gal').innerHTML=vis.map((o,i)=>`<button type="button" data-i="${i}">${floor(o.t,o.p,4,false).replace('viewBox="0 0 400 300"','viewBox="0 0 300 300"')}<b>${o.n}</b><span>${o.ti} · ${o.l} · ${o.m} m²</span></button>`).join('');
+};
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fil=b.textContent;drawFil();drawGal();$('filters').querySelector('[aria-pressed=true]').focus()});
+const dlg=$('dlg');
+const open=i=>{
+  cur=(i+vis.length)%vis.length;const o=vis[cur];
+  $('big').style.setProperty('--x','55%');cmp($('big'),o.t,o.p,5,o.ti==='Restauro');
+  $('dt').textContent=o.n;$('dd').textContent=o.d;
+  $('dm').innerHTML=`<dt>Tipo</dt><dd>${o.ti}</dd><dt>Local</dt><dd>${o.l}</dd><dt>Área</dt><dd>${o.m} m²</dd><dt>Ano</dt><dd>${o.a}</dd>`;
+  if(!dlg.open)dlg.showModal();
+};
+$('gal').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)open(+b.dataset.i)});
+$('prev').addEventListener('click',()=>open(cur-1));$('next').addEventListener('click',()=>open(cur+1));
+$('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('keydown',e=>{if(e.target.type==='range')return;if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
+drawFil();drawGal();
+
+const how=[
+  ['Molde de latão','O desenho vira uma grade de latão; cada cor recebe uma calha separada.','<rect x="8" y="8" width="48" height="48" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 8v48M8 32h48M14 14l36 36M50 14L14 50" stroke="#e0a526" stroke-width="3"/>'],
+  ['Camada de cor','Cimento branco e pigmento mineral, despejados à mão em cada calha.','<rect x="8" y="8" width="48" height="48" fill="#e0a526"/><path d="M32 8L56 32L32 56L8 32Z" fill="#a3261d"/>'],
+  ['Prensa hidráulica','A peça é prensada com a camada de base por baixo, de onde vem o nome.','<rect x="12" y="6" width="40" height="12" fill="currentColor"/><rect x="28" y="18" width="8" height="18" fill="currentColor"/><rect x="10" y="40" width="44" height="10" fill="#a3261d"/><rect x="6" y="52" width="52" height="6" fill="currentColor"/>'],
+  ['Cura na água','Semanas de cura úmida até o cimento ganhar resistência para o piso.','<path d="M6 40q13-8 26 0t26 0V58H6Z" fill="#2f5f8a"/><rect x="18" y="20" width="28" height="22" fill="#e0a526"/>'],
+];
+$('how').innerHTML=how.map(h=>`<div><svg viewBox="0 0 64 64" aria-hidden="true">${h[2]}</svg><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('');
+}
+</script>
+</body>
+</html>

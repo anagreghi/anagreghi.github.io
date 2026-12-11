@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festival Ponteio</title>
+<meta name="claude:search" content="Site de um festival de viola caipira de dois dias ao ar livre. Tem contagem regressiva, programação em grade por palco e horário, filtro por palco, agenda pessoal salva no navegador com aviso de shows no mesmo horário, e venda de ingressos com quantidades e total. Ilustração de palco com bandeirinhas entre morros. Site de evento, line-up, programação de festival, projeto de portfólio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10161a);--ink:light-dark(#1a1f24,#eef3f5);--soft:light-dark(#56616b,#a9b6bf);
+--red:#d7263d;--sky:light-dark(#9fd8ef,#1d3a4a);--card:light-dark(#f2f8fb,#182329);--line:light-dark(#dce8ee,#2a3a43);
+--s1:#d7263d;--s2:#2f7d4a;--s3:#e88a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.02;margin:0}
+h1{font-size:clamp(44px,6.5vw,80px)}
+h2{font-size:clamp(34px,4.2vw,52px);margin-bottom:12px}
+h3{font-size:22px}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;max-width:62ch;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font:28px "Lilita One",Impact,sans-serif;text-decoration:none;margin-right:auto}
+nav a:not(.logo){text-decoration:none;font-weight:800;padding:10px 2px}
+nav a:not(.logo):hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:800 16px Mulish,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--red);color:#fff}
+nav .btn{background:#fff;color:var(--red)}
+button:focus-visible,a:focus-visible{outline:3px solid #1a1f24;outline-offset:3px}
+header{position:relative;background:var(--sky);overflow:hidden;padding-bottom:0}
+header .in{position:relative;z-index:1}
+header svg{display:block;width:calc(100% + 2 * max(5vw,16px));max-width:none;height:auto;margin-top:-40px;margin-left:calc(max(5vw,16px) * -1)}
+.when{font-weight:800;font-size:20px;margin:12px 0 18px}
+.cd{display:flex;gap:10px;flex-wrap:wrap}
+.cd div{background:var(--bg);border-radius:14px;padding:10px 16px;min-width:86px;text-align:center}
+.cd b{display:block;font:40px/1 "Lilita One",Impact,sans-serif;color:var(--red)}
+.cd span{font-size:14px;color:var(--soft)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0}
+.bar button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 15px Mulish,sans-serif;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar i{width:12px;height:12px;border-radius:50%}
+.bar .sep{width:1px;height:28px;background:var(--line)}
+#warn{min-height:1.6em;font-weight:800;color:var(--red);margin:0 0 10px}
+.sched{display:grid;grid-template-columns:3.2em repeat(3,minmax(0,1fr));gap:10px}
+.hd{font-weight:800;padding:8px 10px;border-radius:10px;color:#fff;text-align:center}
+.col{position:relative;height:calc(9 * 76px);background:repeating-linear-gradient(var(--card) 0 75px,var(--line) 75px 76px);border-radius:10px}
+.hrs{position:relative;height:calc(9 * 76px);font-size:13px;color:var(--soft)}
+.hrs span{position:absolute;right:4px;transform:translateY(-50%)}
+.show{position:absolute;left:5px;right:5px;border-radius:10px;padding:8px 10px;background:var(--bg);border-left:6px solid var(--c);box-shadow:0 1px 0 var(--line),0 4px 14px #0000001a;display:grid;gap:2px;align-content:start;overflow:hidden}
+.show b{font-size:15px;line-height:1.25}
+.show small{font-size:13px;color:var(--soft)}
+.show button{position:absolute;top:6px;right:6px;min-width:40px;min-height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.show button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.show.clash{outline:3px dashed var(--red);outline-offset:-3px}
+.show.dim{opacity:.35}
+.show .t{padding-right:40px}
+.tk{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.tick{display:grid;gap:12px}
+.tick div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.tick small{color:var(--soft);grid-column:1}
+.qty{grid-row:1/3;grid-column:2;display:flex;align-items:center;gap:8px}
+.qty button{min-width:44px;min-height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font:800 20px Mulish,sans-serif;cursor:pointer}
+.qty b{min-width:1.5em;text-align:center;font-size:18px}
+.cart{background:var(--red);color:#fff;border-radius:20px;padding:24px;display:grid;gap:12px}
+.cart b{font:48px "Lilita One",Impact,sans-serif}
+.cart .btn{background:#fff;color:var(--red)}
+.cart .btn:disabled{opacity:.5}
+#msg{font-size:15px;min-height:1.6em;margin:0}
+.alt{background:var(--card)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}
+.info div{background:var(--bg);border-radius:16px;padding:20px}
+.info p{margin:6px 0 0;color:var(--soft)}
+footer{background:var(--red);color:#fff}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer small{font-size:14px}
+@media(max-width:760px){
+  nav .links{display:none}.tk{grid-template-columns:minmax(0,1fr)}
+  .sched{grid-template-columns:minmax(0,1fr)}.hrs{display:none}
+  .col{height:auto;background:none;display:grid;gap:10px}
+  .show{position:static;min-height:0!important}
+  header svg{margin-top:0}
+}
+@media(prefers-reduced-motion:no-preference){.flag{animation:sway 3s ease-in-out infinite alternate;transform-origin:top center;transform-box:fill-box}}
+@keyframes sway{to{transform:rotate(6deg)}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#topo">Ponteio</a>
+  <span class="links"><a href="#programa">Programação</a> <a href="#info">Como chegar</a></span>
+  <a class="btn" href="#ingressos">Ingressos</a>
+</div></nav>
+
+<header id="topo" class="band"><div class="in">
+  <h1>Festival Ponteio de viola caipira</h1>
+  <p class="when">12 e 13 de junho de 2027 · Sítio Ribeirão, Cunha (SP)</p>
+  <div class="cd" id="cd" aria-live="polite"></div>
+</div>
+<svg viewBox="0 0 1400 430" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Palco de lona vermelha entre morros, com varais de bandeirinhas e uma viola no telão">
+  <circle cx="1180" cy="150" r="70" fill="#ffd54a"/>
+  <path d="M0 260Q200 170 420 230T880 200T1400 220V430H0Z" fill="#a9d3a3"/>
+  <path d="M0 300Q260 230 520 290T1000 260T1400 300V430H0Z" fill="#6fb36b"/>
+  <path d="M0 350Q300 300 700 340T1400 330V430H0Z" fill="#3f8f4d"/>
+  <g transform="translate(560 150)">
+    <path d="M-20 200L140 20L300 200Z" fill="#b51d31"/><path d="M140 20L300 200H220Z" fill="#8f1626"/>
+    <path d="M-10 200h300v-6H-10z" fill="#fff"/>
+    <rect x="10" y="200" width="260" height="70" fill="#5b3a22"/><rect x="10" y="200" width="260" height="8" fill="#7d5233"/>
+    <rect x="70" y="105" width="140" height="80" rx="6" fill="#1a1f24"/>
+    <g transform="translate(140 145) rotate(-30)"><path d="M-14 -10c-10 0-14 6-14 12s5 8 5 10-8 4-8 12 8 12 17 12 17-4 17-12-8-10-8-12 5-4 5-10-4-12-14-12z" fill="#e88a1a"/><rect x="-3" y="-50" width="6" height="42" fill="#c86f10"/><circle cx="0" cy="8" r="4" fill="#1a1f24"/></g>
+  </g>
+  <path d="M0 120Q350 200 700 150" stroke="#1a1f24" stroke-width="2" fill="none"/>
+  <path d="M700 150Q1050 200 1400 110" stroke="#1a1f24" stroke-width="2" fill="none"/>
+  <g id="flags"></g>
+  <g fill="#1a1f24"><circle cx="420" cy="380" r="14"/><rect x="408" y="392" width="24" height="40" rx="10"/><circle cx="470" cy="372" r="13"/><rect x="459" y="384" width="22" height="46" rx="10"/><circle cx="900" cy="378" r="14"/><rect x="888" y="390" width="24" height="40" rx="10"/><circle cx="950" cy="384" r="12"/><rect x="940" y="395" width="20" height="36" rx="9"/><circle cx="1020" cy="374" r="13"/><rect x="1009" y="386" width="22" height="44" rx="10"/></g>
+</svg>
+</header>
+
+<section id="programa" class="band"><div class="in">
+  <h2>Programação</h2>
+  <p class="lead">Marque os shows com ★ para montar a sua agenda. Se dois shows marcados se cruzarem, eles ficam com borda tracejada.</p>
+  <div class="bar" id="days" role="group" aria-label="Dia"></div>
+  <div class="bar" id="stages" role="group" aria-label="Palcos"></div>
+  <p id="warn" role="status"></p>
+  <div class="sched" id="sched"></div>
+</div></section>
+
+<section id="ingressos" class="band alt"><div class="in tk">
+  <div>
+    <h2>Ingressos, segundo lote</h2>
+    <div class="tick" id="tick"></div>
+  </div>
+  <div class="cart">
+    <span>Total</span><b id="tot">R$ 0,00</b>
+    <span id="cnt">Nenhum ingresso escolhido</span>
+    <button class="btn" type="button" id="buy" disabled>Comprar</button>
+    <p id="msg" role="status"></p>
+  </div>
+</div></section>
+
+<section id="info" class="band"><div class="in">
+  <h2>Como chegar e o que levar</h2>
+  <div class="info">
+    <div><h3>De carro</h3><p>Pela SP-171, sentido Cunha. Estacionamento no sítio, R$ 30 por dia.</p></div>
+    <div><h3>De van</h3><p>Saídas da rodoviária de Guaratinguetá às 12h e às 13h30, com volta à meia-noite.</p></div>
+    <div><h3>Frio de serra</h3><p>À noite a temperatura cai bastante em junho. Leve agasalho e cobertor para o gramado.</p></div>
+    <div><h3>Crianças</h3><p>Até 12 anos não pagam, acompanhadas. O Coreto tem oficinas de viola para elas.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <span class="logo">Ponteio</span>
+  <small>Festival fictício, criado como projeto de portfólio. Artistas, local, horários e preços são inventados.</small>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const cores=['#d7263d','#ffd54a','#2f7d4a','#2f6fb3','#e88a1a','#fff'];
+let fl='';
+const qb=(p0,p1,p2,t)=>(1-t)**2*p0+2*(1-t)*t*p1+t**2*p2;
+[[0,120,350,200,700,150],[700,150,1050,200,1400,110]].forEach((c,k)=>{for(let i=1;i<17;i++){const t=i/17,x=qb(c[0],c[2],c[4],t),y=qb(c[1],c[3],c[5],t);fl+=`<path class="flag" d="M${x-12} ${y}h24l-12 26z" fill="${cores[(i+k*3)%6]}"/>`}});
+$('flags').innerHTML=fl;
+
+const alvo=new Date(2027,5,12,14,0);
+const tick=()=>{
+  const ms=alvo-new Date();
+  if(ms<=0){$('cd').innerHTML='<div><b>Esta edição já aconteceu</b></div>';return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+  $('cd').innerHTML=[[d,d===1?'dia':'dias'],[h,h===1?'hora':'horas'],[m,m===1?'minuto':'minutos']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+};
+tick();setInterval(tick,3e4);
+
+const P=[{id:'t',n:'Palco Terreiro',c:'var(--s1)'},{id:'m',n:'Tenda Moda de Viola',c:'var(--s2)'},{id:'c',n:'Coreto',c:'var(--s3)'}];
+const S=[
+  [1,'t',14,15,'Catira do Bairro Alto','Catira e cururu'],[1,'t',16,17.5,'Trio Ribeirão Fundo','Moda de viola'],[1,'t',18.5,20,'Orquestra Jovem de Violas','Instrumental'],[1,'t',21,22.5,'Dona Cida e os Ponteados','Pagode de viola'],
+  [1,'m',14.5,15.5,'Roda de causos','Contação'],[1,'m',16.5,18,'Duo Serra Acima','Toada e cateretê'],[1,'m',19,20.5,'Zé Lourenço, viola solo','Instrumental'],[1,'m',21.5,23,'Cantoria de terreiro','Roda aberta'],
+  [1,'c',14,16,'Oficina: primeiros ponteados','Para crianças'],[1,'c',17,18,'Folia de Reis do Pinhal','Folia'],[1,'c',19.5,21,'Violeiras do Vale','Moda de viola'],
+  [2,'t',14,15.5,'Banda de Congada São Benedito','Congada'],[2,'t',16,17.5,'Irmãos Coqueiral','Moda de viola'],[2,'t',18,19.5,'Violas do Paraíba','Instrumental'],[2,'t',20,22,'Grande roda de encerramento','Todos os artistas'],
+  [2,'m',14,15,'Afinações da viola','Aula aberta'],[2,'m',15.5,17,'Maria do Rosário','Toada'],[2,'m',17.5,19,'Duo Pé de Serra','Pagode de viola'],
+  [2,'c',14.5,16.5,'Oficina: fazendo a sua viola de cabaça','Para crianças'],[2,'c',17,18.5,'Cururu de desafio','Repente'],[2,'c',19,20,'Recital de alunos','Escola de viola'],
+].map((s,i)=>({i:'s'+i,dia:s[0],p:s[1],a:s[2],b:s[3],n:s[4],g:s[5]}));
+let ag=[];try{ag=JSON.parse(localStorage.getItem('ponteio-agenda')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('ponteio-agenda',JSON.stringify(ag))}catch(e){}};
+const st={dia:1,on:['t','m','c'],mine:false};
+const hh=x=>`${Math.floor(x)}h${x%1?String(Math.round(x%1*60)).padStart(2,'0'):''}`;
+const clashes=()=>{const s=S.filter(x=>ag.includes(x.i)),c=new Set();s.forEach(a=>s.forEach(b=>{if(a!==b&&a.dia===b.dia&&a.a<b.b&&b.a<a.b){c.add(a.i);c.add(b.i)}}));return c};
+const drawBars=()=>{
+  $('days').innerHTML=[[1,'Sábado, 12'],[2,'Domingo, 13']].map(d=>`<button type="button" data-d="${d[0]}" aria-pressed="${st.dia===d[0]}">${d[1]}</button>`).join('')+`<span class="sep"></span><button type="button" id="mine" aria-pressed="${st.mine}">★ Só a minha agenda (${ag.length})</button>`;
+  $('stages').innerHTML=P.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="${st.on.includes(p.id)}"><i style="background:${p.c}"></i>${p.n}</button>`).join('');
+};
+const drawSched=()=>{
+  const c=clashes(),vis=P.filter(p=>st.on.includes(p.id));
+  $('sched').style.gridTemplateColumns=innerWidth>760?`3.2em repeat(${vis.length||1},minmax(0,1fr))`:'';
+  let h='<div></div>'+vis.map(p=>`<div class="hd" style="background:${p.c}">${p.n}</div>`).join('');
+  h+='<div class="hrs" aria-hidden="true">'+Array.from({length:9},(_,i)=>`<span style="top:${i*76+1}px">${14+i}h</span>`).join('')+'</div>';
+  h+=vis.map(p=>`<div class="col">${S.filter(s=>s.dia===st.dia&&s.p===p.id).map(s=>{const on=ag.includes(s.i);return`<div class="show${c.has(s.i)?' clash':''}${st.mine&&!on?' dim':''}" style="--c:${p.c};top:${(s.a-14)*76+3}px;min-height:${(s.b-s.a)*76-6}px"><b class="t">${s.n}</b><small>${hh(s.a)} às ${hh(s.b)} · ${s.g}</small><button type="button" data-s="${s.i}" aria-pressed="${on}" aria-label="${on?'Tirar da':'Pôr na'} agenda: ${s.n}">${on?'★':'☆'}</button></div>`}).join('')}</div>`).join('');
+  $('sched').innerHTML=vis.length?h:'<p class="lead">Escolha ao menos um palco.</p>';
+  const cl=S.filter(s=>c.has(s.i));
+  $('warn').textContent=cl.length?`Atenção: ${cl.map(s=>s.n).join(', ')} se cruzam na sua agenda.`:'';
+};
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='mine')st.mine=!st.mine;else st.dia=+b.dataset.d;drawBars();drawSched()});
+$('stages').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p;st.on=st.on.includes(p)?st.on.filter(x=>x!==p):[...st.on,p];drawBars();drawSched()});
+$('sched').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const i=b.dataset.s;ag=ag.includes(i)?ag.filter(x=>x!==i):[...ag,i];save();drawBars();drawSched();$('sched').querySelector(`[data-s="${i}"]`).focus()});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawSched,150)});
+drawBars();drawSched();
+
+const T=[{n:'Sábado',d:'Dia 12, das 14h à meia-noite',p:60},{n:'Domingo',d:'Dia 13, das 14h às 22h',p:60},{n:'Passaporte',d:'Os dois dias',p:100},{n:'Meia-entrada',d:'Por dia, com documento na entrada',p:30}];
+const q=T.map(()=>0);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const drawT=()=>{
+  $('tick').innerHTML=T.map((t,i)=>`<div><b>${t.n} · ${brl(t.p)}</b><small>${t.d}</small><span class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Menos ${t.n}">−</button><b>${q[i]}</b><button type="button" data-i="${i}" data-d="1" aria-label="Mais ${t.n}">+</button></span></div>`).join('');
+  const n=q.reduce((a,b)=>a+b,0);
+  $('tot').textContent=brl(q.reduce((s,x,i)=>s+x*T[i].p,0));
+  $('cnt').textContent=n?`${n} ${n===1?'ingresso':'ingressos'}`:'Nenhum ingresso escolhido';
+  $('buy').disabled=!n;
+};
+$('tick').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,Math.min(10,q[i]+ +b.dataset.d));$('msg').textContent='';drawT();$('tick').querySelector(`[data-i="${i}"][data-d="${b.dataset.d}"]`).focus()});
+$('buy').addEventListener('click',()=>{$('msg').textContent='Compra simulada: o festival é fictício e nada foi cobrado.'});
+drawT();
+}
+</script>
+</body>
+</html>

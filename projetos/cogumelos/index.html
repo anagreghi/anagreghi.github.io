@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micélio revista de cultivo</title>
+<meta name="claude:search" content="Revista online sobre cultivo caseiro de cogumelos, como hiratake e shiitake. Tem artigo em destaque com ilustração, busca, filtro por assunto, lista de leitura salva no navegador e página de leitura de cada artigo com tempo estimado e próximo texto. Visual editorial marrom de solo de floresta com laranja. Blog, revista digital, site editorial, projeto de portfólio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15100c);--ink:light-dark(#21170f,#f1e9e0);--soft:light-dark(#66574a,#b8a999);
+--solo:light-dark(#2e2219,#1e1610);--on:#f6eee4;--lar:#f07c2a;--card:light-dark(#f6f1eb,#211912);--line:light-dark(#e6dccf,#3a2d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5vw,56px)}
+h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:12px}
+h3{font-size:24px;font-weight:600}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;max-width:62ch;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--solo);color:var(--on);padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font:700 26px Newsreader,Georgia,serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav a:not(.logo),nav button{text-decoration:none;font:600 15px "Public Sans",sans-serif;padding:10px 4px;background:none;border:0;color:inherit;cursor:pointer;min-height:44px}
+nav a:not(.logo):hover,nav button:hover{color:var(--lar)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--lar);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px "Public Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--lar);color:#21170f}
+.hero{background:var(--solo);color:var(--on)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .lead{color:#d6c6b4}
+.kick{font-weight:600;color:var(--lar);font-size:15px;margin-bottom:12px}
+.hero svg{width:100%;display:block}
+.meta{font-size:14px;color:var(--soft);display:flex;gap:6px 14px;flex-wrap:wrap}
+.hero .meta{color:#d6c6b4;margin:14px 0 22px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0 10px}
+.tools input{flex:1 1 260px;font:16px "Public Sans",sans-serif;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "Public Sans",sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#n{color:var(--soft);font-size:15px;margin:12px 0 20px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.card .pic{background:var(--card);display:grid;place-items:center;height:140px}
+.card .pic svg{height:110px}
+.card .tx{padding:18px;display:grid;gap:10px;align-content:start}
+.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.save{justify-self:start;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 14px "Public Sans",sans-serif;cursor:pointer}
+.save[aria-pressed=true]{background:var(--lar);border-color:var(--lar);color:#21170f}
+.empty{padding:40px;text-align:center;border:1.5px dashed var(--line);border-radius:16px;color:var(--soft)}
+mark{background:#f07c2a55;color:inherit;border-radius:3px}
+article{max-width:720px;margin-inline:auto}
+article .head{display:grid;gap:14px;margin-bottom:28px}
+article p{font:19px/1.7 Newsreader,Georgia,serif;margin:0 0 1.1em}
+article p:first-of-type::first-letter{float:left;font:700 64px/.85 Newsreader,Georgia,serif;margin:6px 10px 0 0;color:var(--lar)}
+.box{border-left:4px solid var(--lar);background:var(--card);padding:16px 20px;border-radius:0 12px 12px 0;font-size:16px;margin:24px 0}
+.next{display:block;border-top:1px solid var(--line);margin-top:36px;padding-top:20px;text-decoration:none}
+.next span{color:var(--soft);font-size:14px;display:block}
+.next b{font:600 24px Newsreader,Georgia,serif}
+.back{display:inline-flex;min-height:44px;align-items:center;font-weight:600;text-decoration:none;color:var(--soft)}
+footer{background:var(--solo);color:var(--on)}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer small{font-size:14px;color:#d6c6b4}
+[hidden]{display:none!important}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 12C2 5 8 2 13 2s11 3 11 10z" fill="#f07c2a"/><rect x="10" y="12" width="6" height="12" rx="3" fill="currentColor"/></svg>Micélio</a>
+  <a href="#">Artigos</a>
+  <button type="button" id="savedBtn">Ler depois (0)</button>
+</div></nav>
+
+<main id="home">
+  <section class="hero band"><div class="in" id="feat"></div></section>
+  <section class="band"><div class="in">
+    <h2>Todos os artigos</h2>
+    <div class="tools"><input id="q" type="search" placeholder="Buscar por perlita, shiitake, bolor…" aria-label="Buscar artigos"></div>
+    <div class="chips" id="tags" role="group" aria-label="Filtrar por assunto"></div>
+    <p id="n" role="status"></p>
+    <div class="list" id="list"></div>
+  </div></section>
+</main>
+
+<main id="read" hidden>
+  <section class="band"><article id="art"></article></section>
+</main>
+
+<footer class="band"><div class="in">
+  <span class="logo">Micélio</span>
+  <small>Revista fictícia, criada como projeto de portfólio. Os textos são introdutórios; procure um micólogo antes de colher cogumelos silvestres.</small>
+</div></footer>
+
+<script>
+{
+const A=[
+  {s:'camara-de-frutificacao',t:'Uma câmara de frutificação feita com caixa organizadora',x:'O jeito mais barato de dar aos cogumelos a umidade alta e o ar fresco de que eles precisam para sair do substrato.',g:['Cultivo','Equipamento'],d:'2026-11-28',i:'caixa',b:[
+  'Cogumelos como o hiratake precisam de muita umidade e de ar renovado na hora de frutificar. A solução mais barata para quem cultiva em casa é a câmara de caixa: uma caixa organizadora transparente, toda furada, com uma camada de perlita úmida no fundo.',
+  'Faça furos de uns 6 mm a cada 5 cm em todas as faces, inclusive na tampa e no fundo. Lave a perlita, deixe escorrer até parar de pingar e espalhe cerca de 10 cm no fundo. Ela segura a umidade do ar sem encharcar os blocos.',
+  'Abane a tampa algumas vezes por dia e borrife as paredes, não os cogumelos. Se os pés saírem compridos e os chapéus pequenos, falta troca de ar: o gás carbônico acumulado faz o cogumelo se esticar procurando ar fresco.'],n:'Coloque a caixa em cima de calços para o ar entrar pelos furos de baixo.'},
+  {s:'borra-de-cafe',t:'Borra de café vira substrato para hiratake?',x:'Vira, desde que seja do dia. O que a borra tem de bom e onde costuma dar errado.',g:['Substrato','Cultivo'],d:'2026-11-14',i:'xicara',b:[
+  'Sim, com uma condição: a borra precisa ser recém-coada. Ela passou por água quente, o que reduz a concorrência de outros microrganismos, e o hiratake coloniza bem esse material.',
+  'Borra parada por mais de um ou dois dias costuma pegar bolor. Misture a borra do dia com a semente, o spawn, numa proporção de cerca de uma parte para dez, em pote ou saco com furinhos, e guarde no escuro até o micélio branco tomar tudo.',
+  'Muitos cultivadores acrescentam palha pasteurizada ou serragem para dar estrutura e deixar o ar circular. Se aparecer mancha verde, descarte o lote longe da área de cultivo: é Trichoderma, o contaminante mais comum, e os esporos se espalham com facilidade.'],n:'Bolor verde não se raspa: o lote inteiro já está tomado por baixo.'},
+  {s:'shiitake-em-tora',t:'Shiitake em tora: paciência medida em estações',x:'Toras de eucalipto, furos, cera e muitos meses de espera até a primeira colheita.',g:['Cultivo','Espécies'],d:'2026-10-30',i:'tora',b:[
+  'O shiitake, Lentinula edodes, é cultivado tradicionalmente em toras. No Brasil, o eucalipto é a madeira mais usada por ser fácil de encontrar.',
+  'As toras devem ser cortadas há poucas semanas, para ainda estarem úmidas e sem outros fungos instalados. Faça furos em fileiras desencontradas, encha com a semente e vede cada furo com parafina ou cera de abelha derretida.',
+  'Depois, as toras ficam empilhadas na sombra, protegidas do vento, por muitos meses; é comum a primeira frutificação levar de seis meses a um ano. Um banho de imersão em água fria por um dia ajuda a disparar cada nova safra, e uma tora bem cuidada produz por alguns anos.'],n:'Não use madeira tratada nem de árvores resinosas.'},
+  {s:'nao-coma',t:'Cogumelo do quintal: não coma o que não identificou',x:'Nenhum truque caseiro separa o comestível do venenoso. O que fazer se alguém comer.',g:['Segurança','Espécies'],d:'2026-10-12',i:'alerta',b:[
+  'Algumas das espécies mais perigosas do mundo pertencem ao gênero Amanita, e várias se parecem com cogumelos comestíveis. A Amanita muscaria, a de chapéu vermelho com pintas brancas, aparece no Brasil em plantações de pinus.',
+  'Nenhuma regra caseira funciona: colher de prata que escurece, cheiro agradável, bicho que comeu sem passar mal, chapéu que descasca fácil. Em intoxicações graves, os sintomas podem demorar horas para aparecer, quando o fígado já foi atingido.',
+  'Se alguém comer um cogumelo desconhecido, procure atendimento imediatamente, mesmo sem sintomas, e leve um pedaço do cogumelo ou uma foto.'],n:'Disque-Intoxicação da Anvisa: 0800 722 6001. Emergência: SAMU 192.'},
+  {s:'shimeji-hiratake',t:'Shimeji, hiratake, salmão: um gênero, muitos nomes',x:'O que o mercado chama de shimeji quase sempre é Pleurotus, o mesmo hiratake.',g:['Espécies'],d:'2026-09-25',i:'cacho',b:[
+  'No Japão, shimeji é o nome de outros gêneros de cogumelo. No Brasil, o nome pegou para variedades de Pleurotus ostreatus, que os japoneses chamam de hiratake e os ingleses de oyster mushroom.',
+  'O shimeji branco e o preto do supermercado costumam ser linhagens de Pleurotus cultivadas de jeitos diferentes. O cogumelo-salmão, rosado, é outra espécie do mesmo gênero, Pleurotus djamor, que gosta de calor e é uma boa escolha para o verão brasileiro.',
+  'Para quem está começando, isso é uma boa notícia: o gênero cresce rápido, aceita substratos variados e perdoa erros que o shiitake não perdoa.'],n:'O salmão perde a cor rosada no cozimento.'},
+  {s:'umidade',t:'Por que meu cogumelo ficou seco e rachado?',x:'Chapéu rachado é ar seco demais; mancha melada é água demais. Como achar o meio-termo.',g:['Cultivo','Problemas'],d:'2026-09-08',i:'gota',b:[
+  'Chapéus rachados, bordas que enrolam para cima e primórdios que secam antes de crescer são sinais de umidade baixa. Na fase de frutificação, a maioria das espécies cultivadas pede umidade relativa do ar entre 80 e 90%.',
+  'O erro oposto também acontece: água parada sobre o chapéu favorece manchas bacterianas, amarelas ou marrons e meladas. Borrife em névoa fina nas paredes da câmara e deixe o ar circular depois.',
+  'Um higrômetro barato dentro da câmara tira a dúvida e mostra o efeito de cada mudança.'],n:'Regue o ambiente, não o cogumelo.'},
+];
+const ill={
+  caixa:'<rect x="20" y="40" width="120" height="70" rx="6" fill="#ffffff40" stroke="#d6c6b4" stroke-width="3"/><rect x="24" y="90" width="112" height="16" fill="#e6e1d8"/><g fill="#c9b7a0"><path d="M50 90c0-14 14-20 24-12-4 8-14 12-24 12z"/><path d="M80 90c2-16 20-18 26-8-6 6-16 8-26 8z"/></g>',
+  xicara:'<path d="M40 60h70v20a35 35 0 0 1-70 0z" fill="#f07c2a"/><path d="M110 68a12 12 0 0 1 0 24" stroke="#f07c2a" stroke-width="7" fill="none"/><path d="M50 60c0-14 18-18 24-8-6 6-14 8-24 8zM76 60c2-16 22-16 26-6-6 5-16 6-26 6z" fill="#e8ddd0"/>',
+  tora:'<rect x="15" y="62" width="130" height="40" rx="20" fill="#7a5638"/><ellipse cx="145" cy="82" rx="12" ry="20" fill="#c49a6c"/><g fill="#8a4a24"><path d="M40 62c0-14 22-16 26-4z"/><path d="M80 62c0-12 20-14 24-3z"/><path d="M60 102c0 12 18 14 22 3z"/></g>',
+  alerta:'<path d="M30 70c0-30 30-46 50-46s50 16 50 46z" fill="#c8331f"/><g fill="#fff"><circle cx="60" cy="48" r="6"/><circle cx="88" cy="40" r="5"/><circle cx="106" cy="56" r="6"/><circle cx="74" cy="62" r="4"/></g><rect x="70" y="70" width="20" height="40" rx="8" fill="#efe6da"/>',
+  cacho:'<g fill="#e8ddd0"><ellipse cx="60" cy="50" rx="24" ry="12"/><ellipse cx="96" cy="44" rx="26" ry="13"/><ellipse cx="80" cy="66" rx="22" ry="11"/></g><g fill="#f2a28a"><ellipse cx="120" cy="70" rx="18" ry="9"/></g><path d="M60 56l12 50M96 50l-12 56M80 72v34" stroke="#cbbba7" stroke-width="7" stroke-linecap="round"/>',
+  gota:'<path d="M80 20c18 26 30 40 30 56a30 30 0 0 1-60 0c0-16 12-30 30-56z" fill="#6fa3c4"/><path d="M68 70a12 12 0 0 0 10 14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
+};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dt=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})};
+const min=a=>Math.max(1,Math.round((a.b.join(' ')+a.n).split(/\s+/).length/200));
+let saved=[];try{saved=JSON.parse(localStorage.getItem('micelio-salvos')||'[]')}catch(e){}
+const persist=()=>{try{localStorage.setItem('micelio-salvos',JSON.stringify(saved))}catch(e){};$('savedBtn').textContent=`Ler depois (${saved.length})`};
+const st={q:'',tag:'Tudo',onlySaved:false};
+const tags=['Tudo',...new Set(A.flatMap(a=>a.g))];
+
+const f=A[0];
+$('feat').innerHTML=`<div><div class="kick">Em destaque</div><h1>${f.t}</h1><div class="meta"><span>${dt(f.d)}</span><span>${min(f)} min de leitura</span></div><p class="lead">${f.x}</p><a class="btn" href="#${f.s}">Ler o artigo</a></div>
+<svg viewBox="0 0 560 380" role="img" aria-label="Cogumelos hiratake crescendo de um bloco de substrato, com cogumelos shiitake numa tora ao fundo">
+<defs><linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe5d6"/><stop offset="1" stop-color="#bfae98"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5a2c"/><stop offset="1" stop-color="#5e331a"/></linearGradient></defs>
+<ellipse cx="300" cy="350" rx="260" ry="22" fill="#000" opacity=".3"/>
+<rect x="290" y="200" width="250" height="90" rx="45" fill="#5a3f2a"/><ellipse cx="540" cy="245" rx="22" ry="45" fill="#a07a52"/><ellipse cx="540" cy="245" rx="12" ry="28" fill="none" stroke="#7a5638" stroke-width="3"/>
+<path d="M320 210c10-30 50-36 60-10z" fill="url(#sh)"/><path d="M400 206c8-26 46-30 54-8z" fill="url(#sh)"/><path d="M470 214c6-20 36-22 42-6z" fill="url(#sh)"/>
+<path d="M330 206c10-14 30-16 40-6" stroke="#c48a58" stroke-width="3" fill="none"/>
+<rect x="80" y="170" width="170" height="175" rx="18" fill="#e7dccb"/><rect x="80" y="170" width="170" height="175" rx="18" fill="none" stroke="#c9b9a2" stroke-width="3"/>
+<g fill="#cdbca5" opacity=".7"><circle cx="110" cy="290" r="5"/><circle cx="150" cy="310" r="4"/><circle cx="210" cy="300" r="6"/><circle cx="180" cy="270" r="4"/></g>
+<path d="M120 240c-30-8-70-4-90 16 30 6 64 2 90-16z" fill="url(#cap)"/><path d="M150 210c-24-30-64-44-98-36 22 24 60 36 98 36z" fill="url(#cap)"/><path d="M190 200c4-38 34-64 70-70-8 30-34 56-70 70z" fill="url(#cap)"/><path d="M210 236c30-20 70-26 100-10-28 14-66 18-100 10z" fill="url(#cap)"/><path d="M160 196c-6-34 6-70 30-88 10 30 2 64-30 88z" fill="url(#cap)"/>
+<g stroke="#a8977f" stroke-width="2" fill="none" opacity=".8"><path d="M118 238c-24-6-50-4-70 8"/><path d="M148 208c-20-18-46-28-70-28"/><path d="M192 198c8-22 26-42 50-54"/></g>
+<g fill="#f07c2a"><circle cx="40" cy="80" r="3"/><circle cx="520" cy="120" r="3"/><circle cx="470" cy="60" r="2"/></g>
+</svg>`;
+
+const hl=(s,q)=>q?esc(s).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>`<mark>${m}</mark>`):esc(s);
+const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const drawTags=()=>{$('tags').innerHTML=tags.map(t=>`<button type="button" aria-pressed="${st.tag===t}">${t}</button>`).join('')};
+const drawList=()=>{
+  const q=norm(st.q.trim());
+  const r=A.filter(a=>(st.tag==='Tudo'||a.g.includes(st.tag))&&(!st.onlySaved||saved.includes(a.s))&&(!q||norm(a.t+' '+a.x+' '+a.b.join(' ')).includes(q)));
+  $('n').textContent=(st.onlySaved?'Na sua lista de leitura: ':'')+`${r.length} ${r.length===1?'artigo':'artigos'}`;
+  $('list').innerHTML=r.length?r.map(a=>`<div class="card"><div class="pic"><svg viewBox="0 0 160 120" aria-hidden="true">${ill[a.i]}</svg></div><div class="tx"><div class="meta"><span>${a.g.join(' · ')}</span><span>${min(a)} min</span></div><h3><a href="#${a.s}">${hl(a.t,st.q.trim())}</a></h3><p>${hl(a.x,st.q.trim())}</p><button class="save" type="button" data-s="${a.s}" aria-pressed="${saved.includes(a.s)}">${saved.includes(a.s)?'Na lista':'Ler depois'}</button></div></div>`).join(''):`<div class="empty">Nenhum artigo encontrado. Tente outra palavra${st.onlySaved?' ou saia da lista de leitura':''}.</div>`;
+};
+const toggle=s=>{saved=saved.includes(s)?saved.filter(x=>x!==s):[...saved,s];persist()};
+$('q').addEventListener('input',e=>{st.q=e.target.value;drawList()});
+$('tags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.tag=b.textContent;drawTags();drawList()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.save');if(!b)return;toggle(b.dataset.s);drawList();$('list').querySelector(`[data-s="${b.dataset.s}"]`)?.focus()});
+$('savedBtn').addEventListener('click',()=>{st.onlySaved=!st.onlySaved;if(location.hash)location.hash='';route();drawList();$('list').scrollIntoView()});
+
+const drawArt=a=>{
+  const i=A.indexOf(a),nx=A[(i+1)%A.length];
+  $('art').innerHTML=`<a class="back" href="#">‹ Todos os artigos</a><div class="head"><div class="meta"><span>${a.g.join(' · ')}</span><span>${dt(a.d)}</span><span>${min(a)} min de leitura</span></div><h1>${a.t}</h1><p class="lead" style="font:20px/1.5 Newsreader,Georgia,serif">${a.x}</p><button class="save" type="button" id="sv" aria-pressed="${saved.includes(a.s)}">${saved.includes(a.s)?'Na sua lista de leitura':'Ler depois'}</button></div>
+  ${a.b.map(p=>`<p>${p}</p>`).join('')}<div class="box">${a.n}</div>
+  <a class="next" href="#${nx.s}"><span>Próximo artigo</span><b>${nx.t}</b></a>`;
+  $('sv').addEventListener('click',()=>{toggle(a.s);drawArt(a);$('sv').focus()});
+};
+const route=()=>{
+  const a=A.find(x=>x.s===location.hash.slice(1));
+  $('home').hidden=!!a;$('read').hidden=!a;
+  if(a){drawArt(a);document.title=a.t+' · Micélio';window.scrollTo(0,0)}else{document.title='Micélio revista de cultivo';drawList()}
+};
+addEventListener('hashchange',route);
+persist();drawTags();route();
+}
+</script>
+</body>
+</html>
