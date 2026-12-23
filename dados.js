@@ -191,7 +191,8 @@ const DADOS = {
       descricao:
         "Site one page para uma clínica de psicologia fictícia, com agendamento online em etapas: " +
         "horários calculados pelo expediente de cada profissional, feriados nacionais (inclusive os móveis), " +
-        "antecedência mínima, validação de formulário e consentimento LGPD. Regras cobertas por testes " +
+        "antecedência mínima, validação de formulário e consentimento LGPD. A reserva é gravada na API do projeto " +
+        "e aparece no painel da equipe, protegido por senha. Regras cobertas por testes " +
         "automatizados e publicação contínua via GitHub Actions.",
       tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "xUnit", "CSS", "GitHub Actions"],
       demo: "https://anagreghi.github.io/clinica-psicologia/",
@@ -206,7 +207,7 @@ const DADOS = {
         "concorrente), código de acesso guardado como hash, erros em Problem Details, rate limiting, " +
         "documentação OpenAPI e testes de integração.",
       tecnologias: ["C#", "ASP.NET Core", "EF Core", "SQLite", "OpenAPI", "xUnit", "Docker"],
-      demo: "", // TODO: endereço do Render quando a API for publicada (ex.: https://acolher-api.onrender.com/docs)
+      demo: "https://acolher-api-ze21.onrender.com/docs", // plano grátis: o primeiro acesso pode levar 1 minuto
       codigo: "https://github.com/anagreghi/clinica-api",
       imagem: "assets/clinica-api.jpg",
     },
