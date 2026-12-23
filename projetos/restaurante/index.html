@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tacacá da Vila</title><meta name="description" content="Cardápio digital de um restaurante amazônico fictício, com comanda ao vivo, retirada, entrega e reserva de mesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;700;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--jambu:#0f4a2f;--tucupi:#ffc91f;--urucum:#a8260f;--ink:#10271b;--soft:#4c6054;--line:#cbd6c6}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--tucupi);color:var(--ink);font:17px/1.5 Chivo,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--jambu);outline-offset:3px}
+.aviso{background:var(--jambu);color:#fff;font-size:14px;padding:7px clamp(16px,4vw,48px)}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(28px,5vw,80px);max-width:1360px;margin:auto;padding:clamp(24px,4vw,52px) clamp(16px,4vw,48px)}
+h1{font-size:clamp(56px,10.5vw,150px);font-weight:900;line-height:.84;letter-spacing:-.055em;color:var(--jambu)}
+.lead{font-size:20px;max-width:46ch;margin:24px 0 28px}
+.fil{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.fil button{border:2px solid var(--jambu);background:none;border-radius:99px;padding:8px 16px;font-weight:500}.fil [aria-pressed=true]{background:var(--jambu);color:#fff}
+h2{font-size:32px;font-weight:900;letter-spacing:-.03em;margin:44px 0 6px;color:var(--jambu)}
+.prato{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:18px 0;border-top:2px solid var(--jambu);align-items:start}
+.prato h3{font-size:22px;line-height:1.2}.prato p{max-width:56ch}.prato small{font-size:15px;font-weight:500}
+.prato .r{display:flex;gap:14px;align-items:center}.prato .v{font-weight:700;font-size:20px;white-space:nowrap}
+.mais{background:var(--jambu);color:#fff;border:0;border-radius:99px;padding:10px 18px;font-weight:700}.mais:hover{background:#08321f}
+aside{align-self:start;position:sticky;top:20px}
+.com{background:#fffef8;padding:26px 24px 34px;font:16px/1.45 "Courier Prime",monospace;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+.com h2{font:900 24px Chivo,sans-serif;margin:0 0 12px;color:var(--ink)}
+.li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #a9a694}
+.qt{display:flex;align-items:center;gap:7px}.qt button{width:32px;height:32px;border:1px solid var(--ink);background:none;border-radius:4px;line-height:1}
+.tot{display:flex;justify-content:space-between;padding-top:7px}.tot.f{font-weight:700;font-size:22px;border-top:2px solid var(--ink);margin-top:10px}
+.modo{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin:14px 0}.modo label{padding:10px;text-align:center;cursor:pointer}.modo input{position:absolute;opacity:0}.modo label:has(:checked){background:var(--ink);color:#fff}.modo label:has(:focus-visible){outline:3px solid var(--jambu)}
+.com label.c,.res label{display:grid;gap:4px;margin-top:10px}.com select{width:100%;padding:10px;border:1px solid var(--ink);background:#fff;border-radius:0}
+.env{width:100%;margin-top:16px;background:var(--urucum);color:#fff;border:0;padding:15px;font:700 17px Chivo,sans-serif}.env:disabled{opacity:.45;cursor:not-allowed}
+.res{background:var(--jambu);color:#fff;padding:clamp(36px,5vw,72px) clamp(16px,4vw,48px)}.res>div{max-width:1264px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px)}
+.res h2{color:var(--tucupi);margin:0 0 12px;font-size:clamp(32px,4vw,52px);line-height:1}.res form{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}.res input,.res select{padding:12px;border:0;border-radius:4px;background:#fff;color:var(--ink);width:100%}
+.hs{grid-column:1/-1;border:0;padding:0;margin:14px 0 0}.hs legend{padding:0 0 8px}.hs div{display:flex;flex-wrap:wrap;gap:8px}.hs button{border:1px solid #fff;background:none;color:#fff;padding:10px 14px;border-radius:4px}.hs [aria-pressed=true]{background:var(--tucupi);color:var(--ink);border-color:var(--tucupi)}.hs button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.res .ok{grid-column:1/-1;min-height:1.5em;margin-top:8px}.res :focus-visible{outline-color:var(--tucupi)}.res .b{grid-column:1/-1;justify-self:start;background:var(--tucupi);color:var(--ink);border:0;border-radius:4px;padding:14px 22px;font-weight:700;margin-top:12px}
+@media(max-width:900px){.g,.res>div{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:520px){.prato{grid-template-columns:minmax(0,1fr)}.prato .r{justify-content:space-between}}
+</style></head><body>
+<div class="aviso">Projeto demonstrativo. O restaurante é fictício e nenhum pedido é enviado.</div>
+<div class="g"><main><h1>Tacacá<br>da Vila</h1><p class="lead">Cozinha do Norte, feita com tucupi, jambu e peixe de rio. Monte o pedido e acompanhe a conta na comanda.</p>
+<div class="fil" role="group" aria-label="Filtrar cardápio" id="fil"></div><p id="st" role="status"></p><div id="menu"></div></main>
+<aside><section class="com" aria-label="Comanda"><h2>Sua comanda</h2><div id="itens"></div>
+<div class="modo"><label><input type="radio" name="m" value="retirada" checked>Retirar</label><label><input type="radio" name="m" value="entrega">Entregar</label></div>
+<label class="c" id="lb" hidden>Bairro<select id="bairro"><option value="6">Vila Nova (R$ 6)</option><option value="9">Porto (R$ 9)</option><option value="13">Jardim do Rio (R$ 13)</option></select></label>
+<label class="c">Horário<select id="hora"></select></label><div id="tots" style="margin-top:12px"></div><button class="env" id="env">Fechar pedido</button><p id="ped" role="status" style="margin-top:12px"></p></section></aside></div>
+<section class="res" id="reserva"><div><div><h2>Reserve uma mesa</h2><p>Abrimos de terça a domingo, das 18h30 às 22h. Seguramos a mesa por 15 minutos.</p></div>
+<form id="fr"><label>Dia<input type="date" id="dia" required></label><label>Pessoas<select id="pes"></select></label><fieldset class="hs"><legend>Horário</legend><div id="hs"></div></fieldset><button class="b">Reservar mesa</button><p class="ok" id="rok" role="status"></p></form></div></section>
+<script>
+const M=[['Para começar',[['Tacacá','Caldo de tucupi, goma, jambu e camarão seco, servido na cuia.',28,'p'],['Bolinho de pirarucu','Seis unidades, com molho de pimenta-de-cheiro.',36,'p'],['Chips de macaxeira','Com manteiga de garrafa e vinagrete de feijão-manteiguinha.',22,'v'],['Queijo do Marajó na brasa','Com melaço de cana.',34,'v']]],
+['Pratos',[['Pato no tucupi','Coxa e sobrecoxa cozidas por três horas, jambu e arroz branco.',78,''],['Filhote grelhado','Peixe de rio com farofa de banana e pirão.',84,'p'],['Maniçoba da casa','Maniva cozida por sete dias, carnes defumadas e farinha d’água.',62,''],['Arroz de jambu','Arroz cremoso, cogumelo, castanha-do-pará e tucupi.',54,'v'],['Moqueca de banana-da-terra','Leite de coco, pimentão e coentro.',52,'vg']]],
+['Doces',[['Creme de cupuaçu','Com castanha tostada.',24,'v'],['Pudim de tapioca','Calda de açaí.',22,'v'],['Sorvete de bacuri','Duas bolas.',19,'v']]],
+['Bebidas',[['Suco de taperebá','Copo de 400 ml.',15,'vg'],['Guaraná da terra','Batido com castanha e limão.',18,'vg'],['Cerveja de bacuri','Garrafa de 355 ml.',24,'vg']]]];
+const P=M.flatMap(([c,l])=>l.map(x=>({c,n:x[0],d:x[1],v:x[2],t:x[3]}))),$=i=>document.getElementById(i),R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const F=[['','Tudo'],['p','Peixe e camarão'],['v','Vegetariano'],['vg','Vegano']],ok=(p,f)=>!f||p.t===f||(f==='v'&&p.t==='vg');let f='',C=new Map();
+function menu(){$('fil').innerHTML=F.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===f}">${t}</button>`).join('');const l=P.filter(p=>ok(p,f));$('st').textContent=f?l.length+' opções':'';
+$('menu').innerHTML=M.map(([c])=>{const x=l.filter(p=>p.c===c);return x.length?`<section><h2>${c}</h2>${x.map(p=>`<article class="prato"><div><h3>${p.n}</h3><p>${p.d}</p>${p.t[0]==='v'?`<small>${p.t==='vg'?'Vegano':'Vegetariano'}</small>`:''}</div><div class="r"><span class="v">${R(p.v)}</span><button class="mais" data-a="${P.indexOf(p)}" aria-label="Adicionar ${p.n}">Adicionar</button></div></article>`).join('')}</section>`:''}).join('')}
+function comanda(){const e=document.querySelector('[name=m]:checked').value==='entrega';$('lb').hidden=!e;let s=0;$('itens').innerHTML=[...C].map(([i,q])=>{s+=P[i].v*q;return `<div class="li"><span class="qt"><button data-d="${i}" aria-label="Tirar um ${P[i].n}">−</button>${q}<button data-a="${i}" aria-label="Mais um ${P[i].n}">+</button></span><span>${P[i].n}</span><span>${R(P[i].v*q)}</span></div>`}).join('')||'<p>Comanda vazia. Adicione um prato do cardápio.</p>';
+const t=e&&C.size?+$('bairro').value:0;$('tots').innerHTML=`<div class="tot"><span>Subtotal</span><span>${R(s)}</span></div>${t?`<div class="tot"><span>Entrega</span><span>${R(t)}</span></div>`:''}<div class="tot f"><span>Total</span><span>${R(s+t)}</span></div>`;$('env').disabled=!C.size}
+document.addEventListener('click',e=>{const d=e.target.dataset;if(d.k!==undefined){f=d.k;menu();$('fil').querySelector('[aria-pressed=true]').focus()}if(d.a!==undefined){C.set(+d.a,(C.get(+d.a)||0)+1);$('ped').textContent='';comanda()}if(d.d!==undefined){const n=C.get(+d.d)-1;n?C.set(+d.d,n):C.delete(+d.d);comanda()}});
+document.querySelectorAll('[name=m]').forEach(r=>r.onchange=comanda);$('bairro').onchange=comanda;
+const S=['18:30','19:00','19:30','20:00','20:30','21:00','21:30'];$('hora').innerHTML=S.map(h=>`<option>${h}</option>`).join('');
+$('env').onclick=()=>{const e=document.querySelector('[name=m]:checked').value,n=[...C.values()].reduce((a,b)=>a+b,0);$('ped').textContent=`Pedido fechado: ${n} ${n>1?'itens':'item'} para ${e} às ${$('hora').value}. É uma demonstração, nada foi enviado.`;C.clear();comanda()};
+// Reserva: segunda fechado; a ocupação é simulada a partir da data para ser sempre a mesma.
+$('pes').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<option ${n===2?'selected':''}>${n}</option>`).join('');let hsel='';const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),hoje=new Date();$('dia').min=iso(hoje);const am=new Date(hoje);do am.setDate(am.getDate()+1);while(am.getDay()===1);$('dia').value=iso(am);
+function horas(){const d=$('dia').value,x=new Date(d+'T12:00');hsel='';if(!d||x.getDay()===1){$('hs').innerHTML='<p>Fechamos às segundas. Escolha outro dia.</p>';return}const k=x.getDate()*7+x.getMonth(),n=+$('pes').value;$('hs').innerHTML=S.map((h,i)=>`<button type="button" data-h="${h}" aria-pressed="false" ${(k+i*5)%11<(n>4?5:3)?'disabled':''}>${h}</button>`).join('')}
+$('hs').addEventListener('click',e=>{if(e.target.dataset.h){hsel=e.target.dataset.h;$('hs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===e.target))}});$('dia').onchange=$('pes').onchange=()=>{$('rok').textContent='';horas()};
+$('fr').onsubmit=e=>{e.preventDefault();$('rok').textContent=hsel?`Mesa para ${$('pes').value} em ${new Date($('dia').value+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}, às ${hsel}. É uma demonstração, a reserva não foi enviada.`:'Escolha um horário livre para reservar.'};
+menu();comanda();horas();
+</script></body></html>

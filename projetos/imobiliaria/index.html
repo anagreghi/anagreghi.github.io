@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enseada Imóveis</title>
+<meta name="description" content="Imobiliária fictícia em três idiomas, com busca pelo mapa, filtros, favoritos e simulador de financiamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#0a5a6b;--fundo:#fff;--ink:#07303a;--soft:#4c6b72;--areia:#ffd34d;--claro:#e3f1f1;--line:#c5dbdc}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--fundo);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;letter-spacing:-.02em}
+.w{max-width:1280px;margin:auto;padding-inline:clamp(16px,4vw,44px)}
+.aviso{background:var(--ink);color:#fff;font-size:14px;padding:7px 0}
+nav{display:flex;align-items:center;gap:20px;padding-block:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.03em;margin-right:auto;color:var(--mar)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mar);outline-offset:2px}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{border:0;background:none;padding:9px 13px}.lang [aria-pressed=true]{background:var(--mar);color:#fff}
+.topo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:var(--mar);color:#fff}
+#mapa{display:block;width:100%;height:100%;min-height:420px;background:#0f7185}
+.bairro{fill:#cfe3c8;stroke:#0f7185;stroke-width:5;cursor:pointer;transition:fill .2s}
+.bairro:hover{fill:#e6f2df}.bairro.on{fill:var(--areia)}.bairro:focus-visible{outline:none;stroke:#fff}
+#mapa text{font:700 17px "Schibsted Grotesk",sans-serif;fill:var(--ink);pointer-events:none;text-anchor:middle}
+#mapa .n{font-weight:500;font-size:14px}#mapa .m{fill:#bfe3e8;font-weight:500}
+.painel{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.painel h1{font-size:clamp(32px,4vw,52px)}
+.filtros{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.filtros label,.sim label{display:grid;gap:5px;font-weight:500}
+.filtros select{background:#fff;color:var(--ink);border:0;border-radius:6px;padding:12px;width:100%}
+.txt{background:none;border:0;text-decoration:underline;padding:8px 0;text-align:left;justify-self:start}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding:44px 0 20px}
+.cab h2,.sim h2{font-size:clamp(25px,3vw,36px)}
+.cab label{display:flex;gap:8px;align-items:center;font-weight:500}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:34px 24px}
+.im svg{width:100%;display:block;border-radius:4px}
+.im .p{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.preco{font-size:25px;font-weight:800;letter-spacing:-.02em}.preco small{font-size:16px;font-weight:500}
+.im h3{font-size:18px;font-weight:700}.im p{color:var(--soft)}
+.fav{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 12px}.fav[aria-pressed=true]{background:var(--areia);border-color:var(--areia)}
+.im .txt{color:var(--mar);font-weight:700}
+.vazio{padding:24px;background:var(--claro)}
+.sim{background:var(--claro);margin-top:64px;padding:clamp(36px,5vw,68px) 0}
+.sim .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:26px}
+.sim .c{display:grid;gap:18px}.sim input[type=range]{width:100%;accent-color:var(--mar)}
+.sim label span{display:flex;justify-content:space-between;gap:12px}.sim output{font-weight:800}
+.sim select{padding:12px;border:1px solid var(--line);border-radius:6px;background:#fff;width:100%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:13px 0;border-bottom:1px solid #a9c8ca}th:first-child,td:first-child{text-align:left}td{font-weight:700}td:first-child{font-weight:500}
+.nota{color:var(--soft);margin-top:14px;font-size:15px}
+footer{padding:28px 0;color:var(--soft)}
+@media(max-width:860px){.topo,.sim .g{grid-template-columns:minmax(0,1fr)}#mapa{min-height:0;aspect-ratio:760/560}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){#mapa text{font-size:25px}#mapa .n{font-size:22px}}
+</style></head><body>
+<div class="aviso"><div class="w" data-t="aviso"></div></div>
+<nav class="w"><span class="logo">Enseada Imóveis</span><div class="lang" role="group" aria-label="Idioma / Language / Idioma"><button data-l="pt">Português</button><button data-l="en">English</button><button data-l="es">Español</button></div></nav>
+<main>
+<section class="topo"><svg id="mapa" viewBox="0 0 760 560" role="group" preserveAspectRatio="xMidYMid slice"></svg>
+<div class="painel"><h1 data-t="h1"></h1><p data-t="lead"></p>
+<div class="filtros"><label><span data-t="neg"></span><select id="neg"></select></label><label><span data-t="tipo"></span><select id="tipo"></select></label><label><span data-t="quartos"></span><select id="quartos"></select></label><label><span data-t="ate"></span><select id="ate"></select></label></div>
+<button class="txt" id="limpar" data-t="limpar"></button></div></section>
+<section class="w"><div class="cab"><h2 id="qtd" role="status"></h2><label><input type="checkbox" id="sofav"> <span data-t="sofav"></span></label></div><div class="lista" id="lista"></div></section>
+<section class="sim" id="simulador"><div class="w"><h2 data-t="simt"></h2><p class="nota" id="simde"></p><div class="g"><div class="c">
+<label><span><span data-t="valor"></span><output id="ov"></output></span><input type="range" id="v" min="150000" max="2500000" step="10000" value="620000"></label>
+<label><span><span data-t="entrada"></span><output id="oe"></output></span><input type="range" id="e" min="10" max="80" step="5" value="20"></label>
+<label><span><span data-t="prazo"></span><output id="op"></output></span><input type="range" id="p" min="5" max="35" value="30"></label>
+<label><span><span data-t="juros"></span><output id="oj"></output></span><input type="range" id="j" min="6" max="16" step="0.25" value="11.5"></label></div>
+<div><table><thead><tr><th></th><th>SAC</th><th>Price</th></tr></thead><tbody id="tab"></tbody></table><p class="nota" data-t="notasim"></p></div></div></div></section>
+</main><footer><div class="w" data-t="rod"></div></footer>
+<script>
+const T={
+pt:{aviso:'Projeto demonstrativo. A imobiliária, a cidade e os imóveis são fictícios.',h1:'Escolha o bairro pelo mapa',lead:'Toque em um ou mais bairros. A lista muda na hora.',neg:'Negócio',tipo:'Tipo',quartos:'Quartos',ate:'Valor máximo',limpar:'Limpar filtros',sofav:'Só favoritos',venda:'Comprar',aluguel:'Alugar',todos:'Todos',casa:'Casa',apto:'Apartamento',terreno:'Terreno',mais:'ou mais',sem:'Sem limite',q:'quartos',q1:'quarto',vg:'vagas',vg1:'vaga',mes:'/mês',fav:'Salvar',favon:'Salvo',simular:'Simular financiamento',n:x=>x===1?'1 imóvel encontrado':x+' imóveis encontrados',vazio:'Nenhum imóvel com esses filtros. Tire um bairro ou aumente o valor máximo.',simt:'Simule o financiamento',simde:'Simulando:',valor:'Valor do imóvel',entrada:'Entrada',prazo:'Prazo',juros:'Juros ao ano',anos:'anos',l:['Valor financiado','Primeira parcela','Última parcela','Total de juros'],notasim:'Cálculo ilustrativo, sem seguros, taxas ou correção. O banco define as condições reais.',rod:'Enseada Imóveis. Projeto demonstrativo de portfólio.',mar:'Mar'},
+en:{aviso:'Demonstration project. The agency, the town and the listings are fictional.',h1:'Pick a neighbourhood on the map',lead:'Tap one or more areas. The list updates straight away.',neg:'Looking to',tipo:'Type',quartos:'Bedrooms',ate:'Maximum price',limpar:'Clear filters',sofav:'Saved only',venda:'Buy',aluguel:'Rent',todos:'All',casa:'House',apto:'Apartment',terreno:'Land',mais:'or more',sem:'No limit',q:'bedrooms',q1:'bedroom',vg:'parking spaces',vg1:'parking space',mes:'/month',fav:'Save',favon:'Saved',simular:'Estimate mortgage',n:x=>x===1?'1 property found':x+' properties found',vazio:'Nothing matches these filters. Remove an area or raise the maximum price.',simt:'Estimate your mortgage',simde:'Estimating:',valor:'Property price',entrada:'Down payment',prazo:'Term',juros:'Yearly interest',anos:'years',l:['Amount financed','First payment','Last payment','Total interest'],notasim:'Illustrative figures, without insurance, fees or indexation. The bank sets the actual terms.',rod:'Enseada Imóveis. Portfolio demonstration project.',mar:'Sea'},
+es:{aviso:'Proyecto demostrativo. La inmobiliaria, la ciudad y los inmuebles son ficticios.',h1:'Elija el barrio en el mapa',lead:'Toque uno o más barrios. La lista cambia al instante.',neg:'Operación',tipo:'Tipo',quartos:'Dormitorios',ate:'Precio máximo',limpar:'Limpiar filtros',sofav:'Solo guardados',venda:'Comprar',aluguel:'Alquilar',todos:'Todos',casa:'Casa',apto:'Apartamento',terreno:'Terreno',mais:'o más',sem:'Sin límite',q:'dormitorios',q1:'dormitorio',vg:'cocheras',vg1:'cochera',mes:'/mes',fav:'Guardar',favon:'Guardado',simular:'Simular financiación',n:x=>x===1?'1 inmueble encontrado':x+' inmuebles encontrados',vazio:'Ningún inmueble con estos filtros. Quite un barrio o suba el precio máximo.',simt:'Simule la financiación',simde:'Simulando:',valor:'Precio del inmueble',entrada:'Entrada',prazo:'Plazo',juros:'Interés anual',anos:'años',l:['Importe financiado','Primera cuota','Última cuota','Total de intereses'],notasim:'Cálculo ilustrativo, sin seguros, tasas ni ajustes. El banco define las condiciones reales.',rod:'Enseada Imóveis. Proyecto demostrativo de portafolio.',mar:'Mar'}};
+const B=[['farol','Farol','M0 0H250L282 118 210 196 0 214Z',125,102],['mercado','Mercado Velho','M250 0H506L520 128 400 190 282 118Z',392,82],['serra','Alto da Serra','M506 0H760V178L620 206 520 128Z',640,92],['salinas','Salinas','M0 214L210 196 268 312 176 402 0 376Z',118,296],['centro','Centro','M210 196L282 118 400 190 452 318 268 312Z',330,238],['lagoa','Lagoa','M400 190L520 128 620 206 602 342 452 318Z',518,246],['barra','Barra','M620 206L760 178V400Q680 402 602 342Z',686,284]];
+const I=[['farol','casa','venda',1280000,4,2,210],['farol','apto','venda',690000,3,2,104],['farol','apto','aluguel',3400,2,1,78],['mercado','apto','venda',415000,2,1,66],['mercado','casa','aluguel',2900,3,1,120],['serra','casa','venda',870000,3,3,186],['serra','terreno','venda',240000,0,0,420],['salinas','terreno','venda',185000,0,0,360],['salinas','casa','venda',540000,3,2,138],['centro','apto','venda',328000,1,0,44],['centro','apto','aluguel',1750,1,0,40],['centro','apto','venda',505000,2,1,71],['lagoa','casa','venda',1950000,5,4,340],['lagoa','apto','aluguel',5200,3,2,126],['barra','apto','venda',760000,3,2,98],['barra','casa','aluguel',6100,4,2,220]].map((x,i)=>({id:i,b:x[0],t:x[1],n:x[2],v:x[3],q:x[4],g:x[5],m:x[6]}));
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+let L=T[q.get('lang')]?q.get('lang'):'pt',sel=new Set(),fav=new Set(),sim=null;
+try{fav=new Set(JSON.parse(localStorage.getItem('enseada-fav'))||[])}catch{}
+const loc=()=>({pt:'pt-BR',en:'en-US',es:'es-AR'})[L],R$=v=>new Intl.NumberFormat(loc(),{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(v);
+const nb=id=>B.find(b=>b[0]===id)[1];
+// Ilustração de cada imóvel: gerada a partir do tipo, dos quartos e do número do anúncio.
+function arte(x){const ceu=['#bfe3e8','#ffe6a3','#d5e8cf','#f7cfc0'][x.id%4],par=['#fff','#f2efe6','#0a5a6b','#e98a6a'][(x.id*3+1)%4],jan=par==='#0a5a6b'?'#ffd34d':'#0a5a6b';let s='';
+if(x.t==='apto'){const a=4+x.id%3,h=a*34+18;s=`<rect x="120" y="${220-h}" width="160" height="${h}" fill="${par}"/>`;for(let i=0;i<a;i++)for(let k=0;k<4;k++)s+=`<rect x="${134+k*35}" y="${232-h+i*34}" width="24" height="20" fill="${(i*4+k+x.id)%5?jan:'#ffd34d'}"/>`}
+else if(x.t==='casa'){const l=130+x.q*16,e=200-l/2;s=`<rect x="${e}" y="128" width="${l}" height="92" fill="${par}"/><path d="M${e-16} 128L200 70L${e+l+16} 128Z" fill="#b8492f"/><rect x="${e+18}" y="160" width="28" height="60" fill="${jan}"/>`;for(let k=0;k<Math.min(x.q,3);k++)s+=`<rect x="${e+64+k*36}" y="156" width="24" height="26" fill="${jan}"/>`}
+else s='<path d="M90 214L150 150H262L318 214Z" fill="#9dbb86"/><path d="M90 214V196M318 214V196M150 150V134M262 150V134" stroke="#07303a" stroke-width="4"/>';
+return `<svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="${ceu}"/><circle cx="${330-x.id%3*24}" cy="52" r="20" fill="#fff"/><rect y="214" width="400" height="36" fill="#7fa671"/>${s}</svg>`}
+function opt(id,l,v){const e=$(id),a=v??e.value;e.innerHTML=l.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');if(l.some(x=>String(x[0])===a))e.value=a}
+function precos(){const v=$('neg').value==='venda'?[300000,500000,800000,1500000]:[2000,3500,5500];opt('ate',[['',T[L].sem],...v.map(x=>[x,R$(x)])])}
+const passa=(x,comBairro=true)=>x.n===$('neg').value&&(!$('tipo').value||x.t===$('tipo').value)&&x.q>=+$('quartos').value&&(!$('ate').value||x.v<=+$('ate').value)&&(!comBairro||!sel.size||sel.has(x.b))&&(!$('sofav').checked||fav.has(x.id));
+function mapa(){const f=document.activeElement?.dataset?.b;$('mapa').innerHTML=B.map(([id,n,d,x,y])=>{const c=I.filter(i=>i.b===id&&passa(i,false)).length;return `<path class="bairro ${sel.has(id)?'on':''}" d="${d}" data-b="${id}" role="button" tabindex="0" aria-pressed="${sel.has(id)}" aria-label="${n}, ${T[L].n(c)}"/><text x="${x}" y="${y}">${n}</text><text class="n" x="${x}" y="${y+21}">${c}</text>`}).join('')+`<text class="m" x="380" y="480">${T[L].mar}</text>`;if(f)$('mapa').querySelector(`[data-b=${f}]`)?.focus()}
+function render(){const t=T[L],r=I.filter(x=>passa(x));mapa();$('qtd').textContent=t.n(r.length);
+$('lista').innerHTML=r.map(x=>`<article class="im">${arte(x)}<div class="p"><div class="preco">${R$(x.v)}${x.n==='aluguel'?`<small>${t.mes}</small>`:''}</div><button class="fav" data-f="${x.id}" aria-pressed="${fav.has(x.id)}">${fav.has(x.id)?t.favon:t.fav}</button></div><h3>${t[x.t]}, ${nb(x.b)}</h3><p>${[x.m+' m²',x.q&&x.q+' '+(x.q>1?t.q:t.q1),x.g&&x.g+' '+(x.g>1?t.vg:t.vg1)].filter(Boolean).join(', ')}</p>${x.n==='venda'?`<button class="txt" data-s="${x.id}">${t.simular}</button>`:''}</article>`).join('')||`<p class="vazio">${t.vazio}</p>`}
+function simular(){const t=T[L],v=+$('v').value,e=+$('e').value,a=+$('p').value,j=+$('j').value,n=a*12,i=Math.pow(1+j/100,1/12)-1,f=v*(1-e/100),am=f/n,pr=f*i/(1-Math.pow(1+i,-n));
+$('ov').textContent=R$(v);$('oe').textContent=`${e}% (${R$(v*e/100)})`;$('op').textContent=a+' '+t.anos;$('oj').textContent=j.toLocaleString(loc())+'%';
+const s=[f,am+f*i,am+am*i,i*f*(n+1)/2],p=[f,pr,pr,pr*n-f];$('tab').innerHTML=t.l.map((l,k)=>`<tr><td>${l}</td><td>${R$(s[k])}</td><td>${R$(p[k])}</td></tr>`).join('');
+$('simde').textContent=sim===null?'':`${t.simde} ${t[I[sim].t]}, ${nb(I[sim].b)}`}
+function idioma(l){L=l;const t=T[l];document.documentElement.lang={pt:'pt-BR',en:'en',es:'es'}[l];document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+opt('neg',[['venda',t.venda],['aluguel',t.aluguel]]);opt('tipo',[['',t.todos],['casa',t.casa],['apto',t.apto],['terreno',t.terreno]]);opt('quartos',[['0',t.todos],...[1,2,3,4].map(n=>[n,n+' '+t.mais])]);precos();render();simular();history.replaceState(null,'','?lang='+l)}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>idioma(b.dataset.l));
+const troca=e=>{const b=e.target.dataset?.b;if(!b)return;sel.has(b)?sel.delete(b):sel.add(b);render()};
+$('mapa').addEventListener('click',troca);$('mapa').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();troca(e)}});
+$('neg').onchange=()=>{precos();render()};['tipo','quartos','ate','sofav'].forEach(i=>$(i).onchange=render);
+$('limpar').onclick=()=>{sel.clear();$('tipo').value='';$('quartos').value='0';$('ate').value='';$('sofav').checked=false;render()};
+$('lista').addEventListener('click',e=>{const f=e.target.dataset.f,s=e.target.dataset.s;if(f){fav.has(+f)?fav.delete(+f):fav.add(+f);try{localStorage.setItem('enseada-fav',JSON.stringify([...fav]))}catch{}render();$('lista').querySelector(`[data-f="${f}"]`)?.focus()}if(s){sim=+s;$('v').value=I[sim].v;simular();$('simulador').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+['v','e','p','j'].forEach(i=>$(i).oninput=()=>{if(i==='v')sim=null;simular()});
+idioma(L);
+</script></body></html>

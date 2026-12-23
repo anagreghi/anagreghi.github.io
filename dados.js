@@ -31,7 +31,7 @@ const DADOS = {
     "Ferramentas": ["Wix Headless", "Wix CMS", "Git", "GitHub", "Windows", "Linux"],
   },
 
-  // Coloque de 3 a 6 projetos. Os melhores primeiro.
+  // Os melhores primeiro: a ordem aqui é a ordem na página.
   projetos: [
     {
       titulo: "Grão Norte · E-commerce completo com clube de assinatura",
@@ -94,6 +94,51 @@ const DADOS = {
       demo: "https://headless-kthfjzqcqji-greghiapm-1409.wix-site-host.com",
       codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/tribuna",
       imagem: "assets/tribuna.jpg",
+    },
+    {
+      titulo: "Enseada · Imobiliária em três idiomas",
+      descricao:
+        "Site de uma imobiliária fictícia em português, inglês e espanhol: busca por mapa interativo de bairros, filtros de compra e aluguel, imóveis favoritos e simulador de financiamento que compara SAC e Price.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Intl"],
+      demo: "projetos/imobiliaria/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/imobiliaria",
+      imagem: "assets/imobiliaria.jpg",
+    },
+    {
+      titulo: "Caixa Certa · Catálogo B2B com planilha",
+      descricao:
+        "Catálogo de uma empresa fictícia de embalagens: encontra a menor caixa para a medida do produto, desenha cada caixa em escala, calcula preço por quantidade e monta orçamento. A planilha do fornecedor é validada e comparada com o catálogo antes de publicar.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "CSV"],
+      demo: "projetos/embalagens/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/embalagens",
+      imagem: "assets/embalagens.jpg",
+    },
+    {
+      titulo: "Balancete · Painel financeiro",
+      descricao:
+        "Painel para pequenos negócios com dados fictícios: resultado comparado ao período anterior, entradas e saídas por mês, despesas por categoria, contas a receber, importação e exportação de CSV e tema claro e escuro. Os gráficos funcionam pelo teclado.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "CSV"],
+      demo: "projetos/painel/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/painel",
+      imagem: "assets/painel.jpg",
+    },
+    {
+      titulo: "Telhado Claro · Landing page de energia solar",
+      descricao:
+        "Landing page de captação de uma empresa fictícia: simulador que transforma a conta de luz em placas desenhadas no telhado, economia e prazo de retorno, e formulário em etapas com máscaras, validação, consentimento LGPD e origem da campanha.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
+      demo: "projetos/energia-solar/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/energia-solar",
+      imagem: "assets/energia-solar.jpg",
+    },
+    {
+      titulo: "Tacacá da Vila · Cardápio e reservas",
+      descricao:
+        "Cardápio digital de um restaurante amazônico fictício: filtros por restrição alimentar, comanda atualizada a cada item, retirada ou entrega com taxa por bairro e reserva de mesa com horários livres.",
+      tecnologias: ["HTML", "CSS", "JavaScript"],
+      demo: "projetos/restaurante/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/restaurante",
+      imagem: "assets/restaurante.jpg",
     },
     {
       titulo: "Folha Alta · Quiz de plantas",
