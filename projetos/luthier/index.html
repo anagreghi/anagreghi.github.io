@@ -68,7 +68,7 @@ form{display:grid;gap:14px;background:var(--card);border-radius:22px;padding:cla
 label{display:grid;gap:6px;font-weight:600;font-size:15px}
 input,textarea{font:16px Figtree,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
 #resumo{font-size:15px;background:var(--bg);border-radius:12px;padding:12px 14px;border:1px dashed var(--line)}
-#ok{display:none;font-size:15px}#ok.on{display:block}
+#ok{font-size:15px;margin:0}#ok:empty{margin-top:-14px}
 footer{background:var(--wine);color:var(--on)}
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer small{font-size:14px;color:#e3c6cc}
@@ -115,7 +115,7 @@ footer small{font-size:14px;color:#e3c6cc}
     </div>
     <form id="f">
       <div id="resumo"></div>
-      <label for="nome">Nome<input id="nome" required autocomplete="name"></label>
+      <label for="nome">Nome<input id="nome" required pattern=".*\S.*" autocomplete="name"></label>
       <label for="mail">E-mail<input id="mail" type="email" required autocomplete="email"></label>
       <label for="obs">O que você toca, e onde?<textarea id="obs" rows="3" placeholder="Choro em roda, estúdio, palco…"></textarea></label>
       <button class="btn" type="submit">Reservar</button>
@@ -126,7 +126,7 @@ footer small{font-size:14px;color:#e3c6cc}
 
 <footer class="band"><div class="in">
   <span class="logo">Ateliê Cedro</span>
-  <small>Ateliê fictício, criado como projeto de portfólio. Preços, prazos e fila são exemplos.</small>
+  <small>Ateliê fictício, criado como projeto de portfólio. Preços, prazos e fila são exemplos. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
 </div></footer>
 
 <script>
@@ -210,13 +210,11 @@ document.getElementById('svc').innerHTML=sv.map(s=>`<div><h3>${s[0]}</h3><p>${s[
 const meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const hoje=new Date();let tri=Math.floor(hoje.getMonth()/3),ano=hoje.getFullYear();
 const ocup=[4,4,3,1,0];
-document.getElementById('queue').innerHTML=ocup.map((o,i)=>{
-  const t=(tri+i)%4,a=ano+Math.floor((tri+i)/4),livre=4-o;
-  return`<div class="${livre?'free':'busy'}"><b>${meses[t*3]}–${meses[t*3+2]} ${a}</b>${livre?`${livre} ${livre>1?'vagas livres':'vaga livre'}`:'Fila completa'}</div>`;
-}).join('');
+const fila=ocup.map((o,i)=>{const t=(tri+i)%4;return{nome:`${meses[t*3]}–${meses[t*3+2]} ${ano+Math.floor((tri+i)/4)}`,livre:4-o}});
+document.getElementById('queue').innerHTML=fila.map(f=>`<div class="${f.livre?'free':'busy'}"><b>${f.nome}</b>${f.livre?`${f.livre} ${f.livre>1?'vagas livres':'vaga livre'}`:'Fila completa'}</div>`).join('');
 
 const ok=document.getElementById('ok');
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();ok.textContent='Reserva registrada só nesta demonstração: o site é fictício e nada foi enviado.';ok.classList.add('on')});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();ok.textContent=`Vaga de ${fila.find(f=>f.livre).nome} reservada só nesta demonstração: o site é fictício e nada foi enviado.`;ok.classList.add('on')});
 }
 </script>
 </body>

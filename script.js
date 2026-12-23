@@ -87,10 +87,13 @@ function montar(d) {
 
 function interacoes() {
   // tema
+  const marcarTema = () => $("temaBtn").setAttribute("aria-pressed", document.documentElement.dataset.tema === "escuro");
+  marcarTema();
   $("temaBtn").addEventListener("click", () => {
     const novo = document.documentElement.dataset.tema === "escuro" ? "claro" : "escuro";
     document.documentElement.dataset.tema = novo;
-    localStorage.setItem("tema", novo);
+    try { localStorage.setItem("tema", novo); } catch (e) {}
+    marcarTema();
   });
 
   // menu mobile
@@ -99,8 +102,15 @@ function interacoes() {
     const aberto = links.classList.toggle("aberto");
     $("menuBtn").setAttribute("aria-expanded", aberto);
   });
+  const fecharMenu = () => {
+    links.classList.remove("aberto");
+    $("menuBtn").setAttribute("aria-expanded", "false");
+  };
   links.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") links.classList.remove("aberto");
+    if (e.target.closest("a")) fecharMenu();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && links.classList.contains("aberto")) { fecharMenu(); $("menuBtn").focus(); }
   });
 
   // animação ao rolar

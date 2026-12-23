@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morada Serra · imóveis na serra</title>
+<meta name="description" content="Morada Serra, imobiliária fictícia: busca de imóveis para comprar e alugar com mapa, simulador de financiamento SAC e Price, agendamento de visitas, favoritos, comparador e área do corretor.">
+<meta name="claude:search" content="Site de imobiliária com busca por filtros na URL, mapa ilustrado com pinos, página do imóvel com galeria, simulador de financiamento SAC e Price, agendamento de visitas, WhatsApp, favoritos, comparador, anúncio em etapas, alertas de busca e área do corretor com leads. Projeto de portfólio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#app">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="in">
+    <a class="logo" href="#/" aria-label="Morada Serra, página inicial">
+      <svg viewBox="0 0 48 40" width="44" height="36" aria-hidden="true"><polygon points="0,38 16,10 26,24 34,14 48,38" fill="var(--mata)"/><polygon points="20,38 20,26 29,18 38,26 38,38" fill="var(--telha)"/><rect x="26" y="30" width="6" height="8" fill="var(--creme)"/></svg>
+      <span>Morada <em>Serra</em></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Principal">
+      <a href="#/" data-rota="busca">Buscar</a>
+      <a href="#/favoritos" data-rota="favoritos">Favoritos <b class="badge" id="nFav">0</b></a>
+      <a href="#/comparar" data-rota="comparar">Comparar <b class="badge" id="nCmp">0</b></a>
+      <a href="#/visitas" data-rota="visitas">Minhas visitas</a>
+      <a href="#/alertas" data-rota="alertas">Alertas</a>
+      <a href="#/anuncie" data-rota="anuncie">Anuncie</a>
+      <a href="#/corretor" data-rota="corretor">Corretor</a>
+    </nav>
+    <button class="tema" id="temaBtn" type="button" aria-label="Alternar tema claro ou escuro" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1">
+
+<!-- BUSCA -->
+<section data-view="busca" aria-labelledby="t-busca">
+  <div class="hero band">
+    <div class="in">
+      <div>
+        <p class="kicker">Imóveis em Vale das Araucárias, Pedra Azul da Serra e Campo Alto</p>
+        <h1 id="t-busca">Encontre seu canto na serra</h1>
+        <p class="lead">Casas, chalés e apartamentos com corretores que conhecem cada rua. Filtre, compare, simule o financiamento e agende a visita sem sair daqui.</p>
+      </div>
+      <svg class="hero-ilu" viewBox="0 0 520 300" aria-hidden="true"><polygon points="0,300 120,90 210,200 300,60 420,210 520,120 520,300" fill="#ffffff22"/><polygon points="0,300 90,200 180,250 280,170 380,240 520,190 520,300" fill="#ffffff33"/><circle cx="420" cy="70" r="34" fill="#f4c26b"/><g transform="translate(170 170)"><rect width="120" height="90" fill="#f3e9d7"/><polygon points="-14,4 60,-50 134,4" fill="#d9774b"/><rect x="48" y="44" width="26" height="46" fill="#7d5236"/><rect x="14" y="22" width="24" height="22" fill="#cfe6f2"/><rect x="84" y="22" width="24" height="22" fill="#cfe6f2"/></g><g fill="#1c3f30"><polygon points="90,260 110,200 130,260"/><polygon points="360,262 382,190 404,262"/><polygon points="400,262 418,214 436,262"/></g></svg>
+    </div>
+  </div>
+
+  <div class="band busca-band">
+    <div class="in">
+      <form id="filtros" class="filtros" aria-label="Filtros de busca" novalidate>
+        <fieldset class="op">
+          <legend class="sr">Operação</legend>
+          <label><input type="radio" name="op" value="comprar" checked> Comprar</label>
+          <label><input type="radio" name="op" value="alugar"> Alugar</label>
+        </fieldset>
+        <div class="campos">
+          <label>Tipo<select name="tipo" id="f-tipo"><option value="">Todos</option></select></label>
+          <label>Cidade<select name="cidade" id="f-cidade"><option value="">Todas</option></select></label>
+          <label>Bairro<select name="bairro" id="f-bairro"><option value="">Todos</option></select></label>
+          <label>Preço mínimo (R$)<input type="number" name="pmin" id="f-pmin" min="0" step="1000" inputmode="numeric" placeholder="sem mínimo"></label>
+          <label>Preço máximo (R$)<input type="number" name="pmax" id="f-pmax" min="0" step="1000" inputmode="numeric" placeholder="sem máximo"></label>
+          <label>Quartos<select name="q" id="f-q"><option value="">Qualquer</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+          <label>Vagas<select name="v" id="f-v"><option value="">Qualquer</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
+          <label>Área mín. (m²)<input type="number" name="amin" id="f-amin" min="0" inputmode="numeric" placeholder="0"></label>
+          <label>Área máx. (m²)<input type="number" name="amax" id="f-amax" min="0" inputmode="numeric" placeholder="sem máximo"></label>
+        </div>
+        <div class="linha-chk">
+          <label class="chk"><input type="checkbox" name="pet" id="f-pet"> Aceita pet</label>
+          <label class="chk"><input type="checkbox" name="mob" id="f-mob"> Mobiliado</label>
+          <button type="button" class="btn ghost peq" id="limpar">Limpar filtros</button>
+        </div>
+        <p class="erro" id="f-erro" aria-live="polite"></p>
+      </form>
+
+      <div class="barra">
+        <p id="contagem" aria-live="polite" class="contagem"></p>
+        <div class="barra-acoes">
+          <label class="ord">Ordenar por
+            <select name="ord" id="f-ord" form="filtros">
+              <option value="recentes">Mais recentes</option>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+              <option value="area">Maior área</option>
+              <option value="m2">Menor preço por m²</option>
+            </select>
+          </label>
+          <button type="button" class="btn ghost peq" id="copiarBusca">Copiar link da busca</button>
+          <button type="button" class="btn peq" id="salvarAlerta">Salvar alerta</button>
+        </div>
+      </div>
+
+      <div class="resultado">
+        <div class="mapa-wrap">
+          <div class="mapa" id="mapa">
+            <svg viewBox="0 0 1000 620" aria-hidden="true" preserveAspectRatio="none">
+              <rect width="1000" height="620" fill="var(--mapa-fundo)"/>
+              <path d="M0 330 C120 300 260 360 420 320 S700 330 1000 300" fill="none" stroke="var(--mapa-rio)" stroke-width="22" stroke-linecap="round"/>
+              <path d="M430 0 C450 160 400 300 450 620" fill="none" stroke="var(--mapa-estrada)" stroke-width="10" stroke-dasharray="1 0"/>
+              <path d="M0 520 C200 540 460 500 1000 360" fill="none" stroke="var(--mapa-estrada)" stroke-width="8"/>
+              <ellipse cx="630" cy="200" rx="70" ry="34" fill="var(--mapa-rio)"/>
+              <g fill="var(--mapa-zona)" stroke="var(--mapa-borda)" stroke-width="2" stroke-dasharray="6 6">
+                <rect x="50" y="70" width="340" height="430" rx="40"/>
+                <rect x="520" y="50" width="420" height="270" rx="40"/>
+                <rect x="560" y="370" width="390" height="220" rx="40"/>
+              </g>
+              <g fill="var(--mapa-mata)">
+                <circle cx="470" cy="90" r="16"/><circle cx="490" cy="110" r="12"/><circle cx="960" cy="470" r="14"/><circle cx="30" cy="580" r="18"/><circle cx="520" cy="560" r="14"/><circle cx="700" cy="300" r="10"/><circle cx="90" cy="420" r="12"/>
+              </g>
+              <g class="mapa-txt" font-family="Manrope, sans-serif" font-weight="800" font-size="22" fill="var(--mapa-texto)">
+                <text x="70" y="104">Vale das Araucárias</text>
+                <text x="540" y="84">Pedra Azul da Serra</text>
+                <text x="580" y="404">Campo Alto</text>
+              </g>
+            </svg>
+            <div class="pinos" id="pinos"></div>
+          </div>
+          <p class="nota">Mapa ilustrativo. Toque num pino para ver o imóvel na lista.</p>
+        </div>
+        <div>
+          <div class="lista" id="lista"></div>
+          <nav class="paginacao" id="paginacao" aria-label="Páginas de resultado"></nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMÓVEL -->
+<section data-view="imovel" hidden aria-label="Detalhes do imóvel">
+  <div class="band"><div class="in" id="imovel"></div></div>
+</section>
+
+<!-- FAVORITOS -->
+<section data-view="favoritos" hidden aria-labelledby="t-fav">
+  <div class="band"><div class="in">
+    <h1 id="t-fav">Favoritos</h1>
+    <p class="lead">Os imóveis que você marcou com o coração ficam guardados neste navegador.</p>
+    <div class="lista grade" id="listaFav"></div>
+  </div></div>
+</section>
+
+<!-- COMPARAR -->
+<section data-view="comparar" hidden aria-labelledby="t-cmp">
+  <div class="band"><div class="in">
+    <h1 id="t-cmp">Comparar imóveis</h1>
+    <p class="lead">Até 3 imóveis lado a lado. O melhor valor de cada critério aparece destacado.</p>
+    <div id="comparador"></div>
+  </div></div>
+</section>
+
+<!-- VISITAS -->
+<section data-view="visitas" hidden aria-labelledby="t-vis">
+  <div class="band"><div class="in">
+    <h1 id="t-vis">Minhas visitas</h1>
+    <p class="lead">Visitas agendadas por você. Cancele com um toque se o plano mudar.</p>
+    <div id="listaVisitas"></div>
+  </div></div>
+</section>
+
+<!-- ALERTAS -->
+<section data-view="alertas" hidden aria-labelledby="t-al">
+  <div class="band"><div class="in">
+    <h1 id="t-al">Alertas de busca</h1>
+    <p class="lead">Buscas salvas para conferir depois. Abra para ver os imóveis que combinam com cada uma.</p>
+    <div id="listaAlertas"></div>
+  </div></div>
+</section>
+
+<!-- ANUNCIE -->
+<section data-view="anuncie" hidden aria-labelledby="t-an">
+  <div class="band"><div class="in estreito">
+    <h1 id="t-an">Anuncie seu imóvel</h1>
+    <p class="lead">Quatro passos rápidos. No fim mostramos uma estimativa de valor com base no preço médio do m² no bairro.</p>
+    <ol class="passos" id="passos">
+      <li class="on">Localização</li><li>Características</li><li>Contato</li><li>Revisão</li>
+    </ol>
+    <form id="formAnuncio" class="cartao form" novalidate>
+      <fieldset class="etapa" data-etapa="1">
+        <legend>1. Onde fica o imóvel</legend>
+        <div class="seg">
+          <label><input type="radio" name="an-op" value="venda" checked> Quero vender</label>
+          <label><input type="radio" name="an-op" value="aluguel"> Quero alugar</label>
+        </div>
+        <div class="par">
+          <label for="an-tipo">Tipo de imóvel<select id="an-tipo" required><option value="">Selecione</option></select></label>
+          <label for="an-cidade">Cidade<select id="an-cidade" required><option value="">Selecione</option></select></label>
+        </div>
+        <div class="par">
+          <label for="an-bairro">Bairro<select id="an-bairro" required><option value="">Escolha a cidade primeiro</option></select></label>
+          <label for="an-end">Endereço (rua e número)<input id="an-end" type="text" required minlength="5" maxlength="80" autocomplete="street-address"></label>
+        </div>
+      </fieldset>
+      <fieldset class="etapa" data-etapa="2" hidden>
+        <legend>2. Características</legend>
+        <div class="par">
+          <label for="an-area">Área útil (m²)<input id="an-area" type="number" min="15" max="5000" required inputmode="numeric"></label>
+          <label for="an-quartos">Quartos<input id="an-quartos" type="number" min="0" max="10" value="2" required inputmode="numeric"></label>
+        </div>
+        <div class="par">
+          <label for="an-banh">Banheiros<input id="an-banh" type="number" min="1" max="10" value="1" required inputmode="numeric"></label>
+          <label for="an-vagas">Vagas<input id="an-vagas" type="number" min="0" max="10" value="1" required inputmode="numeric"></label>
+        </div>
+        <div class="linha-chk">
+          <label class="chk"><input type="checkbox" id="an-pet"> Aceita pet</label>
+          <label class="chk"><input type="checkbox" id="an-mob"> Mobiliado</label>
+        </div>
+      </fieldset>
+      <fieldset class="etapa" data-etapa="3" hidden>
+        <legend>3. Seu contato</legend>
+        <label for="an-nome">Nome completo<input id="an-nome" type="text" required minlength="3" maxlength="60" autocomplete="name"></label>
+        <div class="par">
+          <label for="an-email">E-mail<input id="an-email" type="email" required autocomplete="email"></label>
+          <label for="an-tel">Telefone com DDD<input id="an-tel" type="tel" required autocomplete="tel" placeholder="(14) 99999-0000"></label>
+        </div>
+        <label for="an-valor">Valor pretendido (opcional, R$)<input id="an-valor" type="number" min="0" inputmode="numeric"></label>
+      </fieldset>
+      <fieldset class="etapa" data-etapa="4" hidden>
+        <legend>4. Revise e publique</legend>
+        <div id="an-resumo"></div>
+      </fieldset>
+      <p class="erro" id="an-erro" aria-live="assertive"></p>
+      <div class="acoes">
+        <button type="button" class="btn ghost" id="an-voltar" hidden>Voltar</button>
+        <button type="button" class="btn" id="an-avancar">Continuar</button>
+        <button type="submit" class="btn" id="an-publicar" hidden>Publicar anúncio</button>
+      </div>
+    </form>
+    <div id="an-ok" class="cartao ok-box" hidden tabindex="-1"></div>
+  </div></div>
+</section>
+
+<!-- CORRETOR -->
+<section data-view="corretor" hidden aria-labelledby="t-cor">
+  <div class="band"><div class="in">
+    <h1 id="t-cor">Área do corretor</h1>
+    <div id="loginBox" class="estreito">
+      <p class="lead">Acesso da equipe Morada Serra para acompanhar leads e manter o catálogo.</p>
+      <p class="demo-cred"><strong>Login de demonstração:</strong> e-mail <code>corretor@moradaserra.exemplo</code> · senha <code>serra2026</code></p>
+      <form id="formLogin" class="cartao form" novalidate>
+        <label for="lg-email">E-mail<input id="lg-email" type="email" required autocomplete="username"></label>
+        <label for="lg-senha">Senha<input id="lg-senha" type="password" required autocomplete="current-password"></label>
+        <p class="erro" id="lg-erro" aria-live="assertive"></p>
+        <button class="btn" type="submit">Entrar</button>
+      </form>
+    </div>
+    <div id="painel" hidden>
+      <div class="painel-topo">
+        <p>Conectado como <strong id="pn-user"></strong></p>
+        <button type="button" class="btn ghost peq" id="sair">Sair</button>
+      </div>
+      <div class="abas" role="tablist" aria-label="Seções do painel">
+        <button type="button" role="tab" id="aba-leads" aria-selected="true" aria-controls="pn-leads">Leads</button>
+        <button type="button" role="tab" id="aba-imoveis" aria-selected="false" aria-controls="pn-imoveis" tabindex="-1">Imóveis</button>
+      </div>
+      <div role="tabpanel" id="pn-leads" aria-labelledby="aba-leads">
+        <div class="pn-filtro">
+          <label>Mostrar<select id="ld-filtro"><option value="">Todos os leads</option><option value="visita">Visitas</option><option value="contato">Contatos</option><option value="anuncio">Anúncios</option></select></label>
+          <p id="ld-resumo" class="contagem"></p>
+        </div>
+        <div id="ld-lista"></div>
+      </div>
+      <div role="tabpanel" id="pn-imoveis" aria-labelledby="aba-imoveis" hidden>
+        <div class="pn-filtro">
+          <p id="im-resumo" class="contagem"></p>
+          <button type="button" class="btn peq" id="novoImovel">Cadastrar imóvel</button>
+        </div>
+        <div id="im-lista"></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<dialog id="dlgAlerta" aria-labelledby="dlgAlertaT">
+  <form method="dialog" id="formAlerta" class="dlg form" novalidate>
+    <h2 id="dlgAlertaT">Salvar alerta de busca</h2>
+    <p id="al-desc" class="nota"></p>
+    <label for="al-nome">Nome do alerta<input id="al-nome" type="text" maxlength="40" required placeholder="Ex.: Casa com quintal em Campo Alto"></label>
+    <p class="erro" id="al-erro" aria-live="assertive"></p>
+    <div class="acoes">
+      <button type="button" class="btn ghost" id="al-cancelar">Cancelar</button>
+      <button type="submit" class="btn" value="salvar">Salvar alerta</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgImovel" aria-labelledby="dlgImovelT">
+  <form id="formImovel" class="dlg form" novalidate>
+    <h2 id="dlgImovelT">Cadastrar imóvel</h2>
+    <input type="hidden" id="ed-id">
+    <label for="ed-titulo">Título do anúncio<input id="ed-titulo" type="text" required minlength="5" maxlength="70"></label>
+    <div class="par">
+      <label for="ed-op">Operação<select id="ed-op"><option value="venda">Venda</option><option value="aluguel">Aluguel</option></select></label>
+      <label for="ed-tipo">Tipo<select id="ed-tipo"></select></label>
+    </div>
+    <div class="par">
+      <label for="ed-cidade">Cidade<select id="ed-cidade"></select></label>
+      <label for="ed-bairro">Bairro<select id="ed-bairro"></select></label>
+    </div>
+    <div class="par">
+      <label for="ed-preco">Preço (R$, venda ou aluguel mensal)<input id="ed-preco" type="number" min="1" required></label>
+      <label for="ed-area">Área (m²)<input id="ed-area" type="number" min="10" required></label>
+    </div>
+    <div class="par3">
+      <label for="ed-quartos">Quartos<input id="ed-quartos" type="number" min="0" max="10" required></label>
+      <label for="ed-banh">Banheiros<input id="ed-banh" type="number" min="1" max="10" required></label>
+      <label for="ed-vagas">Vagas<input id="ed-vagas" type="number" min="0" max="10" required></label>
+    </div>
+    <div class="par">
+      <label for="ed-cond">Condomínio mensal (R$)<input id="ed-cond" type="number" min="0" value="0"></label>
+      <label for="ed-iptu">IPTU anual (R$)<input id="ed-iptu" type="number" min="0" value="0"></label>
+    </div>
+    <div class="linha-chk">
+      <label class="chk"><input type="checkbox" id="ed-pet"> Aceita pet</label>
+      <label class="chk"><input type="checkbox" id="ed-mob"> Mobiliado</label>
+    </div>
+    <label for="ed-desc">Descrição<textarea id="ed-desc" rows="3" maxlength="400"></textarea></label>
+    <p class="erro" id="ed-erro" aria-live="assertive"></p>
+    <div class="acoes">
+      <button type="button" class="btn ghost" id="ed-cancelar">Cancelar</button>
+      <button type="submit" class="btn">Salvar imóvel</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+<footer class="rodape band">
+  <div class="in">
+    <p><strong>Morada Serra</strong> · imobiliária fictícia · CRECI de exemplo 00000-J</p>
+    <p>Projeto de demonstração · <a href='../../index.html#projetos'>voltar ao portfólio</a></p>
+  </div>
+</footer>
+
+<script src="imoveis.js"></script>
+<script src="fotos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

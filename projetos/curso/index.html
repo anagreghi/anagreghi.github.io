@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilha Aquarela · curso online de aquarela para iniciantes</title>
+<meta name="description" content="Aprenda aquarela do zero em 5 módulos com projetos guiados, quiz, certificado e garantia de 7 dias. Curso fictício de demonstração.">
+<meta name="claude:search" content="Landing page de vendas de curso online (infoproduto) de aquarela para iniciantes, com vídeo de apresentação simulado, conteúdo em acordeão, depoimentos em carrossel, oferta com contagem regressiva de lote, parcelas, garantia, FAQ, captura de lead com PDF grátis, botão de WhatsApp, checkout simulado com cupom, Pix e cartão, e área de membros com progresso, aulas, anotações, quiz e certificado. Projeto de portfólio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<a class="pular" href="#conteudo-principal">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="in">
+    <a class="marca" href="#topo" id="marca"></a>
+    <nav aria-label="Seções da página">
+      <a href="#conteudo">Conteúdo</a><a href="#professora">Professora</a><a href="#depoimentos">Depoimentos</a><a href="#oferta">Oferta</a><a href="#faq">Dúvidas</a><a href="membros.html">Área do aluno</a>
+    </nav>
+    <button class="tema" type="button" id="tema" aria-pressed="false" aria-label="Usar tema escuro"><svg class="lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z" fill="currentColor"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+</header>
+
+<main id="conteudo-principal">
+<section class="hero faixa" id="topo" aria-labelledby="h-hero">
+  <div class="in hero-grid">
+    <div class="hero-txt">
+      <span class="selo">Curso online · do zero ao primeiro quadro</span>
+      <h1 id="h-hero">Pinte sua primeira aquarela bonita em <em>30 dias</em>, mesmo sem saber desenhar.</h1>
+      <p class="lead">24 aulas curtas, exercícios guiados e projetos que você termina na mesma tarde. Com o método da Trilha, a água deixa de ser inimiga e vira sua melhor ferramenta.</p>
+      <div class="hero-cta">
+        <a class="btn terra" href="#oferta">Quero começar agora</a>
+        <a class="btn vazado" href="#aula-gratis">Baixar a aula grátis</a>
+      </div>
+      <ul class="numeros" aria-label="Números do curso">
+        <li><b id="n-aulas"></b><span>aulas</span></li><li><b id="n-horas"></b><span>de conteúdo</span></li><li><b>7 dias</b><span>de garantia</span></li>
+      </ul>
+    </div>
+    <div class="hero-video">
+      <div id="video-apresentacao"></div>
+      <p class="dica">Vídeo de apresentação simulado · a pintura acompanha a barra de progresso.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faixa publico" aria-labelledby="h-publico">
+  <div class="in">
+    <h2 id="h-publico">A Trilha é para você?</h2>
+    <div class="duas">
+      <div class="cartao sim"><h3>É para você se…</h3><ul>
+        <li>nunca pegou num pincel ou parou no primeiro borrão;</li>
+        <li>quer um hobby relaxante que caiba em 20 minutos por dia;</li>
+        <li>gosta de aprender passo a passo, com exercício e correção;</li>
+        <li>quer presentear com cartões e marcadores feitos à mão.</li></ul></div>
+      <div class="cartao nao"><h3>Não é para você se…</h3><ul>
+        <li>já domina aquarela e busca técnicas avançadas de retrato;</li>
+        <li>espera resultado profissional sem praticar;</li>
+        <li>procura um curso de desenho realista a lápis;</li>
+        <li>não tem 20 minutos livres em pelo menos 3 dias da semana.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" id="conteudo" aria-labelledby="h-conteudo">
+  <div class="in">
+    <span class="selo">Conteúdo do curso</span>
+    <h2 id="h-conteudo">O que você vai aprender</h2>
+    <p class="lead" id="total-curso"></p>
+    <div class="acc-acoes"><button type="button" class="link" id="acc-todos" aria-pressed="false">Abrir todos os módulos</button></div>
+    <div class="acordeao" id="acordeao"></div>
+  </div>
+</section>
+
+<section class="faixa professora" id="professora" aria-labelledby="h-prof">
+  <div class="in prof-grid">
+    <svg class="prof-ilu" viewBox="0 0 400 420" role="img" aria-labelledby="prof-ilu-t"><title id="prof-ilu-t">Ilustração da professora Clarice pintando numa prancheta</title>
+      <defs><filter id="aq1"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="18"/></filter></defs>
+      <g filter="url(#aq1)" opacity=".8"><circle cx="200" cy="210" r="170" fill="#8cc7a3" opacity=".45"/><circle cx="270" cy="150" r="90" fill="#7fb4e6" opacity=".5"/><circle cx="120" cy="300" r="70" fill="#e07a5f" opacity=".35"/></g>
+      <path d="M110 420c6-80 42-130 90-130s84 50 90 130z" fill="#3b3f8f"/>
+      <path d="M150 330l50 40 50-40v90h-100z" fill="#f3ece0"/>
+      <rect x="182" y="250" width="36" height="50" rx="14" fill="#c98b6b"/>
+      <ellipse cx="200" cy="210" rx="58" ry="66" fill="#d9a07f"/>
+      <path d="M140 205c-4-60 40-88 72-80 40 8 58 40 50 82-10-30-34-46-64-46s-46 18-58 44z" fill="#3a2a2a"/>
+      <circle cx="232" cy="118" r="26" fill="#3a2a2a"/>
+      <path d="M182 214q8-6 16 0M210 214q8-6 16 0" stroke="#3a2a2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M188 244q14 12 28 0" stroke="#8b3a2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="176" cy="232" r="8" fill="#e07a5f" opacity=".4"/><circle cx="232" cy="232" r="8" fill="#e07a5f" opacity=".4"/>
+      <rect x="250" y="300" width="120" height="96" rx="6" fill="#fffaf1" transform="rotate(-8 310 348)"/>
+      <path d="M268 360c20-30 50-30 86-14" stroke="#7fb4e6" stroke-width="16" fill="none" stroke-linecap="round" opacity=".8" transform="rotate(-8 310 348)"/>
+      <path d="M232 360l70-70" stroke="#b8452e" stroke-width="7" stroke-linecap="round"/><path d="M302 290l10-10" stroke="#25223b" stroke-width="9" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <span class="selo">Sua professora</span>
+      <h2 id="h-prof">Clarice Monteval</h2>
+      <p class="lead">Ilustradora e arte-educadora (personagem fictícia criada para esta demonstração). Há 12 anos ensina aquarela para quem jura que “não leva jeito”.</p>
+      <ul class="fatos"><li><b>+4.800</b> alunos em turmas presenciais e online</li><li><b>12 anos</b> dando aula para iniciantes</li><li><b>3 livros</b> ilustrados de cadernos de viagem</li></ul>
+      <p>“Eu comecei pintando cartões para a minha avó. Aquarela não é dom: é entender a água. Quando isso fica claro, tudo destrava.”</p>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" id="depoimentos" aria-labelledby="h-dep">
+  <div class="in">
+    <span class="selo">Quem já pinta com a Trilha</span>
+    <h2 id="h-dep">Depoimentos de alunas e alunos</h2>
+    <div class="carrossel" role="region" aria-roledescription="carrossel" aria-labelledby="h-dep">
+      <div class="car-trilho" id="car-trilho" aria-live="polite"></div>
+      <div class="car-ctrl">
+        <button type="button" class="btn vazado peq" id="car-ant" aria-label="Depoimento anterior">←</button>
+        <div class="car-pontos" id="car-pontos" role="group" aria-label="Escolher depoimento"></div>
+        <button type="button" class="btn vazado peq" id="car-prox" aria-label="Próximo depoimento">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa bonus" aria-labelledby="h-bonus">
+  <div class="in">
+    <span class="selo">Bônus inclusos</span>
+    <h2 id="h-bonus">Você também leva</h2>
+    <div class="bonus-grid">
+      <article class="cartao"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="36" rx="4" fill="#e07a5f" opacity=".8"/><path d="M10 18l22 16 22-16" stroke="#fffaf1" stroke-width="4" fill="none"/></svg><h3>Módulo “Presentes em aquarela”</h3><p>Cartões, marcadores e como fotografar e vender suas peças. Libera quando você chega a 50% do curso.</p><p class="valor">Valor: <s>R$ 97,00</s></p></article>
+      <article class="cartao"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="8" width="32" height="48" rx="3" fill="#7fb4e6"/><path d="M22 20h20M22 28h20M22 36h14" stroke="#fffaf1" stroke-width="4"/></svg><h3>Guia de materiais em PDF</h3><p>O que comprar (e o que não comprar) para começar gastando pouco.</p><p class="valor">Valor: <s>R$ 37,00</s></p></article>
+      <article class="cartao"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#8cc7a3"/><path d="M22 33l7 7 14-15" stroke="#1b4d3f" stroke-width="5" fill="none"/></svg><h3>Quiz e certificado</h3><p>Teste o que aprendeu em cada módulo e receba seu certificado ao concluir.</p><p class="valor">Incluso</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="faixa oferta" id="oferta" aria-labelledby="h-oferta">
+  <div class="in oferta-grid">
+    <div class="cartao preco">
+      <span class="selo" id="lote-nome">Lote 1 · vagas com desconto</span>
+      <h2 id="h-oferta">Acesso completo por 1 ano</h2>
+      <p class="de">De <s id="preco-cheio"></s> por</p>
+      <p class="por"><span id="parcelas-txt"></span></p>
+      <p class="vista" id="vista-txt"></p>
+      <div class="contagem" role="timer" aria-labelledby="cont-rot">
+        <p id="cont-rot">O preço do lote 1 sobe em</p>
+        <div class="cont-caixas" id="contagem" aria-hidden="true">
+          <span><b data-u="d">0</b>dias</span><span><b data-u="h">00</b>horas</span><span><b data-u="m">00</b>min</span><span><b data-u="s">00</b>seg</span>
+        </div>
+        <p class="sr" id="cont-sr"></p>
+      </div>
+      <button type="button" class="btn terra grande" id="abrir-checkout">Garantir minha vaga</button>
+      <p class="aviso-demo">Demonstração: nenhum pagamento é cobrado.</p>
+      <ul class="inclui"><li>24 aulas + módulo bônus</li><li>Anotações, materiais e comentários por aula</li><li>Quiz por módulo e certificado</li><li>Pix com 5% de desconto ou até 12× no cartão</li></ul>
+    </div>
+    <div class="garantia cartao">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--ouro)" stroke-width="8" stroke-dasharray="6 4"/><circle cx="60" cy="60" r="40" fill="var(--ouro)" opacity=".25"/><text x="60" y="58" text-anchor="middle" font-family="Fraunces,serif" font-size="30" font-weight="700" fill="currentColor">7</text><text x="60" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">DIAS</text></svg>
+      <h3>Garantia incondicional de 7 dias</h3>
+      <p>Assista às aulas, faça os exercícios. Se em 7 dias achar que não é para você, devolvemos 100% do valor, sem perguntas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" id="faq" aria-labelledby="h-faq">
+  <div class="in estreito">
+    <h2 id="h-faq">Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Preciso saber desenhar?</summary><p>Não. Os primeiros módulos trabalham só com manchas, água e cor. Nos projetos, há moldes simples para decalcar se você preferir.</p></details>
+      <details><summary>Quanto vou gastar com material?</summary><p>Dá para começar com um estojo escolar, um pincel redondo e um bloco de 300 g/m². O guia de materiais grátis mostra opções em três faixas de preço.</p></details>
+      <details><summary>Por quanto tempo tenho acesso?</summary><p>Por 1 ano a partir da compra, com todas as atualizações do período.</p></details>
+      <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias corridos para pedir o reembolso integral, por qualquer motivo.</p></details>
+      <details><summary>Tem certificado?</summary><p>Sim. Ao concluir 100% das aulas, o certificado com seu nome fica disponível para baixar na área de membros.</p></details>
+      <details><summary>Consigo assistir pelo celular?</summary><p>Sim. A área de membros funciona no celular, no tablet e no computador.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="faixa lead-sec" id="aula-gratis" aria-labelledby="h-lead">
+  <div class="in lead-grid">
+    <div>
+      <span class="selo">Aula grátis</span>
+      <h2 id="h-lead">Baixe a aula grátis e o guia de materiais</h2>
+      <p class="lead">Deixe seu nome e e-mail para liberar o PDF com a lista de materiais e o primeiro exercício da Trilha.</p>
+    </div>
+    <div class="cartao">
+      <form id="form-lead" novalidate>
+        <div class="campo"><label for="lead-nome">Nome</label><input type="text" id="lead-nome" autocomplete="given-name" required aria-describedby="lead-nome-e"><span class="erro" id="lead-nome-e"></span></div>
+        <div class="campo"><label for="lead-email">E-mail</label><input type="email" id="lead-email" autocomplete="email" required aria-describedby="lead-email-e"><span class="erro" id="lead-email-e"></span></div>
+        <label class="chk"><input type="checkbox" id="lead-lgpd" required aria-describedby="lead-lgpd-e"><span>Concordo em receber a aula grátis e conteúdos da Trilha Aquarela por e-mail. Seus dados ficam só neste navegador (demonstração) e você pode pedir a exclusão quando quiser, conforme a LGPD.</span></label>
+        <span class="erro" id="lead-lgpd-e"></span>
+        <button class="btn" type="submit">Liberar aula grátis</button>
+      </form>
+      <div id="lead-ok" hidden tabindex="-1">
+        <h3>Pronto, <span id="lead-ok-nome"></span>! A aula grátis está liberada.</h3>
+        <p>Numa plataforma real, o link também chegaria em <b id="lead-ok-email"></b>.</p>
+        <div class="linha-btns"><button type="button" class="btn" id="baixar-guia">Baixar o guia em PDF</button><button type="button" class="link" id="lead-limpar">Excluir meus dados</button></div>
+      </div>
+      <p class="sr" aria-live="polite" id="lead-msg"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <p>Trilha Aquarela é uma marca fictícia. CNPJ e endereço omitidos por se tratar de demonstração.</p>
+  <p>Projeto de demonstração · <a href='../../index.html#projetos'>voltar ao portfólio</a></p>
+</footer>
+
+<a class="whats" id="whats" target="_blank" rel="noopener" aria-label="Tirar dúvidas pelo WhatsApp (número fictício de exemplo)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.3 19.4L3 29l6.8-1.8A13 13 0 1 0 16 3z" fill="#25a45a"/><path d="M11.5 9.5c.4-.9 1.4-.9 1.8 0l1 2.3c.2.4 0 .9-.3 1.2l-.8.8a8 8 0 0 0 4 4l.8-.8c.3-.3.8-.5 1.2-.3l2.3 1c.9.4.9 1.4 0 1.8-2.5 1.4-5.5.3-8.3-2.5s-3.9-5.8-1.7-7.5z" fill="#fff"/></svg><span>Dúvidas?</span></a>
+
+<div class="barra-cta" id="barra-cta">
+  <div><b id="barra-preco"></b><small id="barra-parc"></small></div>
+  <button type="button" class="btn terra" id="barra-btn">Garantir vaga</button>
+</div>
+
+<dialog id="checkout" aria-labelledby="co-tit">
+  <button type="button" class="fechar" id="co-fechar" aria-label="Fechar checkout">×</button>
+  <div class="co">
+    <div id="co-etapa-form">
+      <h2 id="co-tit">Finalizar inscrição</h2>
+      <p class="dica">Preencha seus dados para criar sua conta de aluno. <span class="aviso-demo">Demonstração: nenhum pagamento é cobrado.</span></p>
+      <form id="form-co" novalidate>
+        <div class="co-cols">
+          <fieldset class="co-bloco"><legend>Seus dados</legend>
+            <div class="campo"><label for="co-nome">Nome completo</label><input type="text" id="co-nome" autocomplete="name" required aria-describedby="co-nome-e"><span class="erro" id="co-nome-e"></span></div>
+            <div class="campo"><label for="co-email">E-mail (será seu login)</label><input type="email" id="co-email" autocomplete="email" required aria-describedby="co-email-e"><span class="erro" id="co-email-e"></span></div>
+            <div class="campo"><label for="co-senha">Crie uma senha</label><input type="password" id="co-senha" autocomplete="new-password" required aria-describedby="co-senha-d co-senha-e"><span class="dica" id="co-senha-d">Mínimo de 8 caracteres, com letras e números.</span><span class="erro" id="co-senha-e"></span></div>
+            <div class="campo"><label for="co-senha2">Confirme a senha</label><input type="password" id="co-senha2" autocomplete="new-password" required aria-describedby="co-senha2-e"><span class="erro" id="co-senha2-e"></span></div>
+          </fieldset>
+          <div class="co-bloco">
+            <fieldset class="pag"><legend>Forma de pagamento</legend>
+              <label class="opt"><input type="radio" name="pag" value="pix" checked><span><b>Pix</b> · 5% de desconto, liberação na hora</span></label>
+              <label class="opt"><input type="radio" name="pag" value="cartao"><span><b>Cartão de crédito</b> · até 12×</span></label>
+            </fieldset>
+            <div id="co-cartao" hidden>
+              <div class="campo"><label for="co-cc">Número do cartão</label><input type="text" id="co-cc" inputmode="numeric" autocomplete="off" aria-describedby="co-cc-d co-cc-e" maxlength="23"><span class="dica" id="co-cc-d">Teste com 4111 1111 1111 1111. Os dados não são guardados.</span><span class="erro" id="co-cc-e"></span></div>
+              <div class="campo"><label for="co-titular">Nome impresso no cartão</label><input type="text" id="co-titular" autocomplete="off" aria-describedby="co-titular-e"><span class="erro" id="co-titular-e"></span></div>
+              <div class="duas-c">
+                <div class="campo"><label for="co-val">Validade (MM/AA)</label><input type="text" id="co-val" inputmode="numeric" autocomplete="off" maxlength="5" aria-describedby="co-val-e"><span class="erro" id="co-val-e"></span></div>
+                <div class="campo"><label for="co-cvv">CVV</label><input type="text" id="co-cvv" inputmode="numeric" autocomplete="off" maxlength="4" aria-describedby="co-cvv-e"><span class="erro" id="co-cvv-e"></span></div>
+              </div>
+              <div class="campo"><label for="co-parc">Parcelas</label><select id="co-parc"></select></div>
+            </div>
+            <div class="campo"><label for="co-cupom">Cupom de desconto</label>
+              <div class="cupom-linha"><input type="text" id="co-cupom" autocomplete="off" aria-describedby="co-cupom-msg"><button type="button" class="btn vazado peq" id="co-aplicar">Aplicar</button></div>
+              <span id="co-cupom-msg" aria-live="polite"></span>
+            </div>
+            <div class="resumo" id="co-resumo" aria-live="polite"></div>
+          </div>
+        </div>
+        <p class="erro" id="co-erro" role="alert"></p>
+        <button type="submit" class="btn terra grande" id="co-enviar">Finalizar compra</button>
+      </form>
+    </div>
+    <div id="co-etapa-pix" hidden>
+      <h2 tabindex="-1" id="co-pix-tit">Pague com Pix</h2>
+      <p>Escaneie o QR code ou copie o código. Nesta demonstração o código não tem valor e nada é cobrado.</p>
+      <div class="pix-box">
+        <svg viewBox="0 0 21 21" class="qr" role="img" aria-label="QR code ilustrativo" id="co-qr"></svg>
+        <div><p class="valor-pix" id="co-pix-valor"></p><label class="campo"><span>Pix copia e cola</span><input type="text" id="co-pix-cod" readonly></label>
+        <div class="linha-btns"><button type="button" class="btn vazado peq" id="co-copiar">Copiar código</button><button type="button" class="btn" id="co-pix-pago">Simular pagamento confirmado</button></div>
+        <p aria-live="polite" id="co-pix-msg" class="ok"></p></div>
+      </div>
+    </div>
+    <div id="co-etapa-ok" hidden>
+      <h2 tabindex="-1" id="co-ok-tit">Acesso liberado!</h2>
+      <p id="co-ok-txt"></p>
+      <p class="dica" id="co-ok-ped"></p>
+      <a class="btn terra grande" href="membros.html#/painel">Ir para a área de membros</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="comum.js"></script>
+<script src="landing.js"></script>
+</body>
+</html>

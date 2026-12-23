@@ -136,14 +136,14 @@ footer small{font-size:14px;color:#cfe2cf}
 
 <footer class="band"><div class="in">
   <span class="logo">Guaraipo</span>
-  <small>Meliponário fictício, criado como projeto de portfólio. Preços, sabores e calendário são exemplos.</small>
+  <small>Meliponário fictício, criado como projeto de portfólio. Preços, sabores e calendário são exemplos. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
 </div></footer>
 
 <dialog id="dlg" aria-labelledby="dt"><div class="dlg">
   <h3 id="dt">Sua sacola</h3>
   <div id="items"></div>
   <div class="tot"><span>Total</span><span id="tt"></span></div>
-  <p id="cmsg" style="margin:0;font-size:15px"></p>
+  <p id="cmsg" role="status" style="margin:0;font-size:15px"></p>
   <div class="buy"><button class="btn" type="button" id="fin">Finalizar pedido</button><button class="x" type="button" id="fechar" style="padding:0 16px;font-size:16px">Fechar</button></div>
 </div></dialog>
 
@@ -209,11 +209,11 @@ const dlg=$('dlg'),bagBtn=$('bag');
 const drawBag=()=>{
   const ids=Object.keys(bag).filter(k=>bag[k]>0),n=ids.reduce((s,k)=>s+bag[k],0);
   bagBtn.textContent=`Sacola (${n})`;
-  $('items').innerHTML=ids.length?ids.map(k=>{const m=meis.find(x=>x.id===k);return`<div class="li"><span><b>${m.n}</b><br><small>${brl(m.p)} cada</small></span><span class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Tirar um">−</button><b>${bag[k]}</b><button type="button" data-k="${k}" data-d="1" aria-label="Pôr mais um">+</button></span></div>`}).join(''):'<p class="lead" style="margin:0">A sacola está vazia. Escolha um pote na prateleira.</p>';
+  $('items').innerHTML=ids.length?ids.map(k=>{const m=meis.find(x=>x.id===k);return`<div class="li"><span><b>${m.n}</b><br><small>${brl(m.p)} cada</small></span><span class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Tirar um pote de ${m.n}">−</button><b>${bag[k]}</b><button type="button" data-k="${k}" data-d="1" aria-label="Pôr mais um pote de ${m.n}">+</button></span></div>`}).join(''):'<p class="lead" style="margin:0">A sacola está vazia. Escolha um pote na prateleira.</p>';
   $('tt').textContent=brl(ids.reduce((s,k)=>s+bag[k]*meis.find(x=>x.id===k).p,0));
 };
 det.addEventListener('click',e=>{if(e.target.id!=='add')return;bag[sel]=(bag[sel]||0)+1;drawBag();e.target.textContent='Mais um na sacola'});
-$('items').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;bag[b.dataset.k]=Math.max(0,bag[b.dataset.k]+ +b.dataset.d);drawBag()});
+$('items').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;bag[b.dataset.k]=Math.max(0,bag[b.dataset.k]+ +b.dataset.d);drawBag();($('items').querySelector(`[data-k="${b.dataset.k}"][data-d="${b.dataset.d}"]`)||$('fin')).focus()});
 bagBtn.addEventListener('click',()=>{$('cmsg').textContent='';drawBag();dlg.showModal()});
 $('fechar').addEventListener('click',()=>dlg.close());
 $('fin').addEventListener('click',()=>{$('cmsg').textContent=Object.values(bag).some(v=>v>0)?'Pedido montado só nesta demonstração: o meliponário é fictício e nada foi cobrado.':'Ponha ao menos um pote na sacola.'});
@@ -245,7 +245,7 @@ $('hive').innerHTML=`
 
 const cal=$('cal');
 cal.innerHTML=meis.map(m=>{let[a,b]=m.col;const seg=(s,e,cls)=>`<span class="${cls}" style="left:${(s-1)/12*100}%;width:${(e-s+1)/12*100}%"></span>`;
-  const parts=a<=b?[seg(a,b,''),b<12?seg(b+1,b+1,'fim'):'']:[seg(a,12,''),seg(1,b,''),seg(b+1,b+1,'fim')];
+  const parts=a<=b?[seg(a,b,''),seg(b%12+1,b%12+1,'fim')]:[seg(a,12,''),seg(1,b,''),seg(b+1,b+1,'fim')];
   return`<div class="cr"><b>${m.n}</b><div class="ct">${parts.join('')}</div></div>`}).join('');
 document.querySelector('.months').innerHTML=meses.map(m=>`<span>${m}</span>`).join('');
 

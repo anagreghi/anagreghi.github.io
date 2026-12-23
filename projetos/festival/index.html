@@ -137,7 +137,7 @@ footer small{font-size:14px}
   </div>
   <div class="cart">
     <span>Total</span><b id="tot">R$ 0,00</b>
-    <span id="cnt">Nenhum ingresso escolhido</span>
+    <span id="cnt" aria-live="polite">Nenhum ingresso escolhido</span>
     <button class="btn" type="button" id="buy" disabled>Comprar</button>
     <p id="msg" role="status"></p>
   </div>
@@ -155,7 +155,7 @@ footer small{font-size:14px}
 
 <footer class="band"><div class="in">
   <span class="logo">Ponteio</span>
-  <small>Festival fictício, criado como projeto de portfólio. Artistas, local, horários e preços são inventados.</small>
+  <small>Festival fictício, criado como projeto de portfólio. Artistas, local, horários e preços são inventados. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
 </div></footer>
 
 <script>
@@ -167,10 +167,11 @@ const qb=(p0,p1,p2,t)=>(1-t)**2*p0+2*(1-t)*t*p1+t**2*p2;
 [[0,120,350,200,700,150],[700,150,1050,200,1400,110]].forEach((c,k)=>{for(let i=1;i<17;i++){const t=i/17,x=qb(c[0],c[2],c[4],t),y=qb(c[1],c[3],c[5],t);fl+=`<path class="flag" d="M${x-12} ${y}h24l-12 26z" fill="${cores[(i+k*3)%6]}"/>`}});
 $('flags').innerHTML=fl;
 
-const alvo=new Date(2027,5,12,14,0);
+// horário de Brasília (UTC−3, sem horário de verão), qualquer que seja o fuso de quem abre a página
+const alvo=new Date('2027-06-12T14:00:00-03:00'),fim=new Date('2027-06-13T22:00:00-03:00');
 const tick=()=>{
-  const ms=alvo-new Date();
-  if(ms<=0){$('cd').innerHTML='<div><b>Esta edição já aconteceu</b></div>';return}
+  const agora=new Date(),ms=alvo-agora;
+  if(ms<=0){$('cd').innerHTML=agora<fim?'<div><b>O festival está acontecendo agora</b></div>':'<div><b>Esta edição já aconteceu</b></div>';return}
   const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
   $('cd').innerHTML=[[d,d===1?'dia':'dias'],[h,h===1?'hora':'horas'],[m,m===1?'minuto':'minutos']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 };
@@ -197,9 +198,9 @@ const drawBars=()=>{
 const drawSched=()=>{
   const c=clashes(),vis=P.filter(p=>st.on.includes(p.id));
   $('sched').style.gridTemplateColumns=innerWidth>760?`3.2em repeat(${vis.length||1},minmax(0,1fr))`:'';
-  let h='<div></div>'+vis.map(p=>`<div class="hd" style="background:${p.c}">${p.n}</div>`).join('');
-  h+='<div class="hrs" aria-hidden="true">'+Array.from({length:9},(_,i)=>`<span style="top:${i*76+1}px">${14+i}h</span>`).join('')+'</div>';
-  h+=vis.map(p=>`<div class="col">${S.filter(s=>s.dia===st.dia&&s.p===p.id).map(s=>{const on=ag.includes(s.i);return`<div class="show${c.has(s.i)?' clash':''}${st.mine&&!on?' dim':''}" style="--c:${p.c};top:${(s.a-14)*76+3}px;min-height:${(s.b-s.a)*76-6}px"><b class="t">${s.n}</b><small>${hh(s.a)} às ${hh(s.b)} · ${s.g}</small><button type="button" data-s="${s.i}" aria-pressed="${on}" aria-label="${on?'Tirar da':'Pôr na'} agenda: ${s.n}">${on?'★':'☆'}</button></div>`}).join('')}</div>`).join('');
+  const largo=innerWidth>760,hd=p=>`<div class="hd" style="background:${p.c}">${p.n}</div>`;
+  let h=largo?'<div></div>'+vis.map(hd).join('')+'<div class="hrs" aria-hidden="true">'+Array.from({length:9},(_,i)=>`<span style="top:${i*76+1}px">${14+i}h</span>`).join('')+'</div>':'';
+  h+=vis.map(p=>`${largo?'':hd(p)}<div class="col">${S.filter(s=>s.dia===st.dia&&s.p===p.id).map(s=>{const on=ag.includes(s.i);return`<div class="show${c.has(s.i)?' clash':''}${st.mine&&!on?' dim':''}" style="--c:${p.c};top:${(s.a-14)*76+3}px;min-height:${(s.b-s.a)*76-6}px"><b class="t">${s.n}</b><small>${hh(s.a)} às ${hh(s.b)} · ${s.g}</small><button type="button" data-s="${s.i}" aria-pressed="${on}" aria-label="${on?'Tirar da':'Pôr na'} agenda: ${s.n}">${on?'★':'☆'}</button></div>`}).join('')}</div>`).join('');
   $('sched').innerHTML=vis.length?h:'<p class="lead">Escolha ao menos um palco.</p>';
   const cl=S.filter(s=>c.has(s.i));
   $('warn').textContent=cl.length?`Atenção: ${cl.map(s=>s.n).join(', ')} se cruzam na sua agenda.`:'';

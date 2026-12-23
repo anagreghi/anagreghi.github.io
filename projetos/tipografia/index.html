@@ -139,7 +139,7 @@ footer small{font-size:14px;color:#d6ddff}
 
 <footer class="band"><div class="in">
   <span class="logo"><i>P</i>Prensa</span>
-  <small>Oficina fictícia, criada como projeto de portfólio. Preços, datas e vagas são exemplos.</small>
+  <small>Oficina fictícia, criada como projeto de portfólio. Preços, datas e vagas são exemplos. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
 </div></footer>
 
 <script>
@@ -164,6 +164,7 @@ const draw=()=>{
   p.style.fontSize=Math.min(26,150/len)*fam.k+'cqw';
   $('sub').textContent=$('txt2').value;$('sub').style.color=tin.c;
   $('paper').style.background=pap.c;
+  $('paper').setAttribute('aria-label',`Prova impressa em ${fam.n}, tinta ${tin.n.toLowerCase()} sobre papel ${pap.n.toLowerCase()}: ${$('txt').value} ${$('txt2').value}`.trim());
   $('stick').innerHTML=[...t].reverse().map(ch=>ch===' '?'<div class="blk sp"></div>':`<div class="blk" style="font-family:${fam.f.replace(/"/g,"'")}"><span>${esc(ch)}</span></div>`).join('');
 };
 bind($('fam'),fams,'fam');bind($('tin'),tintas,'tin');bind($('pap'),papeis,'pap');
@@ -203,8 +204,8 @@ calc();
 const sab=[],d=new Date();d.setHours(12);
 while(sab.length<3){d.setDate(d.getDate()+1);if(d.getDay()===6)sab.push(new Date(d))}
 const ocup=[7,4,8];
-$('ofs').innerHTML=sab.map((s,i)=>{const l=8-ocup[i];return`<div class="of"><b>${s.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</b><span>Sábado, das 9h às 13h</span><div class="meter"><i style="width:${ocup[i]/8*100}%"></i></div><span>${l?`${l} de 8 vagas livres`:'Turma completa'}</span><button class="btn" type="button" data-i="${i}" ${l?'':'disabled'}>${l?'Reservar vaga':'Lista de espera em breve'}</button></div>`}).join('');
-$('ofs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)$('ofmsg').textContent=`Vaga de ${sab[b.dataset.i].toLocaleDateString('pt-BR',{day:'numeric',month:'long'})} separada só nesta demonstração: o site é fictício e nada foi enviado.`});
+$('ofs').innerHTML=sab.map((s,i)=>{const l=8-ocup[i];return`<div class="of"><b>${s.toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</b><span>Sábado, das 9h às 13h</span><div class="meter"><i style="width:${ocup[i]/8*100}%"></i></div><span>${l?`${l} de 8 vagas livres`:'Turma completa'}</span><button class="btn" type="button" data-i="${i}" data-l="${l}">${l?'Reservar vaga':'Entrar na lista de espera'}</button></div>`}).join('');
+$('ofs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const dia=sab[b.dataset.i].toLocaleDateString('pt-BR',{day:'numeric',month:'long'});$('ofmsg').textContent=+b.dataset.l?`Vaga de ${dia} separada só nesta demonstração: o site é fictício e nada foi enviado.`:`Turma de ${dia} completa: seu nome entraria na lista de espera, só nesta demonstração. Nada foi enviado.`}});
 }
 </script>
 </body>

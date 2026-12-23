@@ -95,7 +95,7 @@ footer small{font-size:14px;color:#d6c6b4}
 
 <footer class="band"><div class="in">
   <span class="logo">Micélio</span>
-  <small>Revista fictícia, criada como projeto de portfólio. Os textos são introdutórios; procure um micólogo antes de colher cogumelos silvestres.</small>
+  <small>Revista fictícia, criada como projeto de portfólio. Os textos são introdutórios; procure um micólogo antes de colher cogumelos silvestres. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
 </div></footer>
 
 <script>
@@ -139,7 +139,8 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 const dt=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})};
 const min=a=>Math.max(1,Math.round((a.b.join(' ')+a.n).split(/\s+/).length/200));
 let saved=[];try{saved=JSON.parse(localStorage.getItem('micelio-salvos')||'[]')}catch(e){}
-const persist=()=>{try{localStorage.setItem('micelio-salvos',JSON.stringify(saved))}catch(e){};$('savedBtn').textContent=`Ler depois (${saved.length})`};
+if(!Array.isArray(saved))saved=[];saved=saved.filter(s=>A.some(a=>a.s===s));
+const persist=()=>{try{localStorage.setItem('micelio-salvos',JSON.stringify(saved))}catch(e){};$('savedBtn').textContent=`Ler depois (${saved.length})`;$('savedBtn').setAttribute('aria-pressed',st.onlySaved)};
 const st={q:'',tag:'Tudo',onlySaved:false};
 const tags=['Tudo',...new Set(A.flatMap(a=>a.g))];
 
@@ -158,8 +159,11 @@ $('feat').innerHTML=`<div><div class="kick">Em destaque</div><h1>${f.t}</h1><div
 <g fill="#f07c2a"><circle cx="40" cy="80" r="3"/><circle cx="520" cy="120" r="3"/><circle cx="470" cy="60" r="2"/></g>
 </svg>`;
 
-const hl=(s,q)=>q?esc(s).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>`<mark>${m}</mark>`):esc(s);
 const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const hl=(s,q)=>{q=norm(q);if(!q)return esc(s);const ch=[...s],n=ch.map(norm);let out='',i=0;
+  while(i<ch.length){let j=i,acc='';while(j<ch.length&&acc.length<q.length)acc+=n[j++];
+    if(acc===q){out+=`<mark>${esc(ch.slice(i,j).join(''))}</mark>`;i=j}else out+=esc(ch[i++])}
+  return out};
 const drawTags=()=>{$('tags').innerHTML=tags.map(t=>`<button type="button" aria-pressed="${st.tag===t}">${t}</button>`).join('')};
 const drawList=()=>{
   const q=norm(st.q.trim());
@@ -171,11 +175,11 @@ const toggle=s=>{saved=saved.includes(s)?saved.filter(x=>x!==s):[...saved,s];per
 $('q').addEventListener('input',e=>{st.q=e.target.value;drawList()});
 $('tags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.tag=b.textContent;drawTags();drawList()});
 $('list').addEventListener('click',e=>{const b=e.target.closest('.save');if(!b)return;toggle(b.dataset.s);drawList();$('list').querySelector(`[data-s="${b.dataset.s}"]`)?.focus()});
-$('savedBtn').addEventListener('click',()=>{st.onlySaved=!st.onlySaved;if(location.hash)location.hash='';route();drawList();$('list').scrollIntoView()});
+$('savedBtn').addEventListener('click',()=>{st.onlySaved=!st.onlySaved;persist();if(location.hash)location.hash='';route();drawList();$('list').scrollIntoView()});
 
 const drawArt=a=>{
   const i=A.indexOf(a),nx=A[(i+1)%A.length];
-  $('art').innerHTML=`<a class="back" href="#">‹ Todos os artigos</a><div class="head"><div class="meta"><span>${a.g.join(' · ')}</span><span>${dt(a.d)}</span><span>${min(a)} min de leitura</span></div><h1>${a.t}</h1><p class="lead" style="font:20px/1.5 Newsreader,Georgia,serif">${a.x}</p><button class="save" type="button" id="sv" aria-pressed="${saved.includes(a.s)}">${saved.includes(a.s)?'Na sua lista de leitura':'Ler depois'}</button></div>
+  $('art').innerHTML=`<a class="back" href="#">‹ Todos os artigos</a><div class="head"><div class="meta"><span>${a.g.join(' · ')}</span><span>${dt(a.d)}</span><span>${min(a)} min de leitura</span></div><h1 id="artTitle" tabindex="-1">${a.t}</h1><p class="lead" style="font:20px/1.5 Newsreader,Georgia,serif">${a.x}</p><button class="save" type="button" id="sv" aria-pressed="${saved.includes(a.s)}">${saved.includes(a.s)?'Na sua lista de leitura':'Ler depois'}</button></div>
   ${a.b.map(p=>`<p>${p}</p>`).join('')}<div class="box">${a.n}</div>
   <a class="next" href="#${nx.s}"><span>Próximo artigo</span><b>${nx.t}</b></a>`;
   $('sv').addEventListener('click',()=>{toggle(a.s);drawArt(a);$('sv').focus()});
@@ -183,7 +187,7 @@ const drawArt=a=>{
 const route=()=>{
   const a=A.find(x=>x.s===location.hash.slice(1));
   $('home').hidden=!!a;$('read').hidden=!a;
-  if(a){drawArt(a);document.title=a.t+' · Micélio';window.scrollTo(0,0)}else{document.title='Micélio revista de cultivo';drawList()}
+  if(a){drawArt(a);document.title=a.t+' · Micélio';window.scrollTo(0,0);$('artTitle').focus({preventScroll:true})}else{document.title='Micélio revista de cultivo';drawList()}
 };
 addEventListener('hashchange',route);
 persist();drawTags();route();

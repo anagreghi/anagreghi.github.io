@@ -34,6 +34,56 @@ const DADOS = {
   // Coloque de 3 a 6 projetos. Os melhores primeiro.
   projetos: [
     {
+      titulo: "Grão Norte · E-commerce completo com clube de assinatura",
+      descricao:
+        "Loja fictícia de cafés especiais de ponta a ponta: cadastro com validação de CPF e senha guardada só como " +
+        "hash, login e recuperação de senha, carrinho por usuário com cupons e frete por CEP, checkout em etapas " +
+        "com Pix, cartão e boleto simulados, estoque por variação, pedidos com acompanhamento e cancelamento, " +
+        "clube de assinatura com área exclusiva para assinantes (pausar, pular, trocar de plano com valor " +
+        "proporcional, cancelar) e painel administrativo de vendas com indicadores, MRR, gráfico, gestão de " +
+        "pedidos e produtos e exportação em CSV.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "Hash routing"],
+      demo: "projetos/cafe/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/cafe",
+      imagem: "assets/cafe.svg",
+    },
+    {
+      titulo: "Trilha Aquarela · Landing page de curso e área de membros",
+      descricao:
+        "Página de vendas de um curso online fictício, com vídeo de apresentação, conteúdo em acordeão com carga " +
+        "horária calculada, depoimentos, contagem de lote, captura de leads com aviso LGPD e guia em PDF gerado no " +
+        "navegador, checkout simulado com cupom e parcelas, e área de membros com progresso, aulas, anotações, " +
+        "comentários, materiais para baixar, quiz por módulo, bônus liberado aos 50% e certificado com o nome do aluno.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "PDF"],
+      demo: "projetos/curso/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/curso",
+      imagem: "assets/curso.svg",
+    },
+    {
+      titulo: "Brasa & Massa · Cardápio digital e delivery",
+      descricao:
+        "Cardápio online de uma pizzaria fictícia: aberto ou fechado pelo horário de cada dia, agendamento quando " +
+        "está fechado, pizza meio a meio, adicionais com limite, pedido mínimo, cupons, taxa e tempo por bairro ou " +
+        "retirada, troco, pedido enviado ao WhatsApp já formatado, acompanhamento em tempo real e painel da cozinha " +
+        "com quadro de pedidos, item esgotado, pausa da loja e resumo do dia.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Storage events", "SVG"],
+      demo: "projetos/delivery/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/delivery",
+      imagem: "assets/delivery.svg",
+    },
+    {
+      titulo: "Morada Serra · Site de imobiliária",
+      descricao:
+        "Imobiliária fictícia com busca por vários filtros guardados no link, mapa com pinos ligados à lista, " +
+        "favoritos e comparador, página do imóvel com galeria, simulador de financiamento SAC e Price, agendamento " +
+        "de visita com horários ocupados, anúncio de imóvel em etapas com estimativa de valor, alertas de busca e " +
+        "área do corretor com leads e cadastro de imóveis.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG"],
+      demo: "projetos/imobiliaria/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/imobiliaria",
+      imagem: "assets/imobiliaria.svg",
+    },
+    {
       titulo: "Tribuna · Busca de palestrantes em Wix",
       descricao:
         "Site demonstrativo de uma agência fictícia, com o conteúdo no Wix CMS: busca por tema, público e mês, " +

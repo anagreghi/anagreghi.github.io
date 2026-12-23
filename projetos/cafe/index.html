@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grão Norte · cafés especiais</title>
+<meta name="description" content="Grão Norte: e-commerce de demonstração de cafés especiais com loja, conta, carrinho, checkout simulado, clube de assinatura e painel de vendas.">
+<meta name="claude:search" content="E-commerce completo de cafés especiais (marca fictícia Grão Norte): vitrine com busca sem acento, filtros e ordenação, produto com variação de peso e moagem e estoque por variação, cadastro com validação de CPF e senha forte, login e recuperação de senha, carrinho com cupom e frete por CEP, checkout em etapas com Pix, cartão (Luhn) e boleto simulados, Minha conta com pedidos em linha do tempo, clube de assinatura com área exclusiva e painel administrativo de vendas com gráfico, gestão de produtos e exportação CSV. Projeto de portfólio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#app" onclick="document.getElementById('app').focus();return false;">Pular para o conteúdo</a>
+<p class="faixa-topo">Frete grátis acima de R$ 199 · Torra toda segunda, envio em até 48 h</p>
+<header class="topo"><div class="in">
+  <a class="logo" href="#/"><span id="logo-svg"></span>Grão Norte</a>
+  <nav id="nav" aria-label="Principal"></nav>
+  <button class="icone" type="button" id="temaBtn" aria-label="Trocar tema"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 100 18 7 7 0 010-18z" fill="currentColor"/></svg></button>
+  <button class="icone" type="button" id="carrinhoBtn" aria-label="Carrinho, 0 itens" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 8h14l-1.4 11.2a2 2 0 01-2 1.8H8.4a2 2 0 01-2-1.8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8V6a3 3 0 016 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg><b id="contador">0</b></button>
+</div></header>
+
+<main id="app" tabindex="-1"><section class="band vazio"><p>Carregando a loja…</p></section></main>
+
+<footer><div class="in">
+  <p>Projeto de demonstração · <a href='../../index.html#projetos'>voltar ao portfólio</a></p>
+  <p class="dica" style="color:#cdb8a3;margin:0">Grão Norte é uma marca fictícia. Pagamentos simulados: nada é cobrado.</p>
+  <button class="btn ghost peq" type="button" id="restaurar">Restaurar dados do demo</button>
+</div></footer>
+
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<dialog id="carrinho" class="gaveta" aria-labelledby="carrinho-titulo">
+  <div class="gaveta-topo"><h2 id="carrinho-titulo">Seu carrinho</h2><button class="fechar" type="button" id="fechar-carrinho" aria-label="Fechar carrinho">×</button></div>
+  <div id="carrinho-corpo"></div>
+</dialog>
+
+<dialog id="confirmar" aria-labelledby="confirmar-titulo" aria-describedby="confirmar-texto">
+  <h2 id="confirmar-titulo">Confirmar</h2>
+  <p id="confirmar-texto"></p>
+  <div class="acoes"><button class="btn ghost" type="button" id="confirmar-nao">Voltar</button><button class="btn" type="button" id="confirmar-ok">Confirmar</button></div>
+</dialog>
+
+<script src="dados.js"></script>
+<script src="core.js"></script>
+<script src="loja.js"></script>
+<script src="conta.js"></script>
+<script src="checkout.js"></script>
+<script src="clube.js"></script>
+<script src="admin.js"></script>
+<script src="main.js"></script>
+<script>document.getElementById('logo-svg').innerHTML = GN.svgLogo();</script>
+</body>
+</html>

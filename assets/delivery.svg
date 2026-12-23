@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="fundo" cx=".7" cy=".55" r=".8">
+      <stop offset="0" stop-color="#4a2410"/>
+      <stop offset="1" stop-color="#1a110c"/>
+    </radialGradient>
+    <radialGradient id="calor" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ff9a3c" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#fundo)"/>
+  <circle cx="820" cy="400" r="380" fill="url(#calor)"/>
+  <!-- chamas -->
+  <path d="M560 690c-60-80-20-160 40-200-10 50 20 80 50 80-20-80 30-140 80-180 0 80 80 120 80 300z" fill="#ff7a1a"/>
+  <path d="M620 690c-24-48 0-88 36-112-4 32 16 48 32 48-8-48 16-80 44-104 0 52 44 76 44 168z" fill="#ffd36b"/>
+  <!-- pizza -->
+  <circle cx="860" cy="360" r="250" fill="#d9a05b"/>
+  <circle cx="860" cy="360" r="214" fill="#e2482d"/>
+  <g fill="#fff3d0">
+    <circle cx="770" cy="270" r="26"/><circle cx="930" cy="250" r="26"/><circle cx="860" cy="360" r="26"/>
+    <circle cx="970" cy="400" r="26"/><circle cx="750" cy="410" r="26"/><circle cx="880" cy="480" r="26"/><circle cx="960" cy="310" r="22"/>
+  </g>
+  <g fill="#3c9d4a">
+    <path d="M820 220c14-18 32-18 40 0-14 14-26 14-40 0z"/><path d="M1000 360c14-18 32-18 40 0-14 14-26 14-40 0z"/>
+    <path d="M700 340c14-18 32-18 40 0-14 14-26 14-40 0z"/><path d="M920 540c14-18 32-18 40 0-14 14-26 14-40 0z"/>
+  </g>
+  <path d="M860 360 1110 360A250 250 0 0 1 1036 537z" fill="#000" opacity=".1"/>
+  <!-- burger -->
+  <g transform="translate(560 440)">
+    <path d="M0 80C0 30 40 0 110 0s110 30 110 80z" fill="#d98a3a"/>
+    <g fill="#fff4d6"><ellipse cx="70" cy="34" rx="8" ry="4"/><ellipse cx="115" cy="22" rx="8" ry="4"/><ellipse cx="160" cy="38" rx="8" ry="4"/></g>
+    <path d="M-10 88h240l-16 20H6z" fill="#56a94b"/>
+    <path d="M-6 106h232l-30 26H24z" fill="#f6c343"/>
+    <rect x="-6" y="120" width="232" height="38" rx="19" fill="#6b3420"/>
+    <path d="M0 168h220c0 28-30 40-110 40S0 196 0 168z" fill="#d98a3a"/>
+  </g>
+  <!-- marca -->
+  <g font-family="'Bricolage Grotesque','DM Sans',system-ui,sans-serif" font-weight="800">
+    <text x="80" y="230" font-size="120" fill="#fff6e4">Brasa</text>
+    <text x="80" y="340" font-size="120" fill="#ff8a2a">&amp; Massa</text>
+  </g>
+  <text x="84" y="420" font-family="'DM Sans',system-ui,sans-serif" font-size="40" font-weight="700" fill="#f6c89a">Pizza e burger · peça online</text>
+  <g transform="translate(84 470)">
+    <rect width="250" height="64" rx="32" fill="#1f8a4c"/>
+    <circle cx="36" cy="32" r="10" fill="#c8f7d8"/>
+    <text x="60" y="43" font-family="'DM Sans',system-ui,sans-serif" font-size="30" font-weight="700" fill="#fff">Aberto agora</text>
+  </g>
+</svg>

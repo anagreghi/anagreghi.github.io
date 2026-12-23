@@ -106,7 +106,7 @@ footer small{font-size:14px;color:#c9c9c4}
 
 <section id="agendar" class="band alt"><div class="in">
   <h2>Agende a visita</h2>
-  <p class="lead">Dias com ponto vermelho têm poucos horários sobrando. Domingos não há atendimento.</p>
+  <p class="lead">Dias com ponto vermelho têm poucos horários sobrando. Aos domingos e feriados nacionais não há atendimento.</p>
   <div class="step">
     <div class="opt" id="svc" role="group" aria-label="Serviço"></div>
     <div>
@@ -122,8 +122,8 @@ footer small{font-size:14px;color:#c9c9c4}
   <div class="sum">
     <div><dl id="res"></dl><div class="tot" id="tot"></div></div>
     <form id="f">
-      <label for="nome">Nome<input id="nome" required autocomplete="name"></label>
-      <label for="tel">WhatsApp<input id="tel" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000"></label>
+      <label for="nome">Nome<input id="nome" required pattern=".*\S.*" autocomplete="name"></label>
+      <label for="tel">WhatsApp<input id="tel" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000" aria-describedby="ok"></label>
       <button class="btn" type="submit" id="go" disabled>Confirmar agendamento</button>
       <p id="ok" role="status"></p>
     </form>
@@ -143,7 +143,7 @@ footer small{font-size:14px;color:#c9c9c4}
 
 <footer class="band"><div class="in">
   <span class="logo">Lá <span>440</span></span>
-  <small>Serviço fictício, criado como projeto de portfólio. Preços e horários são exemplos. (11) 5555-0440</small>
+  <small>Serviço fictício, criado como projeto de portfólio. Preços e horários são exemplos. (11) 5555-0440. <a href="../../index.html#projetos">Voltar ao portfólio</a></small>
 </div></footer>
 
 <script>
@@ -158,9 +158,9 @@ const semi=[0,2,4,5,7,9,11];
 let w='',b='';
 for(let i=0;i<14;i++){
   const oct=Math.floor(i/7),n=i%7,s=semi[n]+12*oct,f=261.63*2**(s/12),x=i*75,la=oct===0&&n===5;
-  w+=`<rect x="${x+2}" y="0" width="71" height="222" rx="5" fill="${la?'#fbe9ec':'#fbfbf8'}" data-f="${f}" tabindex="0" aria-label="${nomes[n]}${la?', 440 hertz':''}"/><rect x="${x+2}" y="208" width="71" height="14" rx="5" fill="#d9d9d2" pointer-events="none"/>`;
+  w+=`<rect x="${x+2}" y="0" width="71" height="222" rx="5" fill="${la?'#fbe9ec':'#fbfbf8'}" data-f="${f}" tabindex="0" role="button" aria-label="${nomes[n]}${la?', 440 hertz':''}"/><rect x="${x+2}" y="208" width="71" height="14" rx="5" fill="#d9d9d2" pointer-events="none"/>`;
   if(la)w+=`<text x="${x+37}" y="190" text-anchor="middle" font-family="Karla,sans-serif" font-weight="700" font-size="18" fill="#c0213a" pointer-events="none">Lá 440</text>`;
-  if(blackAfter.includes(n))b+=`<rect x="${x+52}" y="0" width="44" height="138" rx="4" fill="#161616" data-f="${f*2**(1/12)}" tabindex="0" aria-label="${nomes[n]} sustenido"/><rect x="${x+58}" y="4" width="32" height="120" rx="3" fill="#3a3a3a" pointer-events="none"/>`;
+  if(blackAfter.includes(n))b+=`<rect x="${x+52}" y="0" width="44" height="138" rx="4" fill="#161616" data-f="${f*2**(1/12)}" tabindex="0" role="button" aria-label="${nomes[n]} sustenido"/><rect x="${x+58}" y="4" width="32" height="120" rx="3" fill="#3a3a3a" pointer-events="none"/>`;
 }
 kb.innerHTML=w+b;
 const hit=e=>{const r=e.target.closest('rect[data-f]');if(!r)return;tocar(+r.dataset.f);const o=r.getAttribute('fill');r.setAttribute('fill',o==='#161616'?'#c0213a':'#e9c7cd');setTimeout(()=>r.setAttribute('fill',o),180)};
@@ -179,6 +179,9 @@ $('reg').addEventListener('change',e=>{st.reg=+e.target.value;sum()});
 const horas=['8h30','10h30','14h','16h'];
 const hoje=new Date();hoje.setHours(0,0,0,0);
 const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+// feriados nacionais: fixos + Sexta-feira Santa (Páscoa pelo algoritmo de Meeus)
+const pascoa=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mes=Math.floor((h+l-7*m+114)/31);return new Date(y,mes-1,(h+l-7*m+114)%31+1)};
+const feriado=d=>{const md=`${d.getDate()}/${d.getMonth()+1}`;if(['1/1','21/4','1/5','7/9','12/10','2/11','15/11','20/11','25/12'].includes(md))return true;const sf=pascoa(d.getFullYear());sf.setDate(sf.getDate()-2);return sf.getMonth()===d.getMonth()&&sf.getDate()===d.getDate()};
 const taken=(d,i)=>(d.getDate()*7+d.getMonth()*3+i*5)%4===0||(d.getDate()+i)%6===0;
 const livres=d=>horas.filter((_,i)=>!taken(d,i)).length;
 const drawCal=()=>{
@@ -187,8 +190,8 @@ const drawCal=()=>{
   const n=new Date(y,m+1,0).getDate(),pad=base.getDay();
   let h=['D','S','T','Q','Q','S','S'].map(x=>`<span class="wd">${x}</span>`).join('')+'<span></span>'.repeat(pad);
   for(let i=1;i<=n;i++){
-    const d=new Date(y,m,i),k=d.getTime(),off=d<=hoje||d.getDay()===0||livres(d)===0,l=livres(d);
-    h+=`<button type="button" data-k="${k}" ${off?'disabled':''} class="${!off&&l<=2?'few':''}" aria-pressed="${st.day===k}" aria-label="${i} de ${meses[m]}${off?', sem horários':`, ${l} horários livres`}">${i}</button>`;
+    const d=new Date(y,m,i),k=d.getTime(),fer=feriado(d),off=d<=hoje||d.getDay()===0||fer||livres(d)===0,l=livres(d);
+    h+=`<button type="button" data-k="${k}" ${off?'disabled':''} class="${!off&&l<=2?'few':''}" aria-pressed="${st.day===k}" aria-label="${i} de ${meses[m]}${fer?', feriado':off?', sem horários':`, ${l} horários livres`}">${i}</button>`;
   }
   $('grid').innerHTML=h;
 };
@@ -210,7 +213,9 @@ const sum=()=>{
   $('tot').textContent=brl(s.p+r[1]);
   $('go').disabled=!(st.day&&st.slot);
 };
-$('f').addEventListener('submit',e=>{e.preventDefault();$('ok').textContent='Agendamento montado só nesta demonstração: o serviço é fictício e nada foi enviado.'});
+$('f').addEventListener('submit',e=>{e.preventDefault();const dig=$('tel').value.replace(/\D/g,'');
+  if(dig.length<10||dig.length>11){$('ok').textContent='Digite o WhatsApp com DDD, por exemplo (11) 91234-5678.';$('tel').setAttribute('aria-invalid','true');$('tel').focus();return}
+  $('tel').removeAttribute('aria-invalid');$('ok').textContent='Agendamento montado só nesta demonstração: o serviço é fictício e nada foi enviado.'});
 drawSvc();drawCal();drawSlots();sum();
 }
 </script>

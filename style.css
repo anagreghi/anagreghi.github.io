@@ -8,6 +8,7 @@
   --destaque-2: #db2777;
   --raio: 14px;
   --sombra: 0 4px 24px rgba(15, 23, 42, 0.08);
+  color-scheme: light;
 }
 
 [data-tema="escuro"] {
@@ -19,6 +20,7 @@
   --destaque: #a78bfa;
   --destaque-2: #f472b6;
   --sombra: 0 4px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -112,7 +114,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* ---------- projetos ---------- */
-.projetos { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.projetos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 1.5rem; }
 .card {
   background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio);
   overflow: hidden; display: flex; flex-direction: column;

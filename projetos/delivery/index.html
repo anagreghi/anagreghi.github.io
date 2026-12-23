@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasa &amp; Massa · cardápio e pedido online</title>
+<meta name="description" content="Cardápio digital da Brasa &amp; Massa, pizzaria e hamburgueria fictícia: pedido online com opções, meio a meio, cupom, taxa por bairro, envio pelo WhatsApp, acompanhamento e painel da cozinha.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="brasa.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="in topo-in">
+    <a class="marca" href="#conteudo" aria-label="Brasa &amp; Massa, início do cardápio">
+      <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="var(--brasa)"/><path d="M24 9c5 7 11 10 11 18a11 11 0 0 1-22 0c0-5 3-8 5-10 0 4 2 6 4 6-1-6 0-10 2-14z" fill="#ffd36b"/><path d="M24 22c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z" fill="#fff6e4"/></svg>
+      <span>Brasa <i>&amp;</i> Massa</span>
+    </a>
+    <nav class="acoes" aria-label="Ações principais">
+      <button class="btn-topo" type="button" id="btnCardapio">Cardápio</button>
+      <button class="btn-topo" type="button" id="btnMeusPedidos">Meus pedidos</button>
+      <button class="btn-topo" type="button" id="btnPainel">Painel do restaurante</button>
+      <button class="btn-icone" type="button" id="btnTema" aria-label="Alternar tema claro ou escuro" title="Tema claro/escuro">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+      <button class="btn-sacola" type="button" id="btnSacola" aria-label="Abrir sacola, 0 itens">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7zm3 0a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span>Sacola</span> <b id="sacolaQtd">0</b>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div id="avisoLoja" class="aviso-loja" role="status" aria-live="polite"></div>
+
+<main id="conteudo" tabindex="-1">
+
+  <!-- ===== Cardápio ===== -->
+  <section id="vCardapio" class="view" aria-labelledby="tituloCardapio">
+    <div class="heroi">
+      <div class="in heroi-in">
+        <div>
+          <p class="sobre">Pizzaria &amp; hamburgueria · forno a lenha desde 2011</p>
+          <h1 id="tituloCardapio">Massa de longa fermentação, carne na brasa.</h1>
+          <p class="lead">Peça pelo site e a gente recebe direto na cozinha. Acompanhe cada etapa até a sua porta, ou retire no balcão.</p>
+          <div class="status-linha">
+            <span id="statusLoja" class="pill">Verificando horário…</span>
+            <details class="horarios">
+              <summary>Horários</summary>
+              <table><caption class="sr">Horário de funcionamento por dia da semana</caption><tbody id="tabHorarios"></tbody></table>
+            </details>
+          </div>
+        </div>
+        <div class="heroi-arte" aria-hidden="true" id="heroiArte"></div>
+      </div>
+    </div>
+
+    <div class="barra-cats" id="barraCats">
+      <div class="in">
+        <div class="busca-linha">
+          <label class="busca"><span class="sr">Buscar no cardápio</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="busca" placeholder="Buscar pizza, burger, bebida…" autocomplete="off">
+          </label>
+          <div class="selos-filtro" role="group" aria-label="Filtrar por selo">
+            <button type="button" class="chip" data-selo="veg" aria-pressed="false">Vegetariano</button>
+            <button type="button" class="chip" data-selo="picante" aria-pressed="false">Picante</button>
+            <button type="button" class="chip" data-selo="top" aria-pressed="false">Mais pedido</button>
+          </div>
+        </div>
+        <nav class="cats" id="navCats" aria-label="Categorias do cardápio"></nav>
+      </div>
+    </div>
+
+    <div class="in cardapio">
+      <p id="buscaInfo" class="sr" aria-live="polite"></p>
+      <div id="listaCardapio"></div>
+      <div id="vazioBusca" class="vazio" hidden>
+        <svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><circle cx="50" cy="40" r="26" fill="none" stroke="currentColor" stroke-width="6"/><path d="m70 60 18 16" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>
+        <p>Nada encontrado para <b id="vazioTermo"></b>.</p>
+        <button type="button" class="btn sec" id="limparBusca">Limpar busca e filtros</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Meus pedidos ===== -->
+  <section id="vPedidos" class="view in pagina" aria-labelledby="tituloPedidos" hidden>
+    <h1 id="tituloPedidos">Meus pedidos</h1>
+    <p class="lead">Pedidos feitos neste navegador. Toque em <b>Pedir de novo</b> para repetir com as mesmas escolhas.</p>
+    <div id="listaPedidos"></div>
+    <div id="vazioPedidos" class="vazio" hidden>
+      <p>Você ainda não fez nenhum pedido por aqui.</p>
+      <button type="button" class="btn" data-ir="vCardapio">Ver o cardápio</button>
+    </div>
+    <section class="cliente-salvo" aria-labelledby="tituloCliente">
+      <h2 id="tituloCliente">Seus dados salvos</h2>
+      <div id="clienteSalvo"></div>
+    </section>
+  </section>
+
+  <!-- ===== Acompanhamento ===== -->
+  <section id="vAcomp" class="view in pagina" aria-labelledby="tituloAcomp" hidden>
+    <button type="button" class="link-volta" data-ir="vPedidos">← Meus pedidos</button>
+    <h1 id="tituloAcomp">Acompanhe seu pedido</h1>
+    <div id="acomp"></div>
+  </section>
+
+  <!-- ===== Painel ===== -->
+  <section id="vPainel" class="view painel" aria-labelledby="tituloPainel" hidden>
+    <div class="in">
+      <div class="painel-topo">
+        <div>
+          <p class="sobre">Área do restaurante</p>
+          <h1 id="tituloPainel">Painel da cozinha</h1>
+        </div>
+        <div class="painel-acoes">
+          <button type="button" class="btn sec" id="btnPausar" aria-pressed="false">Pausar loja</button>
+          <button type="button" class="btn sec" id="btnSairPainel">Sair do painel</button>
+        </div>
+      </div>
+      <p id="painelAviso" class="sr" aria-live="assertive"></p>
+      <section aria-labelledby="tituloResumo">
+        <h2 id="tituloResumo" class="h-sec">Resumo do dia <span id="resumoData" class="sutil"></span></h2>
+        <div class="resumo" id="resumo"></div>
+      </section>
+      <section aria-labelledby="tituloQuadro">
+        <h2 id="tituloQuadro" class="h-sec">Pedidos</h2>
+        <div class="quadro" id="quadro"></div>
+      </section>
+      <section aria-labelledby="tituloDisp">
+        <h2 id="tituloDisp" class="h-sec">Disponibilidade do cardápio</h2>
+        <p class="sutil">Marque o que acabou. O item fica indisponível no cardápio do cliente na hora, inclusive em outras abas.</p>
+        <div class="disp" id="disp"></div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="in rodape-in">
+    <div>
+      <span class="marca-rodape">Brasa &amp; Massa</span>
+      <p>Rua das Brasas, 120 · Centro · Cidade fictícia. Restaurante, cardápio, bairros, cupons e telefone são exemplos.</p>
+      <p class="sutil">Demonstração: nenhum pagamento é cobrado e nenhum pedido é entregue.</p>
+    </div>
+    <p>Projeto de demonstração · <a href='../../index.html#projetos'>voltar ao portfólio</a></p>
+  </div>
+</footer>
+
+<!-- Item -->
+<dialog id="dlgItem" aria-labelledby="itemTitulo">
+  <form id="formItem" novalidate>
+    <div class="dlg-cab">
+      <h2 id="itemTitulo">Item</h2>
+      <button class="x" type="button" data-fechar aria-label="Fechar">×</button>
+    </div>
+    <div class="dlg-corpo" id="itemCorpo"></div>
+    <p id="itemErro" class="erro-msg" role="alert"></p>
+    <div class="dlg-rodape">
+      <div class="qtd" role="group" aria-label="Quantidade">
+        <button type="button" class="q" id="itemMenos" aria-label="Diminuir quantidade">−</button>
+        <output id="itemQtd" aria-live="polite">1</output>
+        <button type="button" class="q" id="itemMais" aria-label="Aumentar quantidade">+</button>
+      </div>
+      <button type="submit" class="btn" id="itemAdicionar">Adicionar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Sacola -->
+<dialog id="dlgSacola" class="gaveta" aria-labelledby="sacolaTitulo">
+  <div class="dlg-cab">
+    <h2 id="sacolaTitulo">Sua sacola</h2>
+    <button class="x" type="button" data-fechar aria-label="Fechar">×</button>
+  </div>
+  <div class="dlg-corpo" id="sacolaCorpo"></div>
+  <div class="dlg-rodape col" id="sacolaRodape"></div>
+</dialog>
+
+<!-- Checkout -->
+<dialog id="dlgCheckout" aria-labelledby="checkoutTitulo">
+  <form id="formCheckout" novalidate>
+    <div class="dlg-cab">
+      <h2 id="checkoutTitulo">Finalizar pedido</h2>
+      <button class="x" type="button" data-fechar aria-label="Fechar">×</button>
+    </div>
+    <div class="dlg-corpo checkout">
+      <div id="agendaBox" class="agenda" hidden>
+        <p id="agendaTexto"></p>
+        <label for="ckAgenda">Agendar para</label>
+        <select id="ckAgenda" name="agenda" aria-describedby="err-ckAgenda"></select>
+        <span class="erro-campo" id="err-ckAgenda"></span>
+      </div>
+
+      <fieldset>
+        <legend>Seus dados</legend>
+        <div class="grade2">
+          <div class="campo"><label for="ckNome">Nome</label><input id="ckNome" name="nome" autocomplete="name" maxlength="60" aria-describedby="err-ckNome"><span class="erro-campo" id="err-ckNome"></span></div>
+          <div class="campo"><label for="ckTel">Telefone (WhatsApp)</label><input id="ckTel" name="tel" inputmode="tel" autocomplete="tel" placeholder="(14) 99999-0000" maxlength="16" aria-describedby="err-ckTel"><span class="erro-campo" id="err-ckTel"></span></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Como você quer receber?</legend>
+        <div class="opcoes-linha">
+          <label class="opc"><input type="radio" name="tipo" value="entrega" checked> Entrega</label>
+          <label class="opc"><input type="radio" name="tipo" value="retirada"> Retirar no balcão</label>
+        </div>
+        <div id="boxEntrega">
+          <div class="campo"><label for="ckBairro">Bairro</label><select id="ckBairro" name="bairro" aria-describedby="err-ckBairro"></select><span class="erro-campo" id="err-ckBairro"></span></div>
+          <div class="grade2">
+            <div class="campo"><label for="ckRua">Rua</label><input id="ckRua" name="rua" autocomplete="address-line1" maxlength="80" aria-describedby="err-ckRua"><span class="erro-campo" id="err-ckRua"></span></div>
+            <div class="campo"><label for="ckNum">Número</label><input id="ckNum" name="numero" maxlength="10" aria-describedby="err-ckNum"><span class="erro-campo" id="err-ckNum"></span></div>
+          </div>
+          <div class="grade2">
+            <div class="campo"><label for="ckCompl">Complemento <span class="sutil">(opcional)</span></label><input id="ckCompl" name="complemento" maxlength="40"></div>
+            <div class="campo"><label for="ckRef">Ponto de referência <span class="sutil">(opcional)</span></label><input id="ckRef" name="referencia" maxlength="60"></div>
+          </div>
+        </div>
+        <p id="boxRetirada" class="sutil" hidden>Retire no balcão: Rua das Brasas, 120, Centro. Pronto em cerca de 20 a 25 minutos.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pagamento na entrega</legend>
+        <div class="opcoes-linha" aria-describedby="err-pag">
+          <label class="opc"><input type="radio" name="pag" value="pix"> Pix</label>
+          <label class="opc"><input type="radio" name="pag" value="cartao"> Cartão (maquininha)</label>
+          <label class="opc"><input type="radio" name="pag" value="dinheiro"> Dinheiro</label>
+        </div>
+        <span class="erro-campo" id="err-pag"></span>
+        <div class="campo" id="boxTroco" hidden>
+          <label for="ckTroco">Troco para quanto? <span class="sutil">(deixe vazio se não precisar)</span></label>
+          <input id="ckTroco" name="troco" inputmode="decimal" placeholder="Ex.: 100,00" maxlength="10" aria-describedby="err-ckTroco">
+          <span class="erro-campo" id="err-ckTroco"></span>
+        </div>
+        <p class="sutil">Demonstração: nenhum pagamento é cobrado.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Cupom</legend>
+        <div class="cupom-linha">
+          <label for="ckCupom" class="sr">Código do cupom</label>
+          <input id="ckCupom" name="cupom" placeholder="Código do cupom" maxlength="20" autocapitalize="characters" aria-describedby="cupomMsg">
+          <button type="button" class="btn sec" id="btnCupom">Aplicar</button>
+        </div>
+        <p id="cupomMsg" class="sutil" aria-live="polite">Cupons de exemplo: BRASA10, PRIMEIRA, FRETEGRATIS.</p>
+      </fieldset>
+
+      <label class="opc salvar"><input type="checkbox" id="ckSalvar" checked> Salvar meus dados neste navegador para a próxima vez</label>
+
+      <div class="resumo-pedido" id="ckResumo" aria-live="polite"></div>
+      <p class="sutil">Ao finalizar, o pedido é registrado e abrimos o WhatsApp com a mensagem pronta para o número de exemplo <b>(00) 90000-0000</b>.</p>
+    </div>
+    <p id="ckErro" class="erro-msg" role="alert"></p>
+    <div class="dlg-rodape">
+      <button type="button" class="btn sec" id="ckVoltar">Voltar à sacola</button>
+      <button type="submit" class="btn" id="ckFinalizar">Finalizar pedido</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- PIN -->
+<dialog id="dlgPin" aria-labelledby="pinTitulo">
+  <form id="formPin" novalidate>
+    <div class="dlg-cab">
+      <h2 id="pinTitulo">Painel do restaurante</h2>
+      <button class="x" type="button" data-fechar aria-label="Fechar">×</button>
+    </div>
+    <div class="dlg-corpo">
+      <p>Acesso da equipe. Nesta demonstração o PIN de exemplo é <b class="pin-ex">2468</b>.</p>
+      <div class="campo"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="pinErro"></div>
+      <p id="pinErro" class="erro-msg" role="alert"></p>
+    </div>
+    <div class="dlg-rodape"><button type="submit" class="btn">Entrar</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="brasa.js"></script>
+</body>
+</html>
