@@ -9,6 +9,18 @@ const DADOS = {
   resumo:
     "Engenheira de Software formada pela UTFPR. Construo APIs e interfaces web responsivas " +
     "com C#/.NET, JavaScript e PHP, do back-end à tela que o usuário vê.",
+
+  // O que aparece no Google, nas respostas de IA e ao compartilhar o link.
+  busca: {
+    endereco: "https://anagreghi.github.io/",
+    titulo: "Ana Paula Mourão Greghi | Desenvolvedora Full Stack em Piraju, SP",
+    descricao:
+      "Engenheira de Software formada pela UTFPR. Crio sites, lojas virtuais, painéis administrativos, " +
+      "sistemas web e APIs com C#/.NET, PHP e JavaScript. Atendimento remoto.",
+    cidade: "Piraju",
+    estado: "SP",
+  },
+
   foto: "", // opcional: "assets/foto.jpg" (quadrada, ~400x400). Vazio = mostra as iniciais.
   curriculo: "", // opcional: "assets/curriculo.pdf"
 

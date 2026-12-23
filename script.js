@@ -16,7 +16,9 @@ function iniciais(nome) {
 }
 
 function montar(d) {
-  document.title = `${d.nome} · ${d.cargo}`;
+  // O HTML já vem pronto do gerar.mjs; aqui ele é refeito para refletir o dados.js atual.
+  ["logo", "avatar", "sobreTexto", "habilidades", "listaProjetos", "listaExperiencia", "listaContato"]
+    .forEach((id) => $(id).replaceChildren());
   $("logo").append(iniciais(d.nome), el("span", { textContent: "." }));
   $("nome").textContent = d.nome;
   $("cargo").textContent = d.cargo;

@@ -7,6 +7,8 @@ Site pessoal estático (HTML + CSS + JavaScript puro, sem build), publicado no G
 ## Editar o conteúdo
 Tudo fica em **`dados.js`**: nome, textos, habilidades, projetos, experiência e contatos.
 Itens com `TODO` ainda precisam ser preenchidos. Links vazios não aparecem na página.
+Depois de editar, rode `node gerar.mjs`. Ele grava o conteúdo dentro do `index.html`, para o Google e as IAs lerem sem
+executar JavaScript, e atualiza o `sitemap.xml`. O `index.html` é gerado: não edite os trechos entre `<!-- gerado -->`.
 Imagens (foto, prints dos projetos, currículo em PDF) vão na pasta `assets/`.
 Os sites de demonstração ficam em `projetos/<nome>/index.html`; o card de cada um aponta para lá em `demo`.
 
