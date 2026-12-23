@@ -28,11 +28,57 @@ const DADOS = {
     "Front-end": ["HTML", "CSS", "JavaScript", "Design responsivo"],
     "Back-end": ["C#", ".NET", "Blazor", "PHP", "Laravel", "APIs REST"],
     "Práticas": ["Metodologias ágeis", "Testes de software", "Desenvolvimento mobile"],
-    "Ferramentas": ["Git", "GitHub", "Windows", "Linux"],
+    "Ferramentas": ["Wix Headless", "Wix CMS", "Git", "GitHub", "Windows", "Linux"],
   },
 
   // Coloque de 3 a 6 projetos. Os melhores primeiro.
   projetos: [
+    {
+      titulo: "Tribuna · Busca de palestrantes em Wix",
+      descricao:
+        "Site demonstrativo de uma agência fictícia, com o conteúdo no Wix CMS: busca por tema, público e mês, " +
+        "classificação por aderência, carteira própria separada da rede, perfil de cada palestrante, lista de " +
+        "interesse com link para compartilhar, pedido já preenchido quando ninguém atende a tudo e registro " +
+        "das buscas sem resultado para a agência.",
+      tecnologias: ["Wix Headless", "Wix CMS", "JavaScript", "HTML", "CSS"],
+      demo: "https://headless-kthfjzqcqji-greghiapm-1409.wix-site-host.com",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/tribuna",
+      imagem: "assets/tribuna.jpg",
+    },
+    {
+      titulo: "Folha Alta · Quiz de plantas",
+      descricao:
+        "Quiz de recomendação para uma loja fictícia de plantas: quatro perguntas em etapas, pontuação de " +
+        "compatibilidade em porcentagem e alerta das espécies tóxicas para gatos e cães. A ilustração da " +
+        "janela muda conforme as respostas.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
+      demo: "projetos/plantas/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/plantas",
+      imagem: "assets/plantas.jpg",
+    },
+    {
+      titulo: "Novelo · E-commerce de fios",
+      descricao:
+        "Loja virtual fictícia de fios para tricô e crochê: catálogo com busca sem acento, filtros por " +
+        "categoria, fibra, espessura e preço, ordenação, página de produto com variações de cor e tamanho, " +
+        "calculadora de novelos por projeto, carrinho salvo no navegador com cupom e frete por CEP, e " +
+        "checkout em etapas até a confirmação do pedido.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "<dialog>", "SVG"],
+      demo: "projetos/loja/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/loja",
+      imagem: "assets/loja.jpg",
+    },
+    {
+      titulo: "Oficina Ladrilho · Galeria de antes e depois",
+      descricao:
+        "Portfólio de obras de uma oficina fictícia de restauro: comparador de antes e depois arrastável e " +
+        "acessível por teclado, pisos gerados com padrões SVG, galeria filtrável e obra ampliada em modal " +
+        "com navegação.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "clip-path"],
+      demo: "projetos/ladrilho/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/ladrilho",
+      imagem: "assets/ladrilho.jpg",
+    },
     {
       titulo: "Acolher · Clínica de Psicologia",
       descricao:
@@ -56,18 +102,6 @@ const DADOS = {
       demo: "", // TODO: endereço do Render quando a API for publicada (ex.: https://acolher-api.onrender.com/docs)
       codigo: "https://github.com/anagreghi/clinica-api",
       imagem: "assets/clinica-api.jpg",
-    },
-    {
-      titulo: "Novelo · E-commerce de fios",
-      descricao:
-        "Loja virtual fictícia de fios para tricô e crochê: catálogo com busca sem acento, filtros por " +
-        "categoria, fibra, espessura e preço, ordenação, página de produto com variações de cor e tamanho, " +
-        "calculadora de novelos por projeto, carrinho salvo no navegador com cupom e frete por CEP, e " +
-        "checkout em etapas até a confirmação do pedido.",
-      tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "<dialog>", "SVG"],
-      demo: "projetos/loja/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/loja",
-      imagem: "assets/loja.jpg",
     },
     {
       titulo: "Ateliê Cedro · Configurador de violão",
@@ -114,17 +148,6 @@ const DADOS = {
       imagem: "assets/piano.jpg",
     },
     {
-      titulo: "Oficina Ladrilho · Galeria de antes e depois",
-      descricao:
-        "Portfólio de obras de uma oficina fictícia de restauro: comparador de antes e depois arrastável e " +
-        "acessível por teclado, pisos gerados com padrões SVG, galeria filtrável e obra ampliada em modal " +
-        "com navegação.",
-      tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "clip-path"],
-      demo: "projetos/ladrilho/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/ladrilho",
-      imagem: "assets/ladrilho.jpg",
-    },
-    {
       titulo: "Micélio · Revista de cultivo",
       descricao:
         "Revista online fictícia sobre cultivo de cogumelos: busca sem acento com destaque nos resultados, " +
@@ -145,17 +168,6 @@ const DADOS = {
       demo: "projetos/festival/index.html",
       codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/festival",
       imagem: "assets/festival.jpg",
-    },
-    {
-      titulo: "Folha Alta · Quiz de plantas",
-      descricao:
-        "Quiz de recomendação para uma loja fictícia de plantas: quatro perguntas em etapas, pontuação de " +
-        "compatibilidade em porcentagem e alerta das espécies tóxicas para gatos e cães. A ilustração da " +
-        "janela muda conforme as respostas.",
-      tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
-      demo: "projetos/plantas/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/plantas",
-      imagem: "assets/plantas.jpg",
     },
     {
       titulo: "Ponteiro · Área do cliente",
@@ -196,14 +208,6 @@ const DADOS = {
       tecnologias: ["C#", "ASP.NET Core", "DDD", "NHibernate"],
       demo: "",
       codigo: "https://github.com/anagreghi/AnemicDomainModel",
-      imagem: "",
-    },
-    {
-      titulo: "BankSolution",
-      descricao: "Resolução de teste técnico para vaga de desenvolvedor C#.",
-      tecnologias: ["C#"],
-      demo: "",
-      codigo: "https://github.com/anagreghi/BankSolution",
       imagem: "",
     },
     {
