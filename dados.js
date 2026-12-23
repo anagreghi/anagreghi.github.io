@@ -79,9 +79,9 @@ const DADOS = {
         "de visita com horários ocupados, anúncio de imóvel em etapas com estimativa de valor, alertas de busca e " +
         "área do corretor com leads e cadastro de imóveis.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG"],
-      demo: "projetos/imobiliaria/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/imobiliaria",
-      imagem: "assets/imobiliaria.svg",
+      demo: "projetos/morada-serra/index.html",
+      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/morada-serra",
+      imagem: "assets/morada-serra.svg",
     },
     {
       titulo: "Tribuna · Busca de palestrantes em Wix",
