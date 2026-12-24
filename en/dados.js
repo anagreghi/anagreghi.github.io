@@ -48,6 +48,37 @@ const DADOS = {
   // The project demos themselves are in Portuguese.
   projetos: [
     {
+      titulo: "Acolher · Booking API",
+      descricao:
+        "REST API behind the clinic's booking: slot availability and creating, viewing and cancelling sessions. " +
+        "Database with EF Core and migrations, protection against double booking (including concurrent requests), " +
+        "access codes stored as hashes, errors as Problem Details, rate limiting, OpenAPI documentation and integration tests.",
+      tecnologias: ["C#", "ASP.NET Core", "EF Core", "SQLite", "OpenAPI", "xUnit", "Docker"],
+      demo: "https://acolher-api-ze21.onrender.com/docs",
+      codigo: "https://github.com/anagreghi/clinica-api",
+      imagem: "../assets/clinica-api.jpg",
+    },
+    {
+      titulo: "Student management with CQRS",
+      descricao:
+        "API and desktop client for enrolling, transferring and withdrawing students, separating commands and queries " +
+        "(CQRS), with audit and database retry decorators and a dedicated read database.",
+      tecnologias: ["C#", "ASP.NET Core", "CQRS", "NHibernate", "Dapper", "WPF", "SQL Server"],
+      demo: "",
+      codigo: "https://github.com/anagreghi/StudentManagementCQRS",
+      imagem: "",
+    },
+    {
+      titulo: "Refactoring an anemic domain model",
+      descricao:
+        "API for an online movie rental store refactored step by step from an anemic model to a rich domain: Value " +
+        "Objects, business rules moved from services into entities and a well-organized application layer.",
+      tecnologias: ["C#", "ASP.NET Core", "DDD", "NHibernate"],
+      demo: "",
+      codigo: "https://github.com/anagreghi/AnemicDomainModel",
+      imagem: "",
+    },
+    {
       titulo: "Grão Norte · Full e-commerce with a subscription club",
       descricao:
         "End-to-end fictional specialty coffee store: sign-up with Brazilian tax ID (CPF) validation and passwords " +
@@ -205,17 +236,6 @@ const DADOS = {
       imagem: "../assets/clinica-psicologia.jpg",
     },
     {
-      titulo: "Acolher · Booking API",
-      descricao:
-        "REST API behind the clinic's booking: slot availability and creating, viewing and cancelling sessions. " +
-        "Database with EF Core and migrations, protection against double booking (including concurrent requests), " +
-        "access codes stored as hashes, errors as Problem Details, rate limiting, OpenAPI documentation and integration tests.",
-      tecnologias: ["C#", "ASP.NET Core", "EF Core", "SQLite", "OpenAPI", "xUnit", "Docker"],
-      demo: "https://acolher-api-ze21.onrender.com/docs",
-      codigo: "https://github.com/anagreghi/clinica-api",
-      imagem: "../assets/clinica-api.jpg",
-    },
-    {
       titulo: "Ateliê Cedro · Guitar configurator",
       descricao:
         "Website for a fictional luthier with a product configurator: visitors choose the model, woods, rosette and " +
@@ -295,26 +315,6 @@ const DADOS = {
       tecnologias: ["C#", "ASP.NET", "Security", "OWASP"],
       demo: "",
       codigo: "https://github.com/anagreghi/OWASP2023",
-      imagem: "",
-    },
-    {
-      titulo: "Student management with CQRS",
-      descricao:
-        "API and desktop client for enrolling, transferring and withdrawing students, separating commands and queries " +
-        "(CQRS), with audit and database retry decorators and a dedicated read database.",
-      tecnologias: ["C#", "ASP.NET Core", "CQRS", "NHibernate", "Dapper", "WPF", "SQL Server"],
-      demo: "",
-      codigo: "https://github.com/anagreghi/StudentManagementCQRS",
-      imagem: "",
-    },
-    {
-      titulo: "Refactoring an anemic domain model",
-      descricao:
-        "API for an online movie rental store refactored step by step from an anemic model to a rich domain: Value " +
-        "Objects, business rules moved from services into entities and a well-organized application layer.",
-      tecnologias: ["C#", "ASP.NET Core", "DDD", "NHibernate"],
-      demo: "",
-      codigo: "https://github.com/anagreghi/AnemicDomainModel",
       imagem: "",
     },
     {

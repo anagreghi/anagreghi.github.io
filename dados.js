@@ -49,6 +49,38 @@ const DADOS = {
   // Os melhores primeiro: a ordem aqui é a ordem na página.
   projetos: [
     {
+      titulo: "Acolher · API de agendamento",
+      descricao:
+        "API REST que é o back-end de agendamento da clínica: disponibilidade de horários, criação, consulta " +
+        "e cancelamento de sessões. Banco com EF Core e migrations, proteção contra reserva dupla (inclusive " +
+        "concorrente), código de acesso guardado como hash, erros em Problem Details, rate limiting, " +
+        "documentação OpenAPI e testes de integração.",
+      tecnologias: ["C#", "ASP.NET Core", "EF Core", "SQLite", "OpenAPI", "xUnit", "Docker"],
+      demo: "https://acolher-api-ze21.onrender.com/docs", // plano grátis: o primeiro acesso pode levar 1 minuto
+      codigo: "https://github.com/anagreghi/clinica-api",
+      imagem: "assets/clinica-api.jpg",
+    },
+    {
+      titulo: "Gestão de alunos com CQRS",
+      descricao:
+        "API e cliente desktop para matrícula, transferência e cancelamento de alunos, separando comandos e " +
+        "consultas (CQRS), com decorators de auditoria e de nova tentativa no banco e base própria para leitura.",
+      tecnologias: ["C#", "ASP.NET Core", "CQRS", "NHibernate", "Dapper", "WPF", "SQL Server"],
+      demo: "",
+      codigo: "https://github.com/anagreghi/StudentManagementCQRS",
+      imagem: "",
+    },
+    {
+      titulo: "Refatoração de modelo de domínio anêmico",
+      descricao:
+        "API de uma locadora de filmes online refatorada passo a passo de um modelo anêmico para um domínio " +
+        "rico: Value Objects, regras de negócio movidas dos serviços para as entidades e camada de aplicação organizada.",
+      tecnologias: ["C#", "ASP.NET Core", "DDD", "NHibernate"],
+      demo: "",
+      codigo: "https://github.com/anagreghi/AnemicDomainModel",
+      imagem: "",
+    },
+    {
       titulo: "Grão Norte · E-commerce completo com clube de assinatura",
       descricao:
         "Loja fictícia de cafés especiais de ponta a ponta: cadastro com validação de CPF e senha guardada só como " +
@@ -203,18 +235,6 @@ const DADOS = {
       imagem: "assets/clinica-psicologia.jpg",
     },
     {
-      titulo: "Acolher · API de agendamento",
-      descricao:
-        "API REST que é o back-end de agendamento da clínica: disponibilidade de horários, criação, consulta " +
-        "e cancelamento de sessões. Banco com EF Core e migrations, proteção contra reserva dupla (inclusive " +
-        "concorrente), código de acesso guardado como hash, erros em Problem Details, rate limiting, " +
-        "documentação OpenAPI e testes de integração.",
-      tecnologias: ["C#", "ASP.NET Core", "EF Core", "SQLite", "OpenAPI", "xUnit", "Docker"],
-      demo: "https://acolher-api-ze21.onrender.com/docs", // plano grátis: o primeiro acesso pode levar 1 minuto
-      codigo: "https://github.com/anagreghi/clinica-api",
-      imagem: "assets/clinica-api.jpg",
-    },
-    {
       titulo: "Ateliê Cedro · Configurador de violão",
       descricao:
         "Site de uma luthieria fictícia com configurador de produto: o visitante escolhe modelo, madeiras, " +
@@ -299,26 +319,6 @@ const DADOS = {
       tecnologias: ["C#", "ASP.NET", "Segurança", "OWASP"],
       demo: "",
       codigo: "https://github.com/anagreghi/OWASP2023",
-      imagem: "",
-    },
-    {
-      titulo: "Gestão de alunos com CQRS",
-      descricao:
-        "API e cliente desktop para matrícula, transferência e cancelamento de alunos, separando comandos e " +
-        "consultas (CQRS), com decorators de auditoria e de nova tentativa no banco e base própria para leitura.",
-      tecnologias: ["C#", "ASP.NET Core", "CQRS", "NHibernate", "Dapper", "WPF", "SQL Server"],
-      demo: "",
-      codigo: "https://github.com/anagreghi/StudentManagementCQRS",
-      imagem: "",
-    },
-    {
-      titulo: "Refatoração de modelo de domínio anêmico",
-      descricao:
-        "API de uma locadora de filmes online refatorada passo a passo de um modelo anêmico para um domínio " +
-        "rico: Value Objects, regras de negócio movidas dos serviços para as entidades e camada de aplicação organizada.",
-      tecnologias: ["C#", "ASP.NET Core", "DDD", "NHibernate"],
-      demo: "",
-      codigo: "https://github.com/anagreghi/AnemicDomainModel",
       imagem: "",
     },
     {
