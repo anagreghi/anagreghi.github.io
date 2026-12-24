@@ -24,7 +24,7 @@ const DADOS = {
     estado: "SP",
   },
 
-  foto: "", // opcional: "assets/foto.jpg" (quadrada, ~400x400). Vazio = mostra as iniciais.
+  foto: "assets/foto.jpg", // opcional: "assets/foto.jpg" (quadrada, ~400x400). Vazio = mostra as iniciais.
   curriculo: "", // opcional: "assets/curriculo.pdf"
 
   sobre: [

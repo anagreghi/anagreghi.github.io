@@ -23,7 +23,7 @@ const DADOS = {
     estado: "SP",
   },
 
-  foto: "",
+  foto: "../assets/foto.jpg",
   curriculo: "",
 
   sobre: [
