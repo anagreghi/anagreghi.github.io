@@ -74,3 +74,9 @@ dialog::backdrop{background:#15141ccc}
 .prog{height:10px;border-radius:6px;background:var(--linha);overflow:hidden}
 .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--verde),var(--indigo));border-radius:6px;transition:width .4s}
 .linha-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* segurança: medidor de tamanho da senha e nota da demonstração */
+.medidor-senha{display:flex;align-items:center;gap:10px}
+.medidor-senha meter{flex:1;height:10px}
+.medidor-texto{color:var(--suave);font-size:13px}
+.medidor-texto[data-ok="true"]{color:var(--verde);font-weight:600}
+.nota-seg{margin-top:14px;max-width:46ch}

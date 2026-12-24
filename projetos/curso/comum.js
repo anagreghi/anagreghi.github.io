@@ -89,13 +89,11 @@ function loteFim() {
 }
 const precoAtual = () => (Date.now() < loteFim() ? PRECO.lote1 : PRECO.lote2);
 
-/* ---------- senhas ---------- */
-function novoSalt() { const b = new Uint8Array(16); crypto.getRandomValues(b); return [...b].map((x) => x.toString(16).padStart(2, '0')).join(''); }
-async function hashSenha(senha, salt) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + senha));
-  return [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, '0')).join('');
-}
-const senhaForte = (s) => s.length >= 8 && /[a-z]/i.test(s) && /\d/.test(s);
+/* ---------- senhas (PBKDF2-SHA256, regras e vazamentos em ../comum/seguranca.js) ---------- */
+const S = window.SegDemo;
+// Formato antigo (SHA-256 de "salt:senha"): só serve para migrar contas criadas antes neste navegador.
+const legado = async (senha, reg) => !!(reg.salt && reg.hash) && S.iguais(await S.sha256(reg.salt + ':' + senha), reg.hash);
+const registrar = (tipo, conta) => S.registrar(PFX, tipo, conta);
 
 /* ---------- alunos e sessão ---------- */
 const alunos = () => LS.get('alunos', []);
@@ -104,24 +102,57 @@ const acharAluno = (email) => alunos().find((a) => a.email === String(email).tri
 async function criarAluno({ nome, email, senha, pedido }) {
   email = email.trim().toLowerCase();
   if (acharAluno(email)) throw new Error('Já existe uma conta com este e-mail. Entre na área do aluno.');
-  const salt = novoSalt();
-  const aluno = { nome: nome.trim(), email, salt, hash: await hashSenha(senha, salt), criado: Date.now(), pedido };
+  const aluno = { nome: nome.trim(), email, senha: await S.gerarHash(senha), criado: Date.now(), pedido };
+  if (acharAluno(email)) throw new Error('Já existe uma conta com este e-mail. Entre na área do aluno.');
   const l = alunos(); l.push(aluno); salvarAlunos(l);
+  registrar('conta-criada', email);
   return aluno;
 }
+// confere a senha (com o mesmo custo exista ou não a conta) e migra o hash antigo para PBKDF2
 async function conferirSenha(email, senha) {
   const a = acharAluno(email);
-  if (!a) return null;
-  return (await hashSenha(senha, a.salt)) === a.hash ? a : null;
+  const r = await S.verificar(senha, a ? a.senha || { salt: a.salt, hash: a.hash } : null, legado);
+  if (!r.ok) return null;
+  if (r.novo) { const l = alunos(); const x = l.find((y) => y.email === a.email); x.senha = r.novo; delete x.salt; delete x.hash; salvarAlunos(l); registrar('senha-migrada', a.email); }
+  return acharAluno(email);
+}
+// login com bloqueio: 5 erros na mesma conta = 5 min; mesma mensagem para e-mail inexistente e senha errada
+async function login(email, senha) {
+  email = String(email).trim().toLowerCase();
+  const bloq = S.bloqueio(PFX, email);
+  if (bloq) return { erro: S.msgBloqueio(bloq) };
+  const a = await conferirSenha(email, senha);
+  if (!a) {
+    const f = S.falhou(PFX, email);
+    registrar(f.bloqueadoMs ? 'bloqueio' : 'login-falhou', email);
+    return { erro: f.bloqueadoMs ? S.msgBloqueio(f.bloqueadoMs) : 'E-mail ou senha incorretos.' };
+  }
+  S.acertou(PFX, email); entrar(a.email);
+  return { aluno: a, senhaCurta: S.tamanho(senha) < S.MIN };
 }
 async function trocarSenha(email, nova) {
   const l = alunos(); const a = l.find((x) => x.email === email);
   if (!a) return false;
-  a.salt = novoSalt(); a.hash = await hashSenha(nova, a.salt); salvarAlunos(l); return true;
+  a.senha = await S.gerarHash(nova); delete a.salt; delete a.hash; salvarAlunos(l);
+  S.acertou(PFX, email); registrar('senha-trocada', email);
+  return true;
 }
-const sessao = () => LS.get('sessao');
-const entrar = (email) => LS.set('sessao', { email, desde: Date.now() });
-const sair = () => LS.del('sessao');
+/* sessão: expira com 15 min parada ou 12 h no total */
+let fimSessao = '';
+const lerSessao = () => { const s = LS.get('sessao'); return s && typeof s === 'object' && s.email ? s : null; };
+function sessao() {
+  const s = lerSessao();
+  if (!s) return null;
+  const e = S.estadoSessao(s);
+  if (e === 'ok') return s;
+  LS.del('sessao'); registrar('sessao-expirada');
+  fimSessao = e ? S.msgExpirou(e) : ''; // e === null: formato antigo, só sai
+  return null;
+}
+const motivoFim = () => { const m = fimSessao; fimSessao = ''; return m; };
+const entrar = (email) => { LS.set('sessao', S.novaSessao({ email })); registrar('login', email); };
+const sair = () => { if (lerSessao()) registrar('logout'); LS.del('sessao'); };
+const tocarSessao = () => { const s = lerSessao(); if (s && S.estadoSessao(s) === 'ok') LS.set('sessao', S.tocar(s)); };
 
 /* ---------- PDF simples gerado na hora (texto, Helvetica, WinAnsi) ---------- */
 const MAPA_WIN = { '\u2022': '\x95', '\u2014': '\x97', '\u2013': '\x96', '\u201C': '\x93', '\u201D': '\x94', '\u2018': '\x91', '\u2019': '\x92', '\u2026': '\x85' };
@@ -248,7 +279,7 @@ function iniciarTema(botao) {
 
 const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true" width="34" height="34"><path d="M8 30c4-14 14-22 26-24-6 6-9 14-12 22-3 6-9 7-14 2z" fill="var(--indigo)"/><circle cx="12" cy="31" r="5" fill="var(--terra)" opacity=".85"/><path d="M34 6 20 26" stroke="var(--papel)" stroke-width="2"/></svg>`;
 
-window.TRILHA = { LS, brl, esc, seg, relogio, horas, emailOk, dataFmt, dataCurta, CURSO, PRECO, CUPONS, parcela, loteFim, precoAtual,
-  hashSenha, senhaForte, alunos, acharAluno, criarAluno, conferirSenha, trocarSenha, sessao, entrar, sair, salvarAlunos,
+window.TRILHA = { PFX, LS, brl, esc, seg, relogio, horas, emailOk, dataFmt, dataCurta, CURSO, PRECO, CUPONS, parcela, loteFim, precoAtual,
+  S, alunos, acharAluno, criarAluno, conferirSenha, login, trocarSenha, sessao, motivoFim, entrar, sair, tocarSessao, salvarAlunos,
   gerarPDF, guiaMateriais, baixar, criarPlayer, iniciarTema, LOGO };
 })();

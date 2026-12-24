@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP: sem 'unsafe-inline'; Google Fonts é a única origem externa; connect-src libera a consulta de senhas vazadas.
+     frame-ancestors não funciona em <meta>: exigiria o cabeçalho HTTP, que o GitHub Pages não permite configurar. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.pwnedpasswords.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Área de membros · Trilha Aquarela</title>
 <meta name="description" content="Área de membros do curso fictício Trilha Aquarela: aulas, progresso, anotações, quiz e certificado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,6 +33,7 @@
   <p>Trilha Aquarela é uma marca fictícia · área de membros de demonstração, dados salvos só neste navegador.</p>
   <p>Projeto de demonstração · <a href='../../index.html#projetos'>voltar ao portfólio</a></p>
 </footer>
+<script src="../comum/seguranca.js"></script>
 <script src="comum.js"></script>
 <script src="membros.js"></script>
 </body>

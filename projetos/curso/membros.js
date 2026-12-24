@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 const T = window.TRILHA;
-const { LS, brl, esc, seg, horas, relogio, CURSO } = T;
+const { LS, brl, esc, seg, horas, relogio, CURSO, S } = T;
 const $ = (id) => document.getElementById(id);
 const app = $('app');
 let player = null, avisoLogin = '';
@@ -60,27 +60,39 @@ function rota() {
   const a = aluno();
   if (!PUBLICAS.includes(nome) && !a) {
     if (T.sessao()) T.sair();
-    avisoLogin = 'Entre com sua conta para acessar a área de membros.';
+    avisoLogin = T.motivoFim() || 'Entre com sua conta para acessar a área de membros.';
     history.replaceState(null, '', '#/entrar');
     return render('entrar');
   }
   if (PUBLICAS.includes(nome) && a) { history.replaceState(null, '', '#/painel'); return render('painel'); }
-  render(VIEWS[nome] ? nome : 'naoEncontrada', arg);
+  render(Object.prototype.hasOwnProperty.call(VIEWS, nome) ? nome : 'naoEncontrada', arg);
 }
 function render(nome, arg) {
   const a = aluno();
   $('nav-aluno').hidden = !a; $('sair').hidden = !a;
   document.querySelectorAll('#nav-aluno a').forEach((l) => { if (l.dataset.rota === nome) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current'); });
   VIEWS[nome](arg);
+  app.querySelectorAll('[data-pct]').forEach((el) => { el.style.width = el.dataset.pct + '%'; }); // CSSOM: a CSP não permite style="" no HTML
   const h = app.querySelector('h1'); if (h) { h.tabIndex = -1; document.title = h.textContent + ' · Trilha Aquarela'; }
   if (window.__trilhaIniciado) (h || app).focus();
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', rota);
+// sessão: atividade renova o prazo; a cada 20 s confere se passou de 15 min parada ou 12 h no total
+S.vigiar(T.tocarSessao, () => { if (T.sessao() === null && !$('sair').hidden) rota(); });
 $('sair').addEventListener('click', () => { T.sair(); avisoLogin = 'Você saiu da sua conta.'; location.hash = '#/entrar'; });
 
 const erroCampo = (input, msg) => { const el = $(input.id + '-e'); if (el) el.textContent = msg || ''; input.setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; };
 const campo = (id, rot, tipo, extra = '') => `<div class="campo"><label for="${id}">${rot}</label><input type="${tipo}" id="${id}" aria-describedby="${id}-e" ${extra}><span class="erro" id="${id}-e"></span></div>`;
+// senha nova: só tamanho (15 a 128 caracteres), sem regra de composição; medidor em vez de checklist
+const campoSenhaNova = (id, rot) => `<div class="campo"><label for="${id}">${rot}</label><input type="password" id="${id}" autocomplete="new-password" aria-describedby="${id}-d ${id}-e"><span class="dica" id="${id}-d">${S.DICA}</span>${S.medidorHTML(id)}<span class="erro" id="${id}-e"></span></div>`;
+const ligarMedidor = (id) => S.ligarMedidor($(id), $(id + '-medidor'), $(id + '-tamanho'));
+// tamanho + vazamentos (Have I Been Pwned); se a consulta falhar, aceita e só avisa
+async function conferirNova(senha, btn) {
+  const txt = btn.textContent; btn.disabled = true; btn.textContent = 'Conferindo a senha…';
+  try { return await S.conferirNova(senha); } finally { btn.disabled = false; btn.textContent = txt; }
+}
+const NOTA_SEG = '<p class="dica nota-seg"><b>Segurança desta demonstração:</b> senhas guardadas só como hash PBKDF2 (600 mil iterações), mínimo de 15 caracteres, senha nova conferida contra vazamentos conhecidos, bloqueio após 5 tentativas erradas e sessão que expira em 15 minutos parada. Os dados ficam só neste navegador. Login por passkey precisa de servidor, por isso não está nesta demo.</p>';
 
 const VIEWS = {
   entrar() {
@@ -95,16 +107,18 @@ const VIEWS = {
         <button class="btn" type="submit">Entrar</button>
         <a href="#/recuperar">Esqueci minha senha</a>
       </form>
-      <p class="dica">Ainda não é aluno? <a href="index.html#oferta">Conheça a Trilha Aquarela</a>.</p></div>`;
+      <p class="dica">Ainda não é aluno? <a href="index.html#oferta">Conheça a Trilha Aquarela</a>.</p>${NOTA_SEG}</div>`;
     avisoLogin = '';
     $('f-login').addEventListener('submit', async (e) => {
       e.preventDefault(); $('lg-erro').textContent = '';
       const email = $('lg-email').value.trim().toLowerCase(), senha = $('lg-senha').value;
       const ok = [erroCampo($('lg-email'), T.emailOk(email) ? '' : 'Digite um e-mail válido.'), erroCampo($('lg-senha'), senha ? '' : 'Digite sua senha.')];
       if (ok.includes(false)) { app.querySelector('[aria-invalid=true]').focus(); return; }
-      const a = await T.conferirSenha(email, senha);
-      if (!a) { $('lg-erro').textContent = 'E-mail ou senha incorretos.'; $('lg-senha').value = ''; $('lg-senha').focus(); return; }
-      T.entrar(a.email); anunciar('Login feito. Bem-vinda(o) de volta!');
+      const btn = e.target.querySelector('[type=submit]'); btn.disabled = true;
+      const r = await T.login(email, senha);
+      btn.disabled = false;
+      if (r.erro) { $('lg-erro').textContent = r.erro; $('lg-senha').value = ''; $('lg-senha').focus(); return; }
+      anunciar('Login feito. Bem-vinda(o) de volta!' + (r.senhaCurta ? ' Sua senha tem menos de 15 caracteres: troque em Perfil.' : ''));
       location.hash = '#/painel';
     });
   },
@@ -119,11 +133,12 @@ const VIEWS = {
       <div id="rec-caixa" aria-live="polite"></div>
       <form id="f-rec2" class="cartao" novalidate hidden>
         ${campo('rc-codigo', 'Código de 6 dígitos', 'text', 'inputmode="numeric" maxlength="6" autocomplete="one-time-code"')}
-        ${campo('rc-nova', 'Nova senha', 'password', 'autocomplete="new-password"')}
+        ${campoSenhaNova('rc-nova', 'Nova senha')}
         ${campo('rc-nova2', 'Confirme a nova senha', 'password', 'autocomplete="new-password"')}
         <button class="btn" type="submit">Salvar nova senha</button>
       </form>
       <a href="#/entrar">Voltar para o login</a></div>`;
+    ligarMedidor('rc-nova');
     $('f-rec1').addEventListener('submit', (e) => {
       e.preventDefault();
       const email = $('rc-email').value.trim().toLowerCase();
@@ -131,8 +146,8 @@ const VIEWS = {
       const existe = T.acharAluno(email);
       let html = `<p class="alerta">Se houver uma conta com ${esc(email)}, o código foi enviado.</p>`;
       if (existe) {
-        const codigo = String(Math.floor(100000 + Math.random() * 900000));
-        LS.set('recuperacao', { email, codigo, expira: Date.now() + 15 * 60000 });
+        const codigo = S.codigo(6);
+        LS.set('recuperacao', { email, codigo, expira: Date.now() + 15 * 60000, tentativas: 0 });
         html += `<div class="caixa-email"><b>Caixa de entrada simulada</b><span>Numa plataforma real o código chegaria por e-mail. Seu código de demonstração:</span><code id="rc-codigo-demo">${codigo}</code><small>Válido por 15 minutos.</small></div>`;
         $('f-rec2').hidden = false;
       }
@@ -141,14 +156,18 @@ const VIEWS = {
     $('f-rec2').addEventListener('submit', async (e) => {
       e.preventDefault();
       const r = LS.get('recuperacao'), cod = $('rc-codigo').value.trim(), s1 = $('rc-nova').value, s2 = $('rc-nova2').value;
+      const erroCod = !r || r.expira < Date.now() ? 'Código expirado. Peça um novo.' : (r.tentativas || 0) >= 5 ? 'Muitas tentativas. Peça um novo código.' : !S.iguais(cod, r.codigo) ? 'Código incorreto.' : '';
+      if (erroCod === 'Código incorreto.') { r.tentativas = (r.tentativas || 0) + 1; LS.set('recuperacao', r); }
       const ok = [
-        erroCampo($('rc-codigo'), !r || r.expira < Date.now() ? 'Código expirado. Peça um novo.' : cod !== r.codigo ? 'Código incorreto.' : ''),
-        erroCampo($('rc-nova'), T.senhaForte(s1) ? '' : 'Mínimo de 8 caracteres, com letras e números.'),
+        erroCampo($('rc-codigo'), erroCod),
+        erroCampo($('rc-nova'), S.erroTamanho(s1)),
         erroCampo($('rc-nova2'), s1 && s1 === s2 ? '' : 'As senhas não conferem.'),
       ];
       if (ok.includes(false)) return app.querySelector('[aria-invalid=true]').focus();
+      const cn = await conferirNova(s1, e.target.querySelector('[type=submit]'));
+      if (cn.erro) { erroCampo($('rc-nova'), cn.erro); return $('rc-nova').focus(); }
       await T.trocarSenha(r.email, s1); LS.del('recuperacao');
-      avisoLogin = 'Senha alterada. Entre com a nova senha.';
+      avisoLogin = 'Senha alterada. Entre com a nova senha.' + (cn.aviso ? ' ' + cn.aviso : '');
       location.hash = '#/entrar';
     });
   },
@@ -161,7 +180,7 @@ const VIEWS = {
         <section class="cartao prog-geral" aria-labelledby="h-painel">
           <h1 id="h-painel">Olá, ${esc(a.nome.split(' ')[0])}!</h1>
           <p><span class="pct" id="pct-geral">${pc}%</span> do curso concluído</p>
-          <div class="prog" role="progressbar" aria-label="Progresso geral" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></div>
+          <div class="prog" role="progressbar" aria-label="Progresso geral" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i data-pct="${pc}"></i></div>
           <p class="dica" id="aulas-feitas">${feitas} de ${CURSO.aulasPrincipais.length} aulas · ${lib ? 'módulo bônus liberado' : 'bônus libera em 50%'}</p>
         </section>
         <section class="cartao continuar" aria-labelledby="h-cont">
@@ -278,7 +297,7 @@ const VIEWS = {
       return;
     }
     const q = p.quiz[mid];
-    app.innerHTML = `<div class="vista" style="max-width:760px"><p class="migalha"><a href="#/painel">Painel</a> › Quiz</p>
+    app.innerHTML = `<div class="vista vista-quiz"><p class="migalha"><a href="#/painel">Painel</a> › Quiz</p>
       <h1>Quiz: ${esc(m.titulo)}</h1>
       <p class="dica">${qs.length} perguntas · nota de 0 a 10 · aprovação a partir de 7${q ? ` · sua melhor nota: ${q.melhor.toFixed(1).replace('.', ',')}` : ''}</p>
       <form id="f-quiz" class="quiz" novalidate>
@@ -312,7 +331,7 @@ const VIEWS = {
   certificado() {
     const a = aluno(), p = prog(), pc = pct(p);
     if (pc < 100 || !p.certificado) {
-      app.innerHTML = `<div class="vista auth"><h1>Certificado</h1><p>Seu certificado fica disponível ao concluir 100% das aulas. Você está em <b>${pc}%</b>.</p><div class="prog" role="progressbar" aria-label="Progresso geral" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></div><a class="btn" href="#/painel">Continuar estudando</a></div>`;
+      app.innerHTML = `<div class="vista auth"><h1>Certificado</h1><p>Seu certificado fica disponível ao concluir 100% das aulas. Você está em <b>${pc}%</b>.</p><div class="prog" role="progressbar" aria-label="Progresso geral" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i data-pct="${pc}"></i></div><a class="btn" href="#/painel">Continuar estudando</a></div>`;
       return;
     }
     const svg = certificadoSVG(a.nome, p.certificado);
@@ -342,13 +361,14 @@ const VIEWS = {
         <section class="cartao" aria-labelledby="h-senha"><h2 id="h-senha">Trocar senha</h2>
           <form id="f-senha" class="pilha" novalidate>
             ${campo('ps-atual', 'Senha atual', 'password', 'autocomplete="current-password"')}
-            ${campo('ps-nova', 'Nova senha', 'password', 'autocomplete="new-password"')}
+            ${campoSenhaNova('ps-nova', 'Nova senha')}
             ${campo('ps-nova2', 'Confirme a nova senha', 'password', 'autocomplete="new-password"')}
             <button class="btn" type="submit">Trocar senha</button>
             <p class="ok" id="ps-msg" aria-live="polite"></p>
           </form>
         </section>
       </div></div>`;
+    ligarMedidor('ps-nova');
     $('f-perfil').addEventListener('submit', (e) => {
       e.preventDefault(); const nome = $('pf-nome').value.trim().replace(/\s+/g, ' ');
       if (!erroCampo($('pf-nome'), nome.split(' ').length < 2 ? 'Informe nome e sobrenome.' : nome.length > 60 ? 'Use até 60 caracteres.' : '')) return $('pf-nome').focus();
@@ -358,10 +378,21 @@ const VIEWS = {
     $('f-senha').addEventListener('submit', async (e) => {
       e.preventDefault(); $('ps-msg').textContent = '';
       const at = $('ps-atual').value, s1 = $('ps-nova').value, s2 = $('ps-nova2').value;
-      const certa = at ? !!(await T.conferirSenha(a.email, at)) : false;
-      const ok = [erroCampo($('ps-atual'), certa ? '' : 'Senha atual incorreta.'), erroCampo($('ps-nova'), T.senhaForte(s1) ? '' : 'Mínimo de 8 caracteres, com letras e números.'), erroCampo($('ps-nova2'), s1 && s1 === s2 ? '' : 'As senhas não conferem.')];
+      // a senha atual vale como reautenticação; erros contam para o bloqueio da conta
+      const bloq = S.bloqueio(T.PFX, a.email);
+      let erroAtual = bloq ? S.msgBloqueio(bloq) : '';
+      if (!bloq && !(at && (await T.conferirSenha(a.email, at)))) {
+        const f = S.falhou(T.PFX, a.email);
+        if (f.bloqueadoMs) { S.registrar(T.PFX, 'bloqueio', a.email); T.sair(); avisoLogin = S.msgBloqueio(f.bloqueadoMs); location.hash = '#/entrar'; return; }
+        erroAtual = 'Senha atual incorreta.';
+      }
+      const ok = [erroCampo($('ps-atual'), erroAtual), erroCampo($('ps-nova'), S.erroTamanho(s1)), erroCampo($('ps-nova2'), s1 && s1 === s2 ? '' : 'As senhas não conferem.')];
       if (ok.includes(false)) return app.querySelector('[aria-invalid=true]').focus();
-      await T.trocarSenha(a.email, s1); e.target.reset(); $('ps-msg').textContent = 'Senha alterada com sucesso.';
+      const cn = await conferirNova(s1, e.target.querySelector('[type=submit]'));
+      if (cn.erro) { erroCampo($('ps-nova'), cn.erro); return $('ps-nova').focus(); }
+      await T.trocarSenha(a.email, s1); e.target.reset(); $('ps-nova').dispatchEvent(new Event('input'));
+      const ss = T.sessao(); if (ss) LS.set('sessao', S.reautenticou(ss));
+      $('ps-msg').textContent = 'Senha alterada com sucesso.' + (cn.aviso ? ' ' + cn.aviso : '');
     });
   },
 

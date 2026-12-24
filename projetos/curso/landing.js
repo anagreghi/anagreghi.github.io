@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 const T = window.TRILHA;
-const { LS, brl, esc, seg, horas, CURSO, PRECO, CUPONS } = T;
+const { LS, brl, esc, seg, horas, CURSO, PRECO, CUPONS, S } = T;
 const $ = (id) => document.getElementById(id);
 const r2 = (v) => Math.round(v * 100) / 100;
 
@@ -40,9 +40,10 @@ let dep = 0;
 function mostrarDepo(i, focar) {
   dep = (i + DEPOS.length) % DEPOS.length; const d = DEPOS[dep];
   $('car-trilho').innerHTML = `<figure class="depo cartao" role="group" aria-roledescription="depoimento" aria-label="${dep + 1} de ${DEPOS.length}">
-    <span class="avatar" style="background:${d.cor}" aria-hidden="true">${d.n[0]}</span>
+    <span class="avatar" aria-hidden="true">${esc(d.n[0])}</span>
     <blockquote><p>“${esc(d.t)}”</p></blockquote><span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
     <figcaption><b>${esc(d.n)}</b> · ${esc(d.c)}</figcaption></figure>`;
+  $('car-trilho').querySelector('.avatar').style.background = d.cor; // CSSOM: a CSP não permite style="" no HTML
   $('car-pontos').querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', String(k === dep)));
   if (focar) $('car-pontos').querySelectorAll('button')[dep].focus();
 }
@@ -133,7 +134,8 @@ mostrarLeadOk(false);
 
 /* checkout */
 const dlg = $('checkout'), form = $('form-co');
-let cupom = null, senhaTemp = '', pedidoTemp = null;
+let cupom = null, senhaTemp = '', pedidoTemp = null, avisoSenha = '';
+S.ligarMedidor($('co-senha'), $('co-senha-medidor'), $('co-senha-tamanho'));
 const metodo = () => form.querySelector('[name=pag]:checked').value;
 function totais() {
   const base = T.precoAtual();
@@ -203,7 +205,7 @@ form.addEventListener('submit', async (e) => {
   const oks = [
     erroCampo($('co-nome'), nome.split(/\s+/).length < 2 ? 'Informe nome e sobrenome.' : ''),
     erroCampo($('co-email'), !T.emailOk(email) ? 'Digite um e-mail válido.' : T.acharAluno(email) ? 'Já existe uma conta com este e-mail. Entre pela área do aluno.' : ''),
-    erroCampo($('co-senha'), T.senhaForte(s1) ? '' : 'A senha precisa de 8 caracteres ou mais, com letras e números.'),
+    erroCampo($('co-senha'), S.erroTamanho(s1)),
     erroCampo($('co-senha2'), s2 && s1 === s2 ? '' : 'As senhas não conferem.'),
   ];
   if (metodo() === 'cartao') {
@@ -213,6 +215,13 @@ form.addEventListener('submit', async (e) => {
     oks.push(erroCampo($('co-cvv'), /^\d{3,4}$/.test($('co-cvv').value) ? '' : 'O CVV tem 3 ou 4 dígitos.'));
   }
   if (oks.includes(false)) { $('co-erro').textContent = 'Confira os campos destacados.'; form.querySelector('[aria-invalid=true]').focus(); return; }
+  // senha nova conferida contra vazamentos (Have I Been Pwned); se a consulta falhar, aceita e só avisa
+  const btn = $('co-enviar'), rotulo = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Conferindo a senha…';
+  const cn = await S.conferirNova(s1);
+  btn.disabled = false; btn.textContent = rotulo;
+  if (cn.erro) { erroCampo($('co-senha'), cn.erro); $('co-erro').textContent = 'Confira os campos destacados.'; $('co-senha').focus(); return; }
+  avisoSenha = cn.aviso;
   const t = totais();
   senhaTemp = s1;
   pedidoTemp = { id: 'TA-' + Date.now().toString(36).toUpperCase().slice(-6), nome, email, valor: t.final, metodo: metodo(), parcelas: t.n, cupom, data: new Date().toISOString() };
@@ -247,9 +256,9 @@ async function concluir() {
   }
   const pedidos = LS.get('pedidos', []); pedidos.push(pedidoTemp); LS.set('pedidos', pedidos); // sem dados de cartão
   T.entrar(pedidoTemp.email);
-  $('co-ok-txt').textContent = `Bem-vinda(o), ${pedidoTemp.nome.split(' ')[0]}! Sua conta foi criada com o e-mail ${pedidoTemp.email} e o acesso ao curso já está liberado.`;
+  $('co-ok-txt').textContent = `Bem-vinda(o), ${pedidoTemp.nome.split(' ')[0]}! Sua conta foi criada com o e-mail ${pedidoTemp.email} e o acesso ao curso já está liberado.${avisoSenha ? ' ' + avisoSenha : ''}`;
   $('co-ok-ped').textContent = `Pedido ${pedidoTemp.id} · ${brl(pedidoTemp.valor)} · ${pedidoTemp.metodo === 'pix' ? 'Pix' : pedidoTemp.parcelas + '× no cartão'} · demonstração, nada foi cobrado.`;
-  senhaTemp = ''; pedidoTemp = null; form.reset(); cupom = null; $('co-cupom-msg').textContent = ''; $('co-cartao').hidden = true;
+  senhaTemp = ''; pedidoTemp = null; avisoSenha = ''; form.reset(); $('co-senha').dispatchEvent(new Event('input')); cupom = null; $('co-cupom-msg').textContent = ''; $('co-cartao').hidden = true;
   $('co-etapa-form').hidden = true; $('co-etapa-pix').hidden = true; $('co-etapa-ok').hidden = false; $('co-ok-tit').focus();
 }
 })();

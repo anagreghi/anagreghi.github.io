@@ -55,3 +55,4 @@ form.pilha{display:grid;gap:12px}
 @media (max-width:820px){.ola,.aula-grid,.perfil-grid{grid-template-columns:minmax(0,1fr)}.topo nav{gap:12px}.topo nav a{font-size:14px}}
 @media (max-width:560px){.topo .marca span{display:none}.topo .in{gap:10px}}
 @media (max-width:420px){.topo nav a[data-rota=certificado]{display:none}.topo nav{margin-left:auto}}
+.vista-quiz{max-width:760px}
