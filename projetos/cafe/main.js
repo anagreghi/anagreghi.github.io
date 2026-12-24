@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   const G = window.GN, $ = G.$;
+  $('#logo-svg').innerHTML = G.svgLogo();
+  $('#pular').addEventListener('click', (e) => { e.preventDefault(); $('#app').focus(); });
   G.rotas.forEach((r) => {
     const s = r.re.source;
     if (/^\^\\\/admin/.test(s)) r.opts.admin = true;
@@ -27,5 +29,7 @@
     G.ir('/');
   });
   window.addEventListener('hashchange', G.render);
+  // sessão: atividade renova o prazo de 15 min; a cada 20 s confere se expirou (15 min parada ou 12 h no total)
+  G.S.vigiar(G.tocarSessao, G.conferirSessao);
   G.pronto.then(() => { G.focarTitulo = false; G.render(); });
 })();

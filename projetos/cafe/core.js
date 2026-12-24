@@ -5,6 +5,7 @@
   const G = (window.GN = {});
   const PREF = 'grao-';
   const VERSAO = 3;
+  G.PREF = PREF;
 
   /* ---------- armazenamento ---------- */
   const ls = {
@@ -39,14 +40,6 @@
   };
   G.emailValido = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim());
   G.telValido = (v) => { const d = G.digitos(v); return (d.length === 10 || d.length === 11) && +d.slice(0, 2) >= 11; };
-  G.regrasSenha = (s) => [
-    { ok: s.length >= 8, txt: 'Pelo menos 8 caracteres' },
-    { ok: /[A-Z]/.test(s), txt: 'Uma letra maiúscula' },
-    { ok: /[a-z]/.test(s), txt: 'Uma letra minúscula' },
-    { ok: /\d/.test(s), txt: 'Um número' },
-    { ok: /[^A-Za-z0-9]/.test(s), txt: 'Um símbolo (ex.: ! @ # $)' },
-  ];
-  G.senhaForte = (s) => G.regrasSenha(s).every((r) => r.ok);
   G.luhn = (v) => {
     const d = G.digitos(v); if (d.length < 13 || d.length > 19) return false;
     let s = 0, dobra = false;
@@ -94,12 +87,19 @@
     return ids.length === 0;
   };
 
-  /* ---------- segurança: hash de senha ---------- */
-  G.novoSalt = () => { const a = new Uint8Array(16); crypto.getRandomValues(a); return Array.from(a, (b) => b.toString(16).padStart(2, '0')).join(''); };
-  G.hash = async (senha, salt) => {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + senha));
-    return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
+  /* ---------- segurança: senhas (PBKDF2-SHA256, ver ../comum/seguranca.js) ---------- */
+  const S = (G.S = window.SegDemo);
+  const NS = PREF; // tentativas, bloqueio e registro de eventos usam o mesmo prefixo
+  const CRED_VERSAO = 2; // 2 = senhas em PBKDF2; suba ao trocar as senhas de demonstração
+  // Formato antigo (SHA-256 de "salt:senha"): só serve para migrar contas criadas antes neste navegador.
+  const legado = async (senha, reg) => !!(reg.salt && reg.hash) && S.iguais(await S.sha256(reg.salt + ':' + senha), reg.hash);
+  const gravarSenha = (x, reg) => { x.senha = reg; delete x.salt; delete x.hash; };
+  G.conferirSenha = async (u, senha) => {
+    const r = await S.verificar(senha, u ? u.senha || { salt: u.salt, hash: u.hash } : null, legado);
+    if (r.ok && r.novo) { G.atualizarUsuario(u.id, (x) => gravarSenha(x, r.novo)); S.registrar(NS, 'senha-migrada', u.email); }
+    return r.ok;
   };
+  G.definirSenha = async (id, senha) => { const reg = await S.gerarHash(senha); G.atualizarUsuario(id, (x) => gravarSenha(x, reg)); };
 
   /* ---------- dados ---------- */
   G.produtos = () => ls.get('produtos', []);
@@ -112,7 +112,7 @@
   G.assinaturas = () => ls.get('assinaturas', []);
   G.salvarAssinaturas = (l) => ls.set('assinaturas', l);
   G.proximoNumero = () => { const n = ls.get('seq', 10000) + 1; ls.set('seq', n); return 'GN-' + n; };
-  G.usuario = () => { const id = ls.get('sessao', null); return id ? G.usuarios().find((u) => u.id === id) || null : null; };
+  G.usuario = () => { const s = G.sessao(); return s ? G.usuarios().find((u) => u.id === s.uid) || null : null; };
   G.atualizarUsuario = (id, fn) => { const l = G.usuarios(); const u = l.find((x) => x.id === id); if (u) { fn(u); G.salvarUsuarios(l); } return u; };
 
   G.STATUS = ['pago', 'separacao', 'enviado', 'entregue'];
@@ -193,18 +193,73 @@
     return n;
   };
 
-  /* ---------- sessão ---------- */
+  /* ---------- sessão: 15 min parada, 12 h no total ---------- */
+  const lerSessao = () => { const s = ls.get('sessao', null); return s && typeof s === 'object' && s.uid ? s : null; };
+  G.sessao = () => {
+    const s = lerSessao();
+    if (!s) { if (ls.get('sessao', null) != null) ls.del('sessao'); return null; } // formato antigo (só o id): sai
+    const e = S.estadoSessao(s);
+    if (e !== 'ok') { G.encerrarSessao(e); return null; }
+    return s;
+  };
+  G.encerrarSessao = (motivo) => {
+    ls.del('sessao'); G.msgSessao = S.msgExpirou(motivo); G._expirou = true;
+    S.registrar(NS, 'sessao-expirada');
+    G.atualizarContador && G.atualizarContador();
+  };
+  G.tocarSessao = () => { const s = lerSessao(); if (s && S.estadoSessao(s) === 'ok') ls.set('sessao', S.tocar(s)); };
+  // chamada a cada 20 s: se a sessão expirou fora de uma navegação, avisa e redesenha (rota protegida vai para Entrar)
+  G.conferirSessao = () => {
+    const s = lerSessao(); const e = s && S.estadoSessao(s);
+    if (s && e !== 'ok') G.encerrarSessao(e);
+    if (G._expirou) { G._expirou = false; G.avisar(G.msgSessao, 'erro'); G.render(); }
+  };
+  // mesma mensagem para e-mail inexistente e senha errada; bloqueio de 5 min após 5 erros na mesma conta
   G.entrar = async (email, senha) => {
-    const u = G.usuarios().find((x) => x.email === String(email).trim().toLowerCase());
-    if (!u) return null;
-    const h = await G.hash(senha, u.salt);
-    if (h !== u.hash) return null;
-    ls.set('sessao', u.id);
+    email = String(email).trim().toLowerCase();
+    const bloq = S.bloqueio(NS, email);
+    if (bloq) return { erro: S.msgBloqueio(bloq) };
+    const u = G.usuarios().find((x) => x.email === email) || null;
+    if (!(await G.conferirSenha(u, senha))) {
+      const f = S.falhou(NS, email);
+      S.registrar(NS, f.bloqueadoMs ? 'bloqueio' : 'login-falhou', email);
+      return { erro: f.bloqueadoMs ? S.msgBloqueio(f.bloqueadoMs) : 'E-mail ou senha incorretos. Confira e tente de novo.' };
+    }
+    S.acertou(NS, email);
+    ls.set('sessao', S.novaSessao({ uid: u.id }));
+    G.msgSessao = '';
+    S.registrar(NS, 'login', email);
     const n = G.mesclarCarrinho(u.id);
     G.atualizarContador && G.atualizarContador();
-    return { u, mesclados: n };
+    return { u, mesclados: n, senhaCurta: S.tamanho(senha) < S.MIN };
   };
-  G.sair = () => { ls.del('sessao'); G.atualizarContador && G.atualizarContador(); };
+  G.sair = () => { if (lerSessao()) S.registrar(NS, 'logout'); ls.del('sessao'); G.atualizarContador && G.atualizarContador(); };
+  // pede a senha de novo antes de ação sensível, se o último login/confirmação tiver mais de 10 minutos
+  G.reautenticar = (texto) => new Promise((res) => {
+    const s = G.sessao(); const u = G.usuario();
+    if (!s || !u) return res(false);
+    if (S.recente(s)) return res(true);
+    const d = G.$('#reautenticar'), f = G.$('#form-reaut'), campo = G.$('#reaut-senha'), erro = G.$('#reaut-senha-erro');
+    G.$('#reaut-texto').textContent = texto || 'Por segurança, digite sua senha de novo para continuar.';
+    G.$('#reaut-usuario').value = u.email;
+    campo.value = ''; erro.textContent = ''; campo.removeAttribute('aria-invalid');
+    let ok = false;
+    const fim = () => { d.removeEventListener('close', fim); f.onsubmit = null; G.$('#reaut-nao').onclick = null; res(ok); };
+    d.addEventListener('close', fim);
+    G.$('#reaut-nao').onclick = () => d.close();
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      const bloq = S.bloqueio(NS, u.email);
+      if (!bloq && campo.value && (await G.conferirSenha(u, campo.value))) {
+        S.acertou(NS, u.email); ls.set('sessao', S.reautenticou(G.sessao() || s)); S.registrar(NS, 'reautenticacao', u.email);
+        ok = true; d.close(); return;
+      }
+      const fl = bloq ? { bloqueadoMs: bloq } : S.falhou(NS, u.email);
+      if (fl.bloqueadoMs) { S.registrar(NS, 'bloqueio', u.email); d.close(); G.sair(); G.msgSessao = S.msgBloqueio(fl.bloqueadoMs); G.avisar(G.msgSessao, 'erro'); G.render(); return; }
+      campo.setAttribute('aria-invalid', 'true'); erro.textContent = 'Senha incorreta.'; campo.value = ''; campo.focus();
+    };
+    d.showModal(); campo.focus();
+  });
 
   /* ---------- carga inicial / restauração ---------- */
   function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -215,11 +270,10 @@
     ls.set('produtos', produtos);
     const agora = Date.now();
     const usuarios = [];
-    const sa = G.novoSalt();
-    usuarios.push({ id: 'u-admin', admin: true, nome: D.admin.nome, email: D.admin.email, cpf: '', tel: '', salt: sa, hash: await G.hash(D.admin.senha, sa), enderecos: [], favoritos: [], criado: new Date(agora - 90 * 864e5).toISOString() });
+    usuarios.push({ id: 'u-admin', admin: true, nome: D.admin.nome, email: D.admin.email, cpf: '', tel: '', senha: D.credenciais.admin, enderecos: [], favoritos: [], criado: new Date(agora - 90 * 864e5).toISOString() });
     for (let i = 0; i < D.clientesSeed.length; i++) {
-      const c = D.clientesSeed[i]; const s = G.novoSalt();
-      usuarios.push({ id: 'u-seed' + i, nome: c.nome, email: c.email, cpf: c.cpf, tel: c.tel, salt: s, hash: await G.hash(D.senhaClientes, s), enderecos: [G.enderecoDeCep(c.cep, c.num)], favoritos: [], criado: new Date(agora - (60 - i * 7) * 864e5).toISOString() });
+      const c = D.clientesSeed[i];
+      usuarios.push({ id: 'u-seed' + i, nome: c.nome, email: c.email, cpf: c.cpf, tel: c.tel, senha: D.credenciais.clientes[i], enderecos: [G.enderecoDeCep(c.cep, c.num)], favoritos: [], criado: new Date(agora - (60 - i * 7) * 864e5).toISOString() });
     }
     // pedidos históricos
     const r = rng(20261);
@@ -268,9 +322,22 @@
     });
     ls.set('assinaturas', ass);
     ls.set('versao', VERSAO);
+    ls.set('cred-versao', CRED_VERSAO);
+  }
+  // Quem já visitou mantém pedidos e contas: as contas de demonstração ganham as senhas novas (PBKDF2)
+  // e as contas criadas pelo visitante migram do SHA-256 antigo no próximo login certo.
+  function migrarCredenciais() {
+    const l = G.usuarios();
+    l.forEach((u) => {
+      if (u.id === 'u-admin') gravarSenha(u, D.credenciais.admin);
+      const m = /^u-seed(\d+)$/.exec(u.id); if (m && D.credenciais.clientes[+m[1]]) gravarSenha(u, D.credenciais.clientes[+m[1]]);
+    });
+    G.salvarUsuarios(l);
+    if (typeof ls.get('sessao', null) !== 'object') ls.del('sessao');
+    ls.set('cred-versao', CRED_VERSAO);
   }
   G.restaurar = semear;
-  G.pronto = (async () => { if (ls.get('versao', 0) !== VERSAO) await semear(); })();
+  G.pronto = (async () => { if (ls.get('versao', 0) !== VERSAO) await semear(); else if (ls.get('cred-versao', 1) !== CRED_VERSAO) migrarCredenciais(); })();
 
   /* ---------- rotas ---------- */
   G.rotas = [];
@@ -291,10 +358,11 @@
     const q = new URLSearchParams(qs || '');
     const app = document.getElementById('app');
     const u = G.usuario();
+    G._expirou = false; // se expirou agora, esta navegação já trata (vai para Entrar com o motivo)
     for (const r of G.rotas) {
       const m = caminho.match(r.re); if (!m) continue;
       if ((r.opts.auth || r.opts.admin) && !u) {
-        G.avisar(r.opts.admin ? 'Área administrativa: entre com a conta de administrador.' : 'Entre na sua conta para continuar.');
+        G.avisar(G.msgSessao || (r.opts.admin ? 'Área administrativa: entre com a conta de administrador.' : 'Entre na sua conta para continuar.'), G.msgSessao ? 'erro' : 'ok');
         G.ir('/entrar?volta=' + encodeURIComponent(h));
         return;
       }

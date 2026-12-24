@@ -3,16 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP: sem 'unsafe-inline'; Google Fonts é a única origem externa; connect-src libera a consulta de senhas vazadas.
+     frame-ancestors não funciona em <meta>: exigiria o cabeçalho HTTP, que o GitHub Pages não permite configurar. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.pwnedpasswords.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grão Norte · cafés especiais</title>
 <meta name="description" content="Grão Norte: e-commerce de demonstração de cafés especiais com loja, conta, carrinho, checkout simulado, clube de assinatura e painel de vendas.">
-<meta name="claude:search" content="E-commerce completo de cafés especiais (marca fictícia Grão Norte): vitrine com busca sem acento, filtros e ordenação, produto com variação de peso e moagem e estoque por variação, cadastro com validação de CPF e senha forte, login e recuperação de senha, carrinho com cupom e frete por CEP, checkout em etapas com Pix, cartão (Luhn) e boleto simulados, Minha conta com pedidos em linha do tempo, clube de assinatura com área exclusiva e painel administrativo de vendas com gráfico, gestão de produtos e exportação CSV. Projeto de portfólio.">
+<meta name="claude:search" content="E-commerce completo de cafés especiais (marca fictícia Grão Norte): vitrine com busca sem acento, filtros e ordenação, produto com variação de peso e moagem e estoque por variação, cadastro com validação de CPF e senha longa conferida contra vazamentos, login com bloqueio de tentativas e recuperação de senha, carrinho com cupom e frete por CEP, checkout em etapas com Pix, cartão (Luhn) e boleto simulados, Minha conta com pedidos em linha do tempo, clube de assinatura com área exclusiva e painel administrativo de vendas com gráfico, gestão de produtos e exportação CSV. Projeto de portfólio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<a class="pular" href="#app" onclick="document.getElementById('app').focus();return false;">Pular para o conteúdo</a>
+<a class="pular" href="#app" id="pular">Pular para o conteúdo</a>
 <p class="faixa-topo">Frete grátis acima de R$ 199 · Torra toda segunda, envio em até 48 h</p>
 <header class="topo"><div class="in">
   <a class="logo" href="#/"><span id="logo-svg"></span>Grão Norte</a>
@@ -25,7 +29,7 @@
 
 <footer><div class="in">
   <p>Projeto de demonstração · <a href='../../index.html#projetos'>voltar ao portfólio</a></p>
-  <p class="dica" style="color:#cdb8a3;margin:0">Grão Norte é uma marca fictícia. Pagamentos simulados: nada é cobrado.</p>
+  <p class="dica rodape-nota">Grão Norte é uma marca fictícia. Pagamentos simulados: nada é cobrado.</p>
   <button class="btn ghost peq" type="button" id="restaurar">Restaurar dados do demo</button>
 </div></footer>
 
@@ -36,12 +40,23 @@
   <div id="carrinho-corpo"></div>
 </dialog>
 
+<dialog id="reautenticar" aria-labelledby="reaut-titulo" aria-describedby="reaut-texto">
+  <form id="form-reaut" novalidate>
+    <h2 id="reaut-titulo">Confirme que é você</h2>
+    <p id="reaut-texto"></p>
+    <input type="email" id="reaut-usuario" autocomplete="username" hidden readonly>
+    <div class="campo"><label for="reaut-senha">Senha</label><input id="reaut-senha" type="password" autocomplete="current-password" aria-describedby="reaut-senha-erro"><p class="erro" id="reaut-senha-erro"></p></div>
+    <div class="acoes"><button class="btn ghost" type="button" id="reaut-nao">Cancelar</button><button class="btn" type="submit">Confirmar</button></div>
+  </form>
+</dialog>
+
 <dialog id="confirmar" aria-labelledby="confirmar-titulo" aria-describedby="confirmar-texto">
   <h2 id="confirmar-titulo">Confirmar</h2>
   <p id="confirmar-texto"></p>
   <div class="acoes"><button class="btn ghost" type="button" id="confirmar-nao">Voltar</button><button class="btn" type="button" id="confirmar-ok">Confirmar</button></div>
 </dialog>
 
+<script src="../comum/seguranca.js"></script>
 <script src="dados.js"></script>
 <script src="core.js"></script>
 <script src="loja.js"></script>
@@ -50,6 +65,5 @@
 <script src="clube.js"></script>
 <script src="admin.js"></script>
 <script src="main.js"></script>
-<script>document.getElementById('logo-svg').innerHTML = GN.svgLogo();</script>
 </body>
 </html>

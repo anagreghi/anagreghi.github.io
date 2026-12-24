@@ -106,5 +106,17 @@ window.GN_DADOS = (function () {
     { nome: 'Tiago Andrade', email: 'tiago@exemplo.demo', cpf: '15350946056', tel: '41999990000', cep: '80010010', num: '312' },
   ];
   return { produtos, ceps, faixas, cupons, planos, cafeDoMes, receitas, moagens, clientesSeed,
-    admin: { email: 'admin@graonorte.demo', senha: 'Cafe@Norte26', nome: 'Admin Grão Norte' }, senhaClientes: 'Cliente@2026' };
+    admin: { email: 'admin@graonorte.demo', senha: 'mochila-abacate-quintal-onda', nome: 'Admin Grão Norte' }, senhaClientes: 'vela-folha-sereno-jangada',
+    // Hash PBKDF2-SHA256 (600.000 iterações) das senhas de demonstração acima, calculados uma vez com
+    // ../comum/seguranca.js (SegDemo.gerarHash) para a primeira carga não travar o navegador.
+    // Se trocar uma senha de demonstração, gere o hash de novo e suba CRED_VERSAO em core.js.
+    credenciais: {
+      admin: { alg: 'pbkdf2-sha256', it: 600000, salt: '9ecf9e7eeab212b0e691d4e933904af7', hash: 'd943836e1197b82912e6e8a6019b4bed3e403fbc64f74f9b70c5354e406c1457' },
+      clientes: [
+        { alg: 'pbkdf2-sha256', it: 600000, salt: '64404409dfc5c84fe013f09f7b0ff581', hash: '6f2fba8b0c966f5ba9af0dbba613ab58307d906eb431de93f561ac3feaa3870c' },
+        { alg: 'pbkdf2-sha256', it: 600000, salt: '8c90c421281b1a09626b44b6beee1a4d', hash: '31ad8b75502180a01a9e97e73e2787ad9fedfdfa605f61a3e1957bdc57f06bf7' },
+        { alg: 'pbkdf2-sha256', it: 600000, salt: '41c3919a97dae288f4ad4a16b2a6feb4', hash: '31ee325468b5778c768b8371695dfe1040344d42e1e6e17fc59679a7e9add62b' },
+        { alg: 'pbkdf2-sha256', it: 600000, salt: '078b7b1d5feb8bb14f3788be4484e1c6', hash: '15cd7a68b33aefa8fe226e6653e9af98017cae2b400ec2004763c95c82f306b0' },
+      ],
+    } };
 })();

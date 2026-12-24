@@ -69,7 +69,8 @@
   });
 
   G.gerarCSV = (lista) => {
-    const c = (v) => { const s = String(v == null ? '' : v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    // célula que começa com = + - @ vira fórmula no Excel/Sheets (injeção de CSV): prefixa com apóstrofo
+    const c = (v) => { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const num = (n) => n.toFixed(2).replace('.', ',');
     const cab = ['Pedido', 'Data', 'Cliente', 'E-mail', 'Itens', 'Subtotal', 'Desconto', 'Frete', 'Total', 'Pagamento', 'Status'];
     const linhas = lista.map((p) => [p.id, G.dataHora(p.data), p.cliente, p.email, p.itens.map((i) => `${i.qtd}x ${i.nome} ${i.variante}`).join(' | '), num(p.subtotal), num(p.desconto), num(p.frete), num(p.total), p.pagamento.detalhe, G.CURTO_STATUS[p.status]].map(c).join(';'));
@@ -92,7 +93,10 @@
     const aplicar = () => { const p = new URLSearchParams(); if ($('#f-status').value) p.set('status', $('#f-status').value); if ($('#f-busca').value.trim()) p.set('q', $('#f-busca').value.trim()); G.focarTitulo = false; G.ir('/admin/pedidos' + (p.toString() ? '?' + p : '')); };
     f.addEventListener('submit', (e) => { e.preventDefault(); aplicar(); });
     $('#f-status').addEventListener('change', aplicar);
-    $('#exportar-csv').addEventListener('click', () => {
+    $('#exportar-csv').addEventListener('click', async () => {
+      // exportar dados de clientes é ação sensível: pede a senha se o último login tiver mais de 10 min
+      if (!(await G.reautenticar('Para exportar os pedidos com dados de clientes, confirme sua senha.'))) { $('#csv-msg').textContent = 'Exportação cancelada.'; return; }
+      G.S.registrar(G.PREF, 'exportacao-csv');
       const csv = G.gerarCSV(lista);
       const nome = `pedidos-grao-norte-${new Date().toISOString().slice(0, 10)}.csv`;
       const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });

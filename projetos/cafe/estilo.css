@@ -167,8 +167,6 @@ dialog::backdrop{background:#1a0d06aa}
 .links{font-size:15px;margin:14px 0 0}
 .demo-box{background:var(--card2);border:1.5px dashed var(--line);border-radius:18px;padding:18px;font-size:15px}
 .demo-box code,.codigo{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--card);padding:2px 6px;border-radius:6px;word-break:break-all}
-.regras{list-style:none;padding:0;margin:-6px 0 12px;font-size:13px;color:var(--soft);display:grid;gap:1px}
-.regras li.ok{color:var(--ok);font-weight:600}
 .termos{margin:6px 0 10px;font-size:14px}.termos summary{cursor:pointer;color:var(--cobre);font-weight:700}
 .codigo-box{background:var(--card2);border-radius:16px;padding:16px;margin:14px 0}
 .codigo{font-size:30px;font-weight:800;letter-spacing:.2em;display:inline-block;margin:0}
@@ -300,3 +298,10 @@ footer .btn.ghost{color:#e8d6c2;border-color:#e8d6c255}
   .fp-cab{grid-template-columns:48px minmax(0,1fr)}.fp-cab .chk{grid-column:1/-1}
   .filtros-admin .campo.inline{flex-wrap:wrap}.filtros-admin .campo.inline input{width:100%}
 }
+/* segurança: nota do rodapé, medidor de tamanho da senha e confirmação de senha */
+.rodape-nota{color:#cdb8a3;margin:0}
+.medidor-senha{display:flex;align-items:center;gap:10px;margin:-6px 0 12px}
+.medidor-senha meter{flex:1;height:10px;min-width:0}
+.medidor-texto{color:var(--soft);font-size:13px}
+.medidor-texto[data-ok="true"]{color:var(--ok);font-weight:600}
+#reautenticar{padding:24px}#reautenticar h2{font-size:24px}

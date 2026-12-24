@@ -1,24 +1,25 @@
 /* Grão Norte — entrar, cadastro, recuperação de senha e Minha conta */
 (function () {
   'use strict';
-  const G = window.GN, D = window.GN_DADOS, esc = G.esc, $ = G.$, $$ = G.$$;
+  const G = window.GN, D = window.GN_DADOS, S = G.S, esc = G.esc, $ = G.$, $$ = G.$$;
   const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
   const volta = (q) => { const v = q.get('volta'); return v && v.startsWith('/') ? v : null; };
 
-  function senhaComChecklist(id, rotulo) {
-    return `${G.campo({ id, rotulo, type: 'password', auto: 'new-password', dica: 'Use 8+ caracteres com maiúscula, minúscula, número e símbolo.' })}
-      <ul class="regras" id="${id}-regras" aria-label="Regras da senha">${G.regrasSenha('').map((r) => `<li>${r.txt}</li>`).join('')}</ul>`;
+  // senha nova: só tamanho (15 a 128), sem regra de composição; medidor de tamanho em vez de checklist
+  function senhaNova(id, rotulo) {
+    return `${G.campo({ id, rotulo, type: 'password', auto: 'new-password', dica: S.DICA })}${S.medidorHTML(id)}`;
   }
-  function ligarChecklist(id) {
-    const inp = document.getElementById(id); const ul = document.getElementById(id + '-regras');
-    const at = () => { ul.innerHTML = G.regrasSenha(inp.value).map((r) => `<li class="${r.ok ? 'ok' : ''}"><span aria-hidden="true">${r.ok ? '✓' : '○'}</span> ${r.txt}<span class="sr">${r.ok ? ' (cumprida)' : ' (pendente)'}</span></li>`).join(''); };
-    inp.addEventListener('input', at); at();
+  function ligarMedidor(id) { S.ligarMedidor(document.getElementById(id), document.getElementById(id + '-medidor'), document.getElementById(id + '-tamanho')); }
+  // tamanho + conferência em vazamentos (Have I Been Pwned); se a consulta falhar, aceita e só avisa
+  async function conferirNova(senha, btn) {
+    const txt = btn.textContent; btn.disabled = true; btn.textContent = 'Conferindo a senha…';
+    try { return await S.conferirNova(senha); } finally { btn.disabled = false; btn.textContent = txt; }
   }
   function dicaDemo() {
     return `<aside class="demo-box" aria-label="Contas de demonstração"><p><b>Contas de demonstração</b></p>
-      <p>Painel de vendas: <code>${D.admin.email}</code> / <code>${D.admin.senha}</code></p>
-      <p>Cliente assinante: <code>${D.clientesSeed[0].email}</code> / <code>${D.senhaClientes}</code></p>
-      <p class="dica">As senhas são guardadas só como hash SHA-256 com salt, criado na primeira carga.</p></aside>`;
+      <p>Painel de vendas: <code>${esc(D.admin.email)}</code> / <code>${esc(D.admin.senha)}</code></p>
+      <p>Cliente assinante: <code>${esc(D.clientesSeed[0].email)}</code> / <code>${esc(D.senhaClientes)}</code></p>
+      <p class="dica"><b>Segurança desta demonstração:</b> senhas guardadas só como hash PBKDF2 (600 mil iterações), mínimo de 15 caracteres, senha nova conferida contra vazamentos conhecidos, bloqueio após 5 tentativas erradas e sessão que expira em 15 minutos parada. Os dados ficam só neste navegador. Login por passkey precisa de servidor, por isso não está nesta demo.</p></aside>`;
   }
 
   /* ---------- entrar ---------- */
@@ -28,12 +29,14 @@
     app.innerHTML = `<section class="band"><div class="in estreito duas">
       <form id="form-entrar" class="painel-form" novalidate>
         <h1>Entrar</h1>${v && v.startsWith('/checkout') ? '<p class="dica">Entre ou crie sua conta para finalizar a compra. Seu carrinho continua salvo.</p>' : ''}
+        ${G.msgSessao ? `<p class="dica" role="status">${esc(G.msgSessao)}</p>` : ''}
         <p class="resumo-erro" role="alert"></p>
         ${G.campo({ id: 'en-email', rotulo: 'E-mail', type: 'email', auto: 'username' })}
         ${G.campo({ id: 'en-senha', rotulo: 'Senha', type: 'password', auto: 'current-password' })}
         <button class="btn largo" type="submit">Entrar</button>
         <p class="links"><a href="#/esqueci">Esqueci minha senha</a> · <a href="#/cadastro${v ? '?volta=' + encodeURIComponent(v) : ''}">Criar conta</a></p>
       </form>${dicaDemo()}</div></section>`;
+    G.msgSessao = '';
     const f = $('#form-entrar');
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -45,8 +48,8 @@
       const btn = $('button[type=submit]', f); btn.disabled = true;
       const r = await G.entrar(email, senha);
       btn.disabled = false;
-      if (!r) { $('.resumo-erro', f).textContent = 'E-mail ou senha incorretos. Confira e tente de novo.'; $('#en-senha').value = ''; $('#en-senha').focus(); return; }
-      G.avisar(`Olá, ${r.u.nome.split(' ')[0]}! Você entrou na sua conta.${r.mesclados ? ` ${r.mesclados} ${r.mesclados === 1 ? 'item do carrinho foi juntado' : 'itens do carrinho foram juntados'} à sua conta.` : ''}`);
+      if (r.erro) { $('.resumo-erro', f).textContent = r.erro; $('#en-senha').value = ''; $('#en-senha').focus(); return; }
+      G.avisar(`Olá, ${r.u.nome.split(' ')[0]}! Você entrou na sua conta.${r.mesclados ? ` ${r.mesclados} ${r.mesclados === 1 ? 'item do carrinho foi juntado' : 'itens do carrinho foram juntados'} à sua conta.` : ''}${r.senhaCurta ? ' Sua senha tem menos de 15 caracteres: troque em Dados pessoais.' : ''}`);
       G.ir(v || (r.u.admin ? '/admin' : '/conta'));
     });
   });
@@ -64,7 +67,7 @@
           ${G.campo({ id: 'ca-email', rotulo: 'E-mail', type: 'email', auto: 'email' })}
           ${G.campo({ id: 'ca-cpf', rotulo: 'CPF', auto: 'off', attrs: 'inputmode="numeric" data-mascara="cpf" placeholder="000.000.000-00"' })}
           ${G.campo({ id: 'ca-tel', rotulo: 'Celular', type: 'tel', auto: 'tel-national', attrs: 'data-mascara="tel" placeholder="(11) 91234-5678"' })}
-          <div>${senhaComChecklist('ca-senha', 'Senha')}</div>
+          <div>${senhaNova('ca-senha', 'Senha')}</div>
           ${G.campo({ id: 'ca-senha2', rotulo: 'Confirmar senha', type: 'password', auto: 'new-password' })}
         </div>
         <details class="termos"><summary>Ler os termos de uso e a política de privacidade</summary><p>Esta é uma loja fictícia de demonstração. Seus dados ficam apenas no armazenamento local deste navegador, não são enviados a nenhum servidor e podem ser apagados no botão "Restaurar dados do demo". Nenhuma compra é cobrada.</p></details>
@@ -73,7 +76,7 @@
         <p class="links">Já tem conta? <a href="#/entrar${v ? '?volta=' + encodeURIComponent(v) : ''}">Entrar</a></p>
       </form></div></section>`;
     const f = $('#form-cadastro');
-    G.aplicarMascaras(f); ligarChecklist('ca-senha');
+    G.aplicarMascaras(f); ligarMedidor('ca-senha');
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const d = { nome: $('#ca-nome').value.trim().replace(/\s+/g, ' '), email: $('#ca-email').value.trim().toLowerCase(), cpf: G.digitos($('#ca-cpf').value), tel: G.digitos($('#ca-tel').value), senha: $('#ca-senha').value, senha2: $('#ca-senha2').value };
@@ -84,16 +87,21 @@
       if (!G.cpfValido(d.cpf)) er['ca-cpf'] = 'CPF inválido. Confira os 11 números.';
       else if (G.usuarios().some((u) => u.cpf === d.cpf)) er['ca-cpf'] = 'Este CPF já está cadastrado.';
       if (!G.telValido(d.tel)) er['ca-tel'] = 'Digite um celular com DDD.';
-      if (!G.senhaForte(d.senha)) er['ca-senha'] = 'Senha fraca: falta ' + G.regrasSenha(d.senha).filter((r) => !r.ok).map((r) => r.txt.toLowerCase()).join(', ') + '.';
+      const et = S.erroTamanho(d.senha); if (et) er['ca-senha'] = et;
       if (!d.senha2) er['ca-senha2'] = 'Repita a senha.';
       else if (d.senha2 !== d.senha) er['ca-senha2'] = 'As senhas não são iguais.';
       if (!$('#ca-termos').checked) er['ca-termos'] = 'É preciso aceitar os termos para criar a conta.';
       if (!G.marcarErros(f, er, '.resumo-erro')) return;
-      const salt = G.novoSalt();
-      const u = { id: 'u-' + G.uid(), nome: d.nome, email: d.email, cpf: d.cpf, tel: d.tel, salt, hash: await G.hash(d.senha, salt), enderecos: [], favoritos: [], criado: new Date().toISOString() };
+      const btn = $('button[type=submit]', f);
+      const cn = await conferirNova(d.senha, btn);
+      if (cn.erro) { G.marcarErros(f, { 'ca-senha': cn.erro }, '.resumo-erro'); return; }
+      if (G.usuarios().some((u) => u.email === d.email)) { G.marcarErros(f, { 'ca-email': 'Já existe uma conta com este e-mail. Entre ou recupere a senha.' }, '.resumo-erro'); return; }
+      btn.disabled = true;
+      const u = { id: 'u-' + G.uid(), nome: d.nome, email: d.email, cpf: d.cpf, tel: d.tel, senha: await S.gerarHash(d.senha), enderecos: [], favoritos: [], criado: new Date().toISOString() };
       const l = G.usuarios(); l.push(u); G.salvarUsuarios(l);
+      S.registrar(G.PREF, 'conta-criada', d.email);
       await G.entrar(d.email, d.senha);
-      G.avisar(`Conta criada! Boas-vindas à Grão Norte, ${d.nome.split(' ')[0]}. Use BEMVINDO10 na primeira compra.`);
+      G.avisar(`Conta criada! Boas-vindas à Grão Norte, ${d.nome.split(' ')[0]}. Use BEMVINDO10 na primeira compra.${cn.aviso ? ' ' + cn.aviso : ''}`);
       G.ir(v || '/conta');
     });
   });
@@ -108,22 +116,20 @@
       <div id="codigo-demo" aria-live="polite"></div>
       <form id="form-redefinir" novalidate hidden><h2>Nova senha</h2><p class="resumo-erro" role="alert"></p>
         ${G.campo({ id: 're-codigo', rotulo: 'Código de 6 dígitos', auto: 'one-time-code', attrs: 'inputmode="numeric" maxlength="6"' })}
-        ${senhaComChecklist('re-senha', 'Nova senha')}
+        ${senhaNova('re-senha', 'Nova senha')}
         ${G.campo({ id: 're-senha2', rotulo: 'Confirmar nova senha', type: 'password', auto: 'new-password' })}
         <button class="btn" type="submit">Salvar nova senha</button></form>
       <p class="links"><a href="#/entrar">Voltar para entrar</a></p></div></div></section>`;
     const f1 = $('#form-esqueci'), f2 = $('#form-redefinir');
-    ligarChecklist('re-senha');
+    ligarMedidor('re-senha');
     f1.addEventListener('submit', (e) => {
       e.preventDefault();
       const email = $('#es-email').value.trim().toLowerCase();
       if (!G.marcarErros(f1, G.emailValido(email) ? {} : { 'es-email': 'Digite um e-mail válido.' })) return;
-      const u = G.usuarios().find((x) => x.email === email);
-      if (!u) { G.marcarErros(f1, { 'es-email': 'Não encontramos uma conta com este e-mail.' }); return; }
-      const a = new Uint32Array(1); crypto.getRandomValues(a);
-      const codigo = String(a[0] % 1000000).padStart(6, '0');
+      // mesma resposta exista ou não a conta (não revela quem tem cadastro); sem conta, o código simplesmente não funciona
+      const codigo = S.codigo(6);
       G.ls.set('reset', { email, codigo, expira: Date.now() + 15 * 60e3, tentativas: 0 });
-      $('#codigo-demo').innerHTML = `<div class="codigo-box"><p>Demonstração: numa loja real este código iria para <b>${esc(email)}</b>. Ele vale por 15 minutos.</p><p class="codigo" id="codigo-gerado">${codigo}</p></div>`;
+      $('#codigo-demo').innerHTML = `<div class="codigo-box"><p>Se houver uma conta com <b>${esc(email)}</b>, o código foi enviado e vale por 15 minutos. Demonstração: numa loja real ele chegaria por e-mail; aqui aparece abaixo.</p><p class="codigo" id="codigo-gerado">${codigo}</p></div>`;
       f2.hidden = false; $('#re-codigo').focus();
     });
     f2.addEventListener('submit', async (e) => {
@@ -131,17 +137,19 @@
       const r = G.ls.get('reset', null);
       const cod = G.digitos($('#re-codigo').value); const s = $('#re-senha').value, s2 = $('#re-senha2').value;
       const er = {};
+      const u = r && G.usuarios().find((x) => x.email === r.email);
       if (!r || Date.now() > r.expira) er['re-codigo'] = 'Código expirado. Gere um novo.';
       else if (r.tentativas >= 5) er['re-codigo'] = 'Muitas tentativas. Gere um novo código.';
-      else if (cod !== r.codigo) { er['re-codigo'] = 'Código incorreto.'; r.tentativas++; G.ls.set('reset', r); }
-      if (!G.senhaForte(s)) er['re-senha'] = 'A nova senha não cumpre todas as regras.';
+      else if (!u || !S.iguais(cod, r.codigo)) { er['re-codigo'] = 'Código incorreto.'; r.tentativas++; G.ls.set('reset', r); }
+      const et = S.erroTamanho(s); if (et) er['re-senha'] = et;
       if (s2 !== s || !s2) er['re-senha2'] = 'As senhas não são iguais.';
       if (!G.marcarErros(f2, er, '.resumo-erro')) return;
-      const salt = G.novoSalt(); const h = await G.hash(s, salt);
-      const u = G.usuarios().find((x) => x.email === r.email);
-      G.atualizarUsuario(u.id, (x) => { x.salt = salt; x.hash = h; });
+      const cn = await conferirNova(s, $('button[type=submit]', f2));
+      if (cn.erro) { G.marcarErros(f2, { 're-senha': cn.erro }, '.resumo-erro'); return; }
+      await G.definirSenha(u.id, s);
+      S.acertou(G.PREF, u.email); S.registrar(G.PREF, 'senha-redefinida', u.email);
       G.ls.del('reset');
-      G.avisar('Senha redefinida. Entre com a nova senha.');
+      G.avisar('Senha redefinida. Entre com a nova senha.' + (cn.aviso ? ' ' + cn.aviso : ''));
       G.ir('/entrar');
     });
   });
@@ -301,11 +309,11 @@
       </div><button class="btn" type="submit">Salvar alterações</button></form>
       <form id="form-senha" class="painel-form" novalidate><h2>Trocar senha</h2><p class="resumo-erro" role="alert"></p>
         ${G.campo({ id: 'ps-atual', rotulo: 'Senha atual', type: 'password', auto: 'current-password' })}
-        ${senhaComChecklist('ps-nova', 'Nova senha')}
+        ${senhaNova('ps-nova', 'Nova senha')}
         ${G.campo({ id: 'ps-nova2', rotulo: 'Confirmar nova senha', type: 'password', auto: 'new-password' })}
         <button class="btn ghost" type="submit">Trocar senha</button></form>`);
     const f = $('#form-perfil'); G.aplicarMascaras(f);
-    f.addEventListener('submit', (e) => {
+    f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const nome = $('#pf-nome').value.trim().replace(/\s+/g, ' '), email = $('#pf-email').value.trim().toLowerCase(), tel = G.digitos($('#pf-tel').value);
       const er = {};
@@ -314,21 +322,36 @@
       else if (G.usuarios().some((x) => x.email === email && x.id !== u.id)) er['pf-email'] = 'Este e-mail já é usado por outra conta.';
       if (!u.admin && !G.telValido(tel)) er['pf-tel'] = 'Digite um celular com DDD.';
       if (!G.marcarErros(f, er, '.resumo-erro')) return;
+      // trocar o e-mail (que é o login) é ação sensível: pede a senha se o último login tiver mais de 10 min
+      if (email !== u.email && !(await G.reautenticar('Para trocar o e-mail de acesso, confirme sua senha.'))) { G.avisar('O e-mail não foi alterado.', 'erro'); return; }
+      if (!G.usuario()) return;
       G.atualizarUsuario(u.id, (x) => { x.nome = nome; x.email = email; x.tel = tel; });
+      if (email !== u.email) S.registrar(G.PREF, 'email-trocado', email);
       G.avisar('Dados atualizados.'); G.atualizarTopo();
     });
-    const fs = $('#form-senha'); ligarChecklist('ps-nova');
+    const fs = $('#form-senha'); ligarMedidor('ps-nova');
     fs.addEventListener('submit', async (e) => {
       e.preventDefault();
       const atual = $('#ps-atual').value, nova = $('#ps-nova').value, nova2 = $('#ps-nova2').value;
       const er = {};
-      if ((await G.hash(atual, u.salt)) !== u.hash) er['ps-atual'] = 'Senha atual incorreta.';
-      if (!G.senhaForte(nova)) er['ps-nova'] = 'A nova senha não cumpre todas as regras.';
+      const et = S.erroTamanho(nova); if (et) er['ps-nova'] = et;
       if (nova !== nova2 || !nova2) er['ps-nova2'] = 'As senhas não são iguais.';
+      // a senha atual vale como reautenticação; erros contam para o bloqueio da conta
+      const bloq = S.bloqueio(G.PREF, u.email);
+      if (bloq) er['ps-atual'] = S.msgBloqueio(bloq);
+      else if (!atual || !(await G.conferirSenha(u, atual))) {
+        const fl = S.falhou(G.PREF, u.email);
+        if (fl.bloqueadoMs) { S.registrar(G.PREF, 'bloqueio', u.email); G.sair(); G.msgSessao = S.msgBloqueio(fl.bloqueadoMs); G.render(); return; }
+        er['ps-atual'] = 'Senha atual incorreta.';
+      }
       if (!G.marcarErros(fs, er, '.resumo-erro')) return;
-      const salt = G.novoSalt(); const h = await G.hash(nova, salt);
-      G.atualizarUsuario(u.id, (x) => { x.salt = salt; x.hash = h; });
-      fs.reset(); G.avisar('Senha alterada.');
+      S.acertou(G.PREF, u.email);
+      const cn = await conferirNova(nova, $('button[type=submit]', fs));
+      if (cn.erro) { G.marcarErros(fs, { 'ps-nova': cn.erro }, '.resumo-erro'); return; }
+      await G.definirSenha(u.id, nova);
+      const s = G.sessao(); if (s) G.ls.set('sessao', S.reautenticou(s));
+      S.registrar(G.PREF, 'senha-trocada', u.email);
+      fs.reset(); $('#ps-nova').dispatchEvent(new Event('input')); G.avisar('Senha alterada.' + (cn.aviso ? ' ' + cn.aviso : ''));
     });
   });
 })();

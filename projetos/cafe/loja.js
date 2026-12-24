@@ -74,7 +74,7 @@
     <section class="band" id="vitrine" aria-labelledby="vt"><div class="in">
       <div class="cab-vitrine"><h2 id="vt">Nossos cafés e acessórios</h2>${membro ? '<p class="selo-membro">Você é assinante: preço de membro (−10%) já aplicado nos cafés.</p>' : '<p class="dica">Assinantes do clube pagam 10% a menos em todos os cafés.</p>'}</div>
       <div class="loja">
-        <form class="filtros" id="filtros" aria-label="Filtros" onsubmit="return false">
+        <form class="filtros" id="filtros" aria-label="Filtros">
           <div class="campo"><label for="busca">Buscar</label><input id="busca" type="search" placeholder="ex.: chocolate, cafe lavado, moedor" value="${esc(filtro.busca)}" autocomplete="off"></div>
           <fieldset><legend>Tipo</legend>${chk('tipo', 'cafe', 'Cafés', filtro.tipos)}${chk('tipo', 'acessorio', 'Acessórios', filtro.tipos)}</fieldset>
           <fieldset><legend>Torra</legend>${chk('torra', 'clara', 'Clara', filtro.torras)}${chk('torra', 'media', 'Média', filtro.torras)}${chk('torra', 'escura', 'Escura', filtro.torras)}</fieldset>
@@ -97,6 +97,7 @@
       <div><h3>Moído na hora</h3><p>Escolha a moagem para o seu método ou leve em grão para moer em casa.</p></div>
     </div></section>`;
     const f = $('#filtros');
+    $('#filtros').addEventListener('submit', (e) => e.preventDefault());
     $('#busca').addEventListener('input', (e) => { filtro.busca = e.target.value; grade(); });
     f.addEventListener('change', (e) => {
       const t = e.target;
@@ -230,7 +231,7 @@
     const pct = Math.min(100, Math.round(((G.FRETE_GRATIS - r.falta) / G.FRETE_GRATIS) * 100));
     corpo.innerHTML = `
       <div class="progresso-frete"><p>${r.falta > 0 ? `Faltam <b>${G.dinheiro(r.falta)}</b> para o frete grátis (entrega econômica).` : '<b>Você ganhou frete grátis</b> na entrega econômica!'}</p>
-        <div class="barra-prog" role="progressbar" aria-label="Progresso até o frete grátis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div></div>
+        <div class="barra-prog" role="progressbar" aria-label="Progresso até o frete grátis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span></span></div></div>
       <ul class="itens">${r.linhas.map((l, i) => {
         const outros = G.noCarrinho(c, l.p.id, l.va.id) - l.it.qtd;
         const max = Math.max(1, l.va.estoque - outros);
@@ -250,6 +251,7 @@
         <div class="total"><dt>Total</dt><dd id="c-total">${G.dinheiro(r.total)}</dd></div></dl>
       <button class="btn largo" type="button" data-acao="finalizar">Finalizar compra</button>
       <p class="demo">Demonstração: nenhum pagamento é cobrado.</p>`;
+    corpo.querySelector('.barra-prog span').style.width = pct + '%'; // via CSSOM: a CSP não permite style="" no HTML
     G.aplicarMascaras(corpo);
     $('#form-cupom').addEventListener('submit', (e) => {
       e.preventDefault();
