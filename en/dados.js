@@ -120,16 +120,6 @@ const DADOS = {
       imagem: "../assets/tribuna.jpg",
     },
     {
-      titulo: "Enseada · Real estate in three languages",
-      descricao:
-        "Website for a fictional real estate agency in Portuguese, English and Spanish: search through an interactive " +
-        "neighborhood map, buy and rent filters, favorite properties and a mortgage simulator comparing SAC and Price.",
-      tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Intl"],
-      demo: "../projetos/imobiliaria/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/imobiliaria",
-      imagem: "../assets/imobiliaria.jpg",
-    },
-    {
       titulo: "Caixa Certa · B2B catalog with spreadsheet import",
       descricao:
         "Catalog for a fictional packaging company: finds the smallest box for a product's size, draws each box to " +
@@ -161,16 +151,6 @@ const DADOS = {
       demo: "../projetos/energia-solar/index.html",
       codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/energia-solar",
       imagem: "../assets/energia-solar.jpg",
-    },
-    {
-      titulo: "Tacacá da Vila · Menu and reservations",
-      descricao:
-        "Digital menu for a fictional Amazonian restaurant: dietary restriction filters, an order ticket updated with " +
-        "every item, pickup or delivery with a fee per neighborhood and table booking with open time slots.",
-      tecnologias: ["HTML", "CSS", "JavaScript"],
-      demo: "../projetos/restaurante/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/restaurante",
-      imagem: "../assets/restaurante.jpg",
     },
     {
       titulo: "Folha Alta · Plant quiz",

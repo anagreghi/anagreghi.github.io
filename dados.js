@@ -123,15 +123,6 @@ const DADOS = {
       imagem: "assets/tribuna.jpg",
     },
     {
-      titulo: "Enseada · Imobiliária em três idiomas",
-      descricao:
-        "Site de uma imobiliária fictícia em português, inglês e espanhol: busca por mapa interativo de bairros, filtros de compra e aluguel, imóveis favoritos e simulador de financiamento que compara SAC e Price.",
-      tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Intl"],
-      demo: "projetos/imobiliaria/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/imobiliaria",
-      imagem: "assets/imobiliaria.jpg",
-    },
-    {
       titulo: "Caixa Certa · Catálogo B2B com planilha",
       descricao:
         "Catálogo de uma empresa fictícia de embalagens: encontra a menor caixa para a medida do produto, desenha cada caixa em escala, calcula preço por quantidade e monta orçamento. A planilha do fornecedor é validada e comparada com o catálogo antes de publicar.",
@@ -157,15 +148,6 @@ const DADOS = {
       demo: "projetos/energia-solar/index.html",
       codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/energia-solar",
       imagem: "assets/energia-solar.jpg",
-    },
-    {
-      titulo: "Tacacá da Vila · Cardápio e reservas",
-      descricao:
-        "Cardápio digital de um restaurante amazônico fictício: filtros por restrição alimentar, comanda atualizada a cada item, retirada ou entrega com taxa por bairro e reserva de mesa com horários livres.",
-      tecnologias: ["HTML", "CSS", "JavaScript"],
-      demo: "projetos/restaurante/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/restaurante",
-      imagem: "assets/restaurante.jpg",
     },
     {
       titulo: "Folha Alta · Quiz de plantas",
