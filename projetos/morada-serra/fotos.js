@@ -3,6 +3,7 @@ window.MoradaFotos = (() => {
   function hashStr(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   const pick = (r, a) => a[Math.floor(r() * a.length)];
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const PAREDES = ['#efe4cf', '#dbe6d6', '#f2d8c8', '#dde3ec', '#f1e9d6', '#d4ddd1', '#eadbd3'];
   const ACENTOS = ['#c8643b', '#2f6b55', '#3d5f91', '#b8893a', '#8b4f6b', '#4d7c8a', '#a6513a'];
   const CEUS = ['#bcdcef', '#f6d9b8', '#cfe5ea', '#e3d6ef', '#d5e8f3'];
@@ -79,7 +80,7 @@ window.MoradaFotos = (() => {
     const amb = AMB.find((a) => a[0] === nome);
     const r = rng(hashStr(im.id + ':' + k));
     const res = amb[1] ? amb[1](r) : fachada(im, r);
-    return svg(res.g, comRotulo ? `${nome} ilustrada do imóvel ${im.titulo.replace(/"/g, '')}` : '', res.bg);
+    return svg(res.g, comRotulo ? esc(`${nome} ilustrada do imóvel ${im.titulo}`) : '', res.bg);
   }
   return { foto, legendas, hashStr };
 })();

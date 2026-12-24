@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP: sem 'unsafe-inline'; Google Fonts é a única origem externa; sem conexões externas (não há senha nova para conferir em vazamentos).
+     frame-ancestors não funciona em <meta>: exigiria o cabeçalho HTTP, que o GitHub Pages não permite configurar. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Brasa &amp; Massa · cardápio e pedido online</title>
 <meta name="description" content="Cardápio digital da Brasa &amp; Massa, pizzaria e hamburgueria fictícia: pedido online com opções, meio a meio, cupom, taxa por bairro, envio pelo WhatsApp, acompanhamento e painel da cozinha.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -270,7 +274,8 @@
       <button class="x" type="button" data-fechar aria-label="Fechar">×</button>
     </div>
     <div class="dlg-corpo">
-      <p>Acesso da equipe. Nesta demonstração o PIN de exemplo é <b class="pin-ex">2468</b>.</p>
+      <p>Acesso da equipe. Nesta demonstração o PIN de exemplo é <b class="pin-ex">457893</b>.</p>
+      <p class="sutil">Segurança desta demonstração: o PIN fica guardado só como hash PBKDF2 (600 mil iterações), o painel bloqueia por 5 minutos após 5 tentativas erradas e a sessão expira em 15 minutos parada. Os dados ficam só neste navegador. Login por passkey precisa de servidor, por isso não está nesta demo.</p>
       <div class="campo"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="pinErro"></div>
       <p id="pinErro" class="erro-msg" role="alert"></p>
     </div>
@@ -280,6 +285,7 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="../comum/seguranca.js"></script>
 <script src="brasa.js"></script>
 </body>
 </html>

@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP: sem 'unsafe-inline'; Google Fonts é a única origem externa; sem conexões externas (não há cadastro nem troca de senha para conferir em vazamentos).
+     frame-ancestors não funciona em <meta>: exigiria o cabeçalho HTTP, que o GitHub Pages não permite configurar. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Morada Serra · imóveis na serra</title>
 <meta name="description" content="Morada Serra, imobiliária fictícia: busca de imóveis para comprar e alugar com mapa, simulador de financiamento SAC e Price, agendamento de visitas, favoritos, comparador e área do corretor.">
 <meta name="claude:search" content="Site de imobiliária com busca por filtros na URL, mapa ilustrado com pinos, página do imóvel com galeria, simulador de financiamento SAC e Price, agendamento de visitas, WhatsApp, favoritos, comparador, anúncio em etapas, alertas de busca e área do corretor com leads. Projeto de portfólio.">
@@ -240,7 +244,8 @@
     <h1 id="t-cor">Área do corretor</h1>
     <div id="loginBox" class="estreito">
       <p class="lead">Acesso da equipe Morada Serra para acompanhar leads e manter o catálogo.</p>
-      <p class="demo-cred"><strong>Login de demonstração:</strong> e-mail <code>corretor@moradaserra.exemplo</code> · senha <code>serra2026</code></p>
+      <p class="demo-cred"><strong>Login de demonstração:</strong> e-mail <code>corretor@moradaserra.exemplo</code> · senha <code>regador-pandeiro-lanterna-limao</code></p>
+      <p class="nota"><strong>Segurança desta demonstração:</strong> a senha fica guardada só como hash PBKDF2 (600 mil iterações), o acesso bloqueia por 5 minutos após 5 tentativas erradas e a sessão expira em 15 minutos parada (ou 12 horas no total). Os dados ficam só neste navegador. Login por passkey precisa de servidor, por isso não está nesta demo.</p>
       <form id="formLogin" class="cartao form" novalidate>
         <label for="lg-email">E-mail<input id="lg-email" type="email" required autocomplete="username"></label>
         <label for="lg-senha">Senha<input id="lg-senha" type="password" required autocomplete="current-password"></label>
@@ -337,6 +342,7 @@
   </div>
 </footer>
 
+<script src="../comum/seguranca.js"></script>
 <script src="imoveis.js"></script>
 <script src="fotos.js"></script>
 <script src="app.js"></script>

@@ -45,10 +45,6 @@
     return false;
   }
   function limparErros(form) { $$('[aria-invalid]', form).forEach((e) => e.removeAttribute('aria-invalid')); }
-  async function sha256(txt) {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
-    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-  }
   const ICO_CORACAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
   const ICO_VAZIO = '<svg viewBox="0 0 90 70" aria-hidden="true"><polygon points="0,70 30,20 50,46 64,30 90,70" fill="var(--line)"/><polygon points="34,70 34,48 48,36 62,48 62,70" fill="var(--telha)" opacity=".5"/></svg>';
 
@@ -266,7 +262,9 @@
       : 'Nenhum imóvel encontrado com esses filtros.';
     $('#lista').innerHTML = pag.length ? pag.map((i) => cartao(i, true)).join('') : vazio('Nenhum imóvel combina com todos os filtros. Tente ampliar a faixa de preço ou remover algum critério.', '<button type="button" class="btn peq" data-acao="limpar">Limpar filtros</button>');
     // pinos: todos os resultados filtrados
-    $('#pinos').innerHTML = res.map((im) => `<button type="button" class="pino${im.id === selecionado ? ' ativo' : ''}" data-id="${im.id}" style="left:${im.x / 10}%;top:${im.y / 6.2}%" aria-label="${esc(im.titulo)}, ${esc(im.bairro)}, ${im.op === 'aluguel' ? moeda0(im.preco) + ' por mês' : moeda0(im.preco)}"><span>${moeda0(im.preco)}</span></button>`).join('');
+    $('#pinos').innerHTML = res.map((im) => `<button type="button" class="pino${im.id === selecionado ? ' ativo' : ''}" data-id="${im.id}" data-x="${im.x / 10}" data-y="${im.y / 6.2}" aria-label="${esc(im.titulo)}, ${esc(im.bairro)}, ${im.op === 'aluguel' ? moeda0(im.preco) + ' por mês' : moeda0(im.preco)}"><span>${moeda0(im.preco)}</span></button>`).join('');
+    // posição dos pinos via CSSOM: a CSP não permite style="" no HTML
+    $$('#pinos .pino').forEach((b) => { b.style.left = b.dataset.x + '%'; b.style.top = b.dataset.y + '%'; });
     // paginação
     const pg = $('#paginacao');
     if (paginas <= 1) pg.innerHTML = '';
@@ -402,7 +400,7 @@
             <button type="button" class="gal-seta prox" id="gal-prox" aria-label="Próxima foto">›</button>
             <div class="thumbs">${nomes.map((n, k) => `<button type="button" data-foto="${k}" aria-label="Ver foto ${k + 1}: ${n}" aria-current="${k === 0}">${F.foto(im, k)}</button>`).join('')}</div>
           </div>
-          <section class="cartao" aria-labelledby="h-ficha" style="margin-top:20px">
+          <section class="cartao mt-20" aria-labelledby="h-ficha">
             <h2 id="h-ficha">Ficha técnica</h2>
             <dl class="ficha" id="ficha">
               <div><dt>Área útil</dt><dd>${num.format(im.area)} m²</dd></div>
@@ -432,7 +430,7 @@
           ${contatoHTML(im)}
         </div>
       </div>
-      <section aria-labelledby="h-sem" style="margin-top:12px"><h2 id="h-sem">Imóveis semelhantes</h2><div class="lista" id="semelhantes"></div></section>`;
+      <section class="mt-12" aria-labelledby="h-sem"><h2 id="h-sem">Imóveis semelhantes</h2><div class="lista" id="semelhantes"></div></section>`;
     // semelhantes
     const sem = publicos().filter((x) => x.id !== im.id && x.op === im.op && (x.tipo === im.tipo || x.cidade === im.cidade))
       .sort((a, b) => Math.abs(a.preco - im.preco) - Math.abs(b.preco - im.preco)).slice(0, 3);
@@ -522,9 +520,9 @@
     for (let g = 0; g <= 4; g++) { const v = max * g / 4; grade += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${moeda0(v)}</text>`; }
     const anos = n / 12;
     for (let a = 0; a <= anos; a += anos > 20 ? 10 : 5) { const k = Math.max(1, a * 12); grade += `<text x="${x(k)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${a} a</text>`; }
-    return `<figure class="grafico" style="margin:12px 0 0"><svg id="sim-grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico das parcelas ao longo de ${n} meses: SAC começa em ${moeda0(r.sac.primeira)} e cai até ${moeda0(r.sac.ultima)}; Price fica em ${moeda0(r.pmt)}.">${grade}
+    return `<figure class="grafico mt-12"><svg id="sim-grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico das parcelas ao longo de ${n} meses: SAC começa em ${moeda0(r.sac.primeira)} e cai até ${moeda0(r.sac.ultima)}; Price fica em ${moeda0(r.pmt)}.">${grade}
       <polyline points="${sac}" fill="none" stroke="var(--telha)" stroke-width="3"/><polyline points="${price}" fill="none" stroke="var(--mata)" stroke-width="3" stroke-dasharray="7 5"/></svg>
-      <figcaption class="legenda"><span><i style="background:var(--telha)"></i>SAC (parcelas decrescentes)</span><span><i style="background:var(--mata)"></i>Price (parcelas fixas)</span></figcaption></figure>`;
+      <figcaption class="legenda"><span><i class="cor-telha"></i>SAC (parcelas decrescentes)</span><span><i class="cor-mata"></i>Price (parcelas fixas)</span></figcaption></figure>`;
   }
 
   /* ---------- agendamento de visita ---------- */
@@ -773,7 +771,7 @@
       <div><dt>Contato</dt><dd>${esc(d.nome)}</dd></div><div><dt>Telefone</dt><dd>${esc(d.telefone)}</dd></div></dl>
       <div class="estimativa" id="an-estimativa"><span>Estimativa de ${alug ? 'aluguel' : 'valor de venda'}</span><strong id="an-est-valor">${f(e.valor)}</strong>
       <span>Faixa provável: ${f(e.min)} a ${f(e.max)} · base de ${moeda(e.m2)}/m² em ${esc(d.bairro)}</span>
-      ${d.valor ? `<p style="margin:6px 0 0">Seu valor pretendido (${f(d.valor)}) está ${d.valor > e.max ? 'acima' : d.valor < e.min ? 'abaixo' : 'dentro'} da faixa estimada.</p>` : ''}</div>`;
+      ${d.valor ? `<p class="mt-6">Seu valor pretendido (${f(d.valor)}) está ${d.valor > e.max ? 'acima' : d.valor < e.min ? 'abaixo' : 'dentro'} da faixa estimada.</p>` : ''}</div>`;
   }
   $('#an-avancar').addEventListener('click', () => { if (validarEtapa(etapa)) { mostrarEtapa(etapa + 1); $('.etapa:not([hidden]) legend', fa).scrollIntoView({ block: 'center' }); } });
   $('#an-voltar').addEventListener('click', () => mostrarEtapa(Math.max(1, etapa - 1)));
@@ -794,22 +792,28 @@
   });
 
   /* ---------- área do corretor ---------- */
-  const CRED_EMAIL = 'corretor@moradaserra.exemplo';
-  async function garantirCredencial() {
-    let c = ls.get('corretor-cred', null);
-    if (!c || !c.salt || !c.hash) {
-      const salt = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
-      c = { email: CRED_EMAIL, salt, hash: await sha256(salt + 'serra2026') };
-      ls.set('corretor-cred', c);
-    }
-    return c;
-  }
-  const credPronta = garantirCredencial();
-  const sessao = () => { const s = ls.get('sessao', null); return s && s.ate > Date.now() ? s : null; };
+  // Senha de demonstração (aparece na página): regador-pandeiro-lanterna-limao. Aqui fica só o hash PBKDF2-SHA256
+  // (600.000 iterações), calculado uma vez com ../comum/seguranca.js (SegDemo.gerarHash).
+  const S = window.SegDemo;
+  const CRED = { email: 'corretor@moradaserra.exemplo', senha: { alg: 'pbkdf2-sha256', it: 600000, salt: '57ce8c7008c9cb72eb4036f4172999b1', hash: '26870f2f6831a10fbbbf37f007fb6179afd31efb1ab3c4b5bed332468e2261e9' } };
+  const apagar = (k) => { try { localStorage.removeItem(P + k); } catch (e) { /* ok */ } };
+  apagar('corretor-cred'); // hash SHA-256 da senha antiga: não é mais usado
+  let msgSessao = '';
+  const lerSessao = () => { const s = ls.get('sessao', null); return s && typeof s === 'object' && s.email ? s : null; };
+  // sessão: 15 min parada ou 12 h no total (a do formato antigo, com "ate", é descartada)
+  const sessao = () => {
+    const s = lerSessao(); if (!s) return null;
+    const e = S.estadoSessao(s);
+    if (e === 'ok') return s;
+    apagar('sessao');
+    if (e) { msgSessao = S.msgExpirou(e); S.registrar(P, 'sessao-expirada'); }
+    return null;
+  };
   function renderCorretor() {
     const s = sessao();
     $('#loginBox').hidden = !!s; $('#painel').hidden = !s;
     if (s) { $('#pn-user').textContent = s.email; renderLeads(); renderImoveisAdm(); }
+    else if (msgSessao) { $('#lg-erro').textContent = msgSessao; msgSessao = ''; }
   }
   $('#formLogin').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -818,13 +822,25 @@
     const email = $('#lg-email').value.trim().toLowerCase(), senha = $('#lg-senha').value;
     if (!emailValido(email)) return marcarErro($('#lg-email'), 'Informe um e-mail válido.', erro);
     if (!senha) return marcarErro($('#lg-senha'), 'Informe a senha.', erro);
-    const c = await credPronta;
-    const h = await sha256(c.salt + senha);
-    if (email !== c.email || h !== c.hash) { $('#lg-senha').value = ''; marcarErro($('#lg-senha'), 'E-mail ou senha incorretos.', erro); return; }
-    ls.set('sessao', { email, ate: Date.now() + 8 * 3600 * 1000 });
+    // bloqueio de 5 min após 5 erros na mesma conta; mesma mensagem para e-mail inexistente e senha errada
+    const bloq = S.bloqueio(P, email);
+    if (bloq) { $('#lg-senha').value = ''; return marcarErro($('#lg-senha'), S.msgBloqueio(bloq), erro); }
+    const btn = $('button[type=submit]', f); btn.disabled = true;
+    const r = await S.verificar(senha, email === CRED.email ? CRED.senha : null);
+    btn.disabled = false;
+    if (!r.ok) {
+      const fl = S.falhou(P, email);
+      S.registrar(P, fl.bloqueadoMs ? 'bloqueio' : 'login-falhou', email);
+      $('#lg-senha').value = ''; marcarErro($('#lg-senha'), fl.bloqueadoMs ? S.msgBloqueio(fl.bloqueadoMs) : 'E-mail ou senha incorretos.', erro); return;
+    }
+    S.acertou(P, email); S.registrar(P, 'login', email);
+    ls.set('sessao', S.novaSessao({ email }));
     f.reset(); renderCorretor(); avisar('Bem-vindo à área do corretor.');
   });
-  $('#sair').addEventListener('click', () => { localStorage.removeItem(P + 'sessao'); renderCorretor(); avisar('Você saiu da área do corretor.'); });
+  $('#sair').addEventListener('click', () => { if (lerSessao()) S.registrar(P, 'logout'); apagar('sessao'); renderCorretor(); avisar('Você saiu da área do corretor.'); });
+  // atividade renova o prazo de 15 min; a cada 20 s confere se a sessão expirou
+  S.vigiar(() => { const s = lerSessao(); if (s && S.estadoSessao(s) === 'ok') ls.set('sessao', S.tocar(s)); },
+    () => { if ($('#painel').hidden || sessao()) return; const m = msgSessao || S.msgExpirou('ociosa'); renderCorretor(); avisar(m); });
   function abrirAba(qual) {
     const leads = qual === 'leads';
     $('#aba-leads').setAttribute('aria-selected', String(leads)); $('#aba-imoveis').setAttribute('aria-selected', String(!leads));

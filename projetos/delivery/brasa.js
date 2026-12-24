@@ -478,8 +478,9 @@
     const pct = Math.min(100, Math.round((t.subtotal / PEDIDO_MINIMO) * 100));
     rod.innerHTML = `<div class="linha-total"><span>Subtotal</span><b id="sacolaSubtotal">${fmt(t.subtotal)}</b></div>
       <div class="minimo" id="sacolaMinimo">${t.falta > 0 ? `Faltam <b>${fmt(t.falta)}</b> para o pedido mínimo de ${fmt(PEDIDO_MINIMO)} na entrega. Retirada no balcão não tem mínimo.` : `Pedido mínimo de ${fmt(PEDIDO_MINIMO)} atingido.`}
-      <div class="barra" role="progressbar" aria-label="Pedido mínimo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div></div>
+      <div class="barra" role="progressbar" aria-label="Pedido mínimo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i></i></div></div>
       <div class="rod-botoes"><button type="button" class="btn sec" id="btnLimpar">Esvaziar</button><button type="button" class="btn" id="btnContinuar">Continuar</button></div>`;
+    rod.querySelector('.barra i').style.width = pct + '%'; // via CSSOM: a CSP não permite style="" no HTML
   }
   function onSacolaClick(ev) {
     const b = ev.target.closest('button'); if (!b) return;
@@ -761,24 +762,45 @@
   }
 
   /* ---------- painel ---------- */
-  const PIN_SAL = 'brasa-sal-2026:';
-  const PIN_HASH = '848935121a2bba35ed99a07e85215a2f9c5b5779d4897236f6a97d775ae35347';
-  const painelLogado = () => { try { return sessionStorage.getItem(P + 'painel') === '1'; } catch (e) { return false; } };
-  async function sha256(txt) {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
-    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-  }
-  function abrirPin() { $('#pin').value = ''; $('#pinErro').textContent = ''; abrirDlg('#dlgPin'); setTimeout(() => $('#pin').focus(), 30); }
+  /* PIN da cozinha: destrava o painel num terminal compartilhado (não é a senha de uma pessoa).
+     PIN de demonstração 457893 (aparece no diálogo); aqui fica só o hash PBKDF2-SHA256 com 600.000 iterações,
+     calculado uma vez com ../comum/seguranca.js (SegDemo.gerarHash). Seis dígitos + bloqueio após 5 erros. */
+  const S = window.SegDemo;
+  const PIN = { alg: 'pbkdf2-sha256', it: 600000, salt: '68a476b4653a8afac733319931eb3758', hash: '37c1eddb4168fefd5382094aeecae8cf75e027be8e6ccc9306d68bc605bd56fc' };
+  const CONTA_PIN = 'painel-cozinha';
+  // sessão do painel na aba (sessionStorage): 15 min parada ou 12 h no total
+  const lerPainel = () => { try { const s = JSON.parse(sessionStorage.getItem(P + 'painel')); return s && typeof s === 'object' ? s : null; } catch (e) { return null; } };
+  const gravarPainel = (s) => { try { if (s) sessionStorage.setItem(P + 'painel', JSON.stringify(s)); else sessionStorage.removeItem(P + 'painel'); } catch (e) { /* ok */ } };
+  let msgPainel = '';
+  const painelLogado = () => {
+    const s = lerPainel(); if (!s) { gravarPainel(null); return false; }
+    const e = S.estadoSessao(s);
+    if (e === 'ok') return true;
+    gravarPainel(null); msgPainel = S.msgExpirou(e); S.registrar(P, 'sessao-expirada');
+    return false;
+  };
+  function abrirPin() { $('#pin').value = ''; $('#pinErro').textContent = msgPainel; msgPainel = ''; abrirDlg('#dlgPin'); setTimeout(() => $('#pin').focus(), 30); }
   async function entrarPainel(ev) {
     ev.preventDefault();
     const v = $('#pin').value.trim();
     if (!v) { $('#pinErro').textContent = 'Digite o PIN.'; return; }
-    const h = await sha256(PIN_SAL + v);
-    if (h !== PIN_HASH) { $('#pinErro').textContent = 'PIN incorreto. Use o PIN de exemplo exibido acima.'; $('#pin').select(); return; }
-    try { sessionStorage.setItem(P + 'painel', '1'); } catch (e) { /* ok */ }
+    const bloq = S.bloqueio(P, CONTA_PIN);
+    if (bloq) { $('#pinErro').textContent = S.msgBloqueio(bloq).replace('a esta conta', 'ao painel'); $('#pin').value = ''; return; }
+    const r = await S.verificar(v, PIN);
+    if (!r.ok) {
+      const f = S.falhou(P, CONTA_PIN);
+      S.registrar(P, f.bloqueadoMs ? 'bloqueio' : 'login-falhou', CONTA_PIN);
+      $('#pinErro').textContent = f.bloqueadoMs ? S.msgBloqueio(f.bloqueadoMs).replace('a esta conta', 'ao painel') : 'PIN incorreto. Use o PIN de exemplo exibido acima.';
+      $('#pin').select(); return;
+    }
+    S.acertou(P, CONTA_PIN); S.registrar(P, 'login', CONTA_PIN);
+    gravarPainel(S.novaSessao({ painel: true }));
     fecharDlg('#dlgPin');
     mostrar('vPainel');
   }
+  // atividade renova o prazo; a cada 20 s confere se a sessão do painel expirou
+  S.vigiar(() => { const s = lerPainel(); if (s && S.estadoSessao(s) === 'ok') gravarPainel(S.tocar(s)); },
+    () => { if (viewAtual === 'vPainel' && !painelLogado()) { pedidosVistos = null; const m = msgPainel || S.msgExpirou('ociosa'); msgPainel = ''; mostrar('vCardapio'); toast(m); } });
   let pedidosVistos = null;
   function bip() {
     try { const ac = new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(); const g = ac.createGain(); o.frequency.value = 880; g.gain.value = 0.05; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.15); } catch (e) { /* sem áudio */ }
@@ -944,7 +966,7 @@
     $('#ckCupom').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); aplicarCupom(); } });
     $('#ckVoltar').addEventListener('click', () => { fecharDlg('#dlgCheckout'); renderSacola(); abrirDlg('#dlgSacola'); });
     $('#formPin').addEventListener('submit', (e) => { entrarPainel(e).catch(() => { $('#pinErro').textContent = 'Não foi possível verificar o PIN neste navegador.'; }); });
-    $('#btnSairPainel').addEventListener('click', () => { try { sessionStorage.removeItem(P + 'painel'); } catch (e) { /* ok */ } pedidosVistos = null; mostrar('vCardapio'); toast('Você saiu do painel.'); });
+    $('#btnSairPainel').addEventListener('click', () => { if (lerPainel()) S.registrar(P, 'logout', CONTA_PIN); gravarPainel(null); pedidosVistos = null; mostrar('vCardapio'); toast('Você saiu do painel.'); });
     $('#btnPausar').addEventListener('click', alternarPausa);
     $('#quadro').addEventListener('click', (e) => { const b = e.target.closest('[data-avancar]'); if (b) avancar(b.dataset.avancar); });
     $('#disp').addEventListener('change', (e) => { const c = e.target.closest('[data-esgotar]'); if (c) marcarEsgotado(c.dataset.esgotar, c.checked); });
