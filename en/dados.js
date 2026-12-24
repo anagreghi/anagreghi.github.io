@@ -55,7 +55,7 @@ const DADOS = {
         "access codes stored as hashes, errors as Problem Details, rate limiting, OpenAPI documentation and integration tests.",
       tecnologias: ["C#", "ASP.NET Core", "EF Core", "SQLite", "OpenAPI", "xUnit", "Docker"],
       demo: "https://acolher-api-ze21.onrender.com/docs",
-      codigo: "https://github.com/anagreghi/clinica-api",
+      codigo: "https://github.com/anagreghi/clinic-api",
       imagem: "../assets/clinica-api.jpg",
     },
     {
