@@ -59,26 +59,6 @@ const DADOS = {
       imagem: "../assets/clinica-api.jpg",
     },
     {
-      titulo: "Student management with CQRS",
-      descricao:
-        "API and desktop client for enrolling, transferring and withdrawing students, separating commands and queries " +
-        "(CQRS), with audit and database retry decorators and a dedicated read database.",
-      tecnologias: ["C#", "ASP.NET Core", "CQRS", "NHibernate", "Dapper", "WPF", "SQL Server"],
-      demo: "",
-      codigo: "https://github.com/anagreghi/StudentManagementCQRS",
-      imagem: "",
-    },
-    {
-      titulo: "Refactoring an anemic domain model",
-      descricao:
-        "API for an online movie rental store refactored step by step from an anemic model to a rich domain: Value " +
-        "Objects, business rules moved from services into entities and a well-organized application layer.",
-      tecnologias: ["C#", "ASP.NET Core", "DDD", "NHibernate"],
-      demo: "",
-      codigo: "https://github.com/anagreghi/AnemicDomainModel",
-      imagem: "",
-    },
-    {
       titulo: "Grão Norte · Full e-commerce with a subscription club",
       descricao:
         "End-to-end fictional specialty coffee store: sign-up with Brazilian tax ID (CPF) validation and passwords " +
