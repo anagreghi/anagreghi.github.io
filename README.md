@@ -5,7 +5,8 @@ Site pessoal estático (HTML + CSS + JavaScript puro, sem build), publicado no G
 **Ver online:** https://anagreghi.github.io
 
 ## Editar o conteúdo
-Tudo fica em **`dados.js`**: nome, textos, habilidades, projetos, experiência e contatos.
+Tudo fica em **`dados.js`** (português) e **`en/dados.js`** (inglês): nome, textos, habilidades, projetos, experiência e contatos.
+Ao mudar um, mude o outro também. A versão em inglês fica em `/en/` e as duas páginas têm o botão PT/EN no menu.
 Itens com `TODO` ainda precisam ser preenchidos. Links vazios não aparecem na página.
 Depois de editar, rode `node gerar.mjs`. Ele grava o conteúdo dentro do `index.html`, para o Google e as IAs lerem sem
 executar JavaScript, e atualiza o `sitemap.xml`. O `index.html` é gerado: não edite os trechos entre `<!-- gerado -->`.

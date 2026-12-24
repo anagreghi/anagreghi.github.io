@@ -4,6 +4,9 @@
 // =====================================================================
 
 const DADOS = {
+  idioma: "pt-BR",
+  // Textos fixos usados pelo script.js e pelo gerar.mjs.
+  rotulos: { verOnline: "Ver online ↗", codigo: "Código ↗", fotoDe: "Foto de" },
   nome: "Ana Paula Mourão Greghi",
   cargo: "Desenvolvedora Full Stack",
   resumo:
@@ -28,8 +31,8 @@ const DADOS = {
     "Sou desenvolvedora full stack, formada em Engenharia de Software pela UTFPR (2023). " +
       "Gosto de trabalhar nas duas pontas do sistema: desenhar APIs bem estruturadas e " +
       "construir interfaces responsivas, claras e fáceis de usar.",
-    "Na Londrina S/A, projetei e implementei APIs de integração entre front-end e back-end e " +
-      "desenvolvi interfaces com C#, HTML, CSS e JavaScript. Também tenho experiência com " +
+    "Como desenvolvedora full stack, projetei e implementei APIs de integração entre front-end e " +
+      "back-end e desenvolvi interfaces com C#, HTML, CSS e JavaScript. Também tenho experiência com " +
       "desenvolvimento mobile, metodologias ágeis e testes de software, em ambientes Windows e Linux.",
     "No TCC, desenvolvi uma aplicação web para a UTFPR em PHP com Laravel, explorando Realidade " +
       "Virtual e Inteligência Artificial. Na graduação, participei da liderança de diretórios " +
@@ -321,8 +324,8 @@ const DADOS = {
     {
       titulo: "Este portfólio",
       descricao:
-        "Site pessoal estático e responsivo, com tema claro/escuro e conteúdo separado do código " +
-        "(tudo vem de um único arquivo de dados). Feito sem frameworks.",
+        "Site pessoal estático e responsivo, em português e inglês, com tema claro/escuro e conteúdo " +
+        "separado do código (um arquivo de dados por idioma). Feito sem frameworks.",
       tecnologias: ["HTML", "CSS", "JavaScript"],
       demo: "https://anagreghi.github.io",
       codigo: "https://github.com/anagreghi/anagreghi.github.io",
@@ -343,7 +346,7 @@ const DADOS = {
     {
       periodo: "2019 — 2020",
       cargo: "Desenvolvedora Full Stack",
-      empresa: "Londrina S/A",
+      empresa: "", // vazio = não mostra a empresa
       descricao:
         "Design e implementação de APIs para integrar front-end e back-end. Desenvolvimento de " +
         "interfaces responsivas com C#, HTML, CSS e JavaScript.",

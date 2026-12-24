@@ -16,9 +16,10 @@ function iniciais(nome) {
 }
 
 function montar(d) {
+  const r = Object.assign({ verOnline: "Ver online ↗", codigo: "Código ↗", fotoDe: "Foto de" }, d.rotulos);
   // O HTML já vem pronto do gerar.mjs; aqui ele é refeito para refletir o dados.js atual.
   ["logo", "avatar", "sobreTexto", "habilidades", "listaProjetos", "listaExperiencia", "listaContato"]
-    .forEach((id) => $(id).replaceChildren());
+    .forEach((id) => $(id) && $(id).replaceChildren());
   $("logo").append(iniciais(d.nome), el("span", { textContent: "." }));
   $("nome").textContent = d.nome;
   $("cargo").textContent = d.cargo;
@@ -26,7 +27,7 @@ function montar(d) {
   $("nomeRodape").textContent = d.nome;
   $("ano").textContent = new Date().getFullYear();
 
-  if (d.foto) $("avatar").append(el("img", { src: d.foto, alt: `Foto de ${d.nome}` }));
+  if (d.foto) $("avatar").append(el("img", { src: d.foto, alt: `${r.fotoDe} ${d.nome}` }));
   else $("avatar").textContent = iniciais(d.nome);
 
   if (d.curriculo) { $("cv").href = d.curriculo; $("cv").hidden = false; }
@@ -48,8 +49,8 @@ function montar(d) {
       ? el("img", { className: "card-img", src: p.imagem, alt: p.titulo, loading: "lazy" })
       : el("div", { className: "card-img", textContent: "</>" });
     const links = [];
-    if (!pendente(p.demo)) links.push(el("a", { href: p.demo, target: "_blank", rel: "noopener", textContent: "Ver online ↗" }));
-    if (!pendente(p.codigo)) links.push(el("a", { href: p.codigo, target: "_blank", rel: "noopener", textContent: "Código ↗" }));
+    if (!pendente(p.demo)) links.push(el("a", { href: p.demo, target: "_blank", rel: "noopener", textContent: r.verOnline }));
+    if (!pendente(p.codigo)) links.push(el("a", { href: p.codigo, target: "_blank", rel: "noopener", textContent: r.codigo }));
     $("listaProjetos").append(
       el("article", { className: "card revelar" }, [
         imagem,
@@ -64,11 +65,11 @@ function montar(d) {
   });
 
   // experiência
-  d.experiencia.forEach((x) => {
+  if ($("listaExperiencia")) d.experiencia.forEach((x) => {
     $("listaExperiencia").append(
       el("li", { className: "revelar" }, [
         el("span", { className: "periodo", textContent: x.periodo }),
-        el("h3", {}, [x.cargo + " ", el("span", { className: "empresa", textContent: "· " + x.empresa })]),
+        el("h3", {}, [x.cargo, x.empresa ? el("span", { className: "empresa", textContent: " · " + x.empresa }) : null]),
         el("p", { textContent: x.descricao }),
       ])
     );
