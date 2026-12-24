@@ -231,8 +231,8 @@ const DADOS = {
         "validation and privacy (LGPD) consent. Bookings are stored by the project's API and show up on the staff " +
         "dashboard, which is password protected. Rules covered by automated tests, with continuous deployment via GitHub Actions.",
       tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "xUnit", "CSS", "GitHub Actions"],
-      demo: "https://anagreghi.github.io/clinica-psicologia/",
-      codigo: "https://github.com/anagreghi/clinica-psicologia",
+      demo: "https://anagreghi.github.io/clinic-site/",
+      codigo: "https://github.com/anagreghi/clinic-site",
       imagem: "../assets/clinica-psicologia.jpg",
     },
     {
