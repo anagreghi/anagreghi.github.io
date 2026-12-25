@@ -251,7 +251,7 @@ const rings=()=>`<svg viewBox="0 0 200 200" aria-hidden="true">${['#d9412b','#f5
 const pic=(p,v)=>p.id==='agulha'?needle():p.id==='marcador'?rings():yarn(C[v||p.v[0]][1]);
 
 let cart=[];try{cart=JSON.parse(localStorage.getItem('novelo-carrinho')||'[]')}catch(e){}
-cart=cart.filter(x=>P.some(p=>p.id===x.id));
+cart=Array.isArray(cart)?cart.filter(x=>x&&Number.isInteger(x.q)&&x.q>0&&x.q<=30&&P.some(p=>p.id===x.id&&(p.v||p.t).includes(x.v))):[];
 let cupom=null,cep='',freteSel='pac';
 const save=()=>{try{localStorage.setItem('novelo-carrinho',JSON.stringify(cart))}catch(e){};$('cartN').textContent=cart.reduce((s,x)=>s+x.q,0)};
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)};

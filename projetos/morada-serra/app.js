@@ -170,7 +170,7 @@
     const [caminho, qs = ''] = h.split('?');
     const partes = caminho.split('/').filter(Boolean);
     if (!partes.length) return { nome: 'busca', qs };
-    if (partes[0] === 'imovel' && partes[1]) return { nome: 'imovel', id: decodeURIComponent(partes[1]) };
+    if (partes[0] === 'imovel' && partes[1]) { let id = partes[1]; try { id = decodeURIComponent(id); } catch (e) { /* endereço cortado: cai em "não disponível" */ } return { nome: 'imovel', id }; }
     if (['favoritos', 'comparar', 'visitas', 'alertas', 'anuncie', 'corretor'].includes(partes[0])) return { nome: partes[0] };
     return { nome: 'busca', qs: '' };
   }

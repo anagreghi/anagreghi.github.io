@@ -94,7 +94,7 @@ footer small{font-size:14px}
   nav .links{display:none}.tk{grid-template-columns:minmax(0,1fr)}
   .sched{grid-template-columns:minmax(0,1fr)}.hrs{display:none}
   .col{height:auto;background:none;display:grid;gap:10px}
-  .show{position:static;min-height:0!important}
+  .show{position:relative;top:auto!important;left:auto;right:auto;min-height:0!important}
   header svg{margin-top:0}
 }
 @media(prefers-reduced-motion:no-preference){.flag{animation:sway 3s ease-in-out infinite alternate;transform-origin:top center;transform-box:fill-box}}
@@ -197,7 +197,7 @@ const S=[
   [2,'m',14,15,'Afinações da viola','Aula aberta'],[2,'m',15.5,17,'Maria do Rosário','Toada'],[2,'m',17.5,19,'Duo Pé de Serra','Pagode de viola'],
   [2,'c',14.5,16.5,'Oficina: fazendo a sua viola de cabaça','Para crianças'],[2,'c',17,18.5,'Cururu de desafio','Repente'],[2,'c',19,20,'Recital de alunos','Escola de viola'],
 ].map((s,i)=>({i:'s'+i,dia:s[0],p:s[1],a:s[2],b:s[3],n:s[4],g:s[5]}));
-let ag=[];try{ag=JSON.parse(localStorage.getItem('ponteio-agenda')||'[]')}catch(e){}
+let ag=[];try{ag=JSON.parse(localStorage.getItem('ponteio-agenda')||'[]')}catch(e){}if(!Array.isArray(ag))ag=[];
 const save=()=>{try{localStorage.setItem('ponteio-agenda',JSON.stringify(ag))}catch(e){}};
 const st={dia:1,on:['t','m','c'],mine:false};
 const hh=x=>`${Math.floor(x)}h${x%1?String(Math.round(x%1*60)).padStart(2,'0'):''}`;
