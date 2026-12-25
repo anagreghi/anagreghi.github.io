@@ -9,6 +9,7 @@ const DADOS = {
   rotulos: { verOnline: "Live demo ↗", codigo: "Code ↗", fotoDe: "Photo of", maisProjetos: "See more projects", queroUm: "I want one like this" },
   nome: "Ana Paula Mourão Greghi",
   cargo: "Full Stack Developer",
+  oferta: "Software engineer · Brazil", // linha ao lado da foto
   chamada: "Websites, online stores and web systems for small businesses",
   resumo:
     "Pick a model close to your business and I adapt it to your brand, your products and the way you work. I am a software engineer with a degree from UTFPR, Brazil, and I work remotely.",

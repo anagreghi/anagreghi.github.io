@@ -9,6 +9,7 @@ const DADOS = {
   rotulos: { verOnline: "Ver online ↗", codigo: "Código ↗", fotoDe: "Foto de", maisProjetos: "Ver mais projetos", queroUm: "Quero um assim" },
   nome: "Ana Paula Mourão Greghi",
   cargo: "Desenvolvedora Full Stack",
+  oferta: "Engenheira de software · Piraju (SP)", // linha ao lado da foto
   chamada: "Sites, lojas virtuais e sistemas web para pequenos negócios",
   resumo:
     "Escolha um modelo parecido com o seu negócio e eu adapto à sua marca, aos seus produtos e ao jeito como você atende. Sou engenheira de software formada pela UTFPR e atendo de Piraju (SP), de forma remota.",
