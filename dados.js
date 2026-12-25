@@ -157,6 +157,17 @@ const DADOS = {
       imagem: "assets/agenda.jpg",
     },
     {
+      titulo: "Bancada · Ordens de serviço e estoque",
+      modelo: "sistema de ordens de serviço e estoque",
+      descricao:
+        "A assistência técnica registra a entrada do aparelho, acompanha o conserto e dá baixa nas peças do estoque. Cada técnico entra com o próprio acesso, também pelo celular. Oficina e dados fictícios.",
+      tecnologias: ["TypeScript", "Next.js", "React", "PostgreSQL", "Playwright"],
+      demo: "https://demo-assistencia.onrender.com/login",
+      codigo: "",
+      aviso: "Entre com admin@demo.local e a senha demo1234. A primeira abertura pode levar cerca de 1 minuto.",
+      imagem: "assets/assistencia.jpg",
+    },
+    {
       titulo: "Carteira digital · API de transferências",
       descricao: "API para guardar saldo, transferir entre usuários e consultar extrato, sem cobrança repetida nem saldo gasto duas vezes.",
       tecnologias: ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "OpenAPI", "GitHub Actions"],

@@ -154,6 +154,17 @@ const DADOS = {
       imagem: "../assets/agenda.jpg",
     },
     {
+      titulo: "Bancada · Service orders and inventory",
+      modelo: "service order and inventory system",
+      descricao:
+        "The repair shop logs each device, follows the repair and deducts parts from stock. Each technician has their own sign-in, on mobile too. Fictional shop and data, in Portuguese.",
+      tecnologias: ["TypeScript", "Next.js", "React", "PostgreSQL", "Playwright"],
+      demo: "https://demo-assistencia.onrender.com/login",
+      codigo: "",
+      aviso: "Sign in with admin@demo.local, password demo1234. The first load may take about a minute.",
+      imagem: "../assets/assistencia.jpg",
+    },
+    {
       titulo: "Digital wallet · Transfers API",
       descricao: "API to hold a balance, transfer between users and read statements, with no repeated charges or double spending.",
       tecnologias: ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "OpenAPI", "GitHub Actions"],
