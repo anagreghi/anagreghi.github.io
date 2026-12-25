@@ -94,7 +94,7 @@ const DADOS = {
       demo: "https://greghiapm.github.io/clinic-site/",
       codigo: "https://github.com/greghiapm/clinic-site",
       links: [
-        { texto: "API docs ↗", url: "https://acolher-api-en.onrender.com/docs" },
+        { texto: "API docs ↗", url: "https://acolher-api-en-7ucm.onrender.com/docs" },
         { texto: "API code ↗", url: "https://github.com/greghiapm/clinic-api" },
       ],
       aviso: "Free hosting: the API may take about a minute to answer on the first visit.",
@@ -156,7 +156,7 @@ const DADOS = {
       titulo: "Digital wallet · Transfers API",
       descricao: "API to hold a balance, transfer between users and read statements, with no repeated charges or double spending.",
       tecnologias: ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "OpenAPI", "GitHub Actions"],
-      demo: "https://api-carteira-1q2a.onrender.com/docs",
+      demo: "https://api-carteira-cqqv.onrender.com/docs",
       codigo: "https://github.com/greghiapm/api-carteira",
       aviso: "Free hosting: the first load may take about a minute.",
       imagem: "../assets/api-carteira.jpg",

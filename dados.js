@@ -97,7 +97,7 @@ const DADOS = {
       demo: "https://greghiapm.github.io/clinica-psicologia/",
       codigo: "https://github.com/greghiapm/clinica-psicologia",
       links: [
-        { texto: "Documentação da API ↗", url: "https://acolher-api-ze21.onrender.com/docs" },
+        { texto: "Documentação da API ↗", url: "https://acolher-api-t0ta.onrender.com/docs" },
         { texto: "Código da API ↗", url: "https://github.com/greghiapm/clinica-api" },
       ],
       aviso: "Hospedagem gratuita: a API pode levar cerca de 1 minuto para responder na primeira visita.",
@@ -159,7 +159,7 @@ const DADOS = {
       titulo: "Carteira digital · API de transferências",
       descricao: "API para guardar saldo, transferir entre usuários e consultar extrato, sem cobrança repetida nem saldo gasto duas vezes.",
       tecnologias: ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "OpenAPI", "GitHub Actions"],
-      demo: "https://api-carteira-1q2a.onrender.com/docs",
+      demo: "https://api-carteira-cqqv.onrender.com/docs",
       codigo: "https://github.com/greghiapm/api-carteira",
       aviso: "Hospedagem gratuita: a primeira abertura pode levar cerca de 1 minuto.",
       imagem: "assets/api-carteira.jpg",
