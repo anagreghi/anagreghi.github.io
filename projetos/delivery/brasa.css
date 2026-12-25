@@ -273,8 +273,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--brasa)}
   .acomp-grade{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .topo-in{gap:6px}
-  .btn-topo{padding:6px 8px;font-size:14px}
+  .topo-in{gap:2px 4px;justify-content:flex-start}
+  .topo-in::after{content:"";order:1;flex-basis:100%}
+  .acoes{display:contents}
+  .btn-icone{margin-left:auto}
+  .btn-topo{order:2;padding:6px 5px;font-size:clamp(12px,3.6vw,14px);white-space:nowrap}
   .barra-cats{position:static}
   .grade-itens{grid-template-columns:1fr}
   .grade2{grid-template-columns:1fr}
@@ -285,4 +288,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--brasa)}
   .quadro{grid-template-columns:repeat(4,minmax(240px,82vw))}
   .gaveta{border-radius:0}
   .btn-sacola span{display:none}
+}
+@media (max-width:360px){
+  .marca{font-size:18px;gap:6px}
+  .marca svg{width:32px;height:32px}
+  .btn-sacola{padding:0 12px}
+  .btn-topo{padding:6px 3px;font-size:11.5px}
 }

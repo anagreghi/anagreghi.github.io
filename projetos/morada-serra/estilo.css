@@ -226,6 +226,12 @@ dialog::backdrop{background:#0b1a1299}
   .dia{min-height:46px;font-size:11px}
   .dia b{font-size:15px}
 }
+@media (max-width:480px){
+  .topo .in{gap:6px}
+  .logo{font-size:clamp(16px,5vw,19px);gap:6px}
+  .logo svg{width:36px;height:30px}
+  .menu-btn{padding:0 12px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* utilitários que substituem style="" (a CSP da página não permite estilo inline) */
 .mt-20{margin-top:20px}.mt-12{margin:12px 0 0}.mt-6{margin:6px 0 0}

@@ -294,6 +294,8 @@ footer .btn.ghost{color:#e8d6c2;border-color:#e8d6c255}
   .tempo li:nth-child(2)::after{display:none}
   .revisao div{grid-template-columns:minmax(0,1fr);gap:2px}
   .logo{font-size:20px}
+  #temaBtn{margin-left:auto}
+  #nav{order:3;width:100%;margin-left:0}
   .grade{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
   .fp-cab{grid-template-columns:48px minmax(0,1fr)}.fp-cab .chk{grid-column:1/-1}
   .filtros-admin .campo.inline{flex-wrap:wrap}.filtros-admin .campo.inline input{width:100%}
