@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
   <rect width="1200" height="750" fill="#1f4d3a"/>
-  <circle cx="960" cy="170" r="90" fill="#f4c26b"/>
+  <circle cx="1070" cy="190" r="80" fill="#f4c26b"/>
   <polygon points="0,560 220,250 380,430 560,180 760,450 930,300 1200,520 1200,750 0,750" fill="#2f6b55"/>
   <polygon points="0,620 180,470 360,560 560,430 760,560 980,470 1200,580 1200,750 0,750" fill="#3d8c69"/>
   <rect y="650" width="1200" height="100" fill="#163a2b"/>
@@ -19,6 +19,6 @@
     <path d="M200 330 a34 34 0 1 1 68 0 c0 30 -34 62 -34 62 s-34 -32 -34 -62z"/>
     <path d="M1010 380 a34 34 0 1 1 68 0 c0 30 -34 62 -34 62 s-34 -32 -34 -62z"/>
   </g>
-  <text x="600" y="130" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="110" fill="#f6eedd">Morada <tspan fill="#f4c26b">Serra</tspan></text>
-  <text x="600" y="200" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="40" fill="#d8e8dd">imóveis na serra</text>
+  <text x="600" y="155" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="100" fill="#f6eedd">Morada <tspan fill="#f4c26b">Serra</tspan></text>
+  <text x="600" y="215" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="40" fill="#d8e8dd">imóveis na serra</text>
 </svg>

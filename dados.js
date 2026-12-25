@@ -50,63 +50,10 @@ const DADOS = {
   projetos: [
     {
       destaque: true,
-      titulo: "Acolher · Clínica com agendamento online",
-      descricao:
-        "Sistema completo de uma clínica de psicologia fictícia. No site, o paciente escolhe serviço, profissional, dia e " +
-        "horário; na API, a reserva é gravada com proteção contra horário duplicado, mesmo com pedidos simultâneos. A equipe " +
-        "tem um painel com acesso por profissional. Feriados nacionais, consentimento LGPD e regras cobertas por testes.",
-      tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "xUnit", "Docker"],
-      demo: "https://greghiapm.github.io/clinica-psicologia/",
-      codigo: "https://github.com/greghiapm/clinica-psicologia",
-      links: [
-        { texto: "Documentação da API ↗", url: "https://acolher-api-ze21.onrender.com/docs" },
-        { texto: "Código da API ↗", url: "https://github.com/greghiapm/clinica-api" },
-      ],
-      aviso: "Hospedagem gratuita: a API pode levar cerca de 1 minuto para responder na primeira visita.",
-      imagem: "assets/clinica-psicologia.jpg",
-    },
-    {
-      destaque: true,
-      titulo: "Carteira digital · API de transferências",
-      descricao:
-        "API para guardar saldo, transferir entre usuários e consultar extrato, com depósitos simulados. O saldo não é gasto " +
-        "duas vezes mesmo com pedidos ao mesmo tempo, um pedido repetido não cobra de novo e cada operação grava débito e " +
-        "crédito que somam zero.",
-      tecnologias: ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "OpenAPI", "GitHub Actions"],
-      demo: "https://api-carteira-1q2a.onrender.com/docs",
-      codigo: "https://github.com/greghiapm/api-carteira",
-      aviso: "Hospedagem gratuita: a primeira abertura pode levar cerca de 1 minuto.",
-      imagem: "assets/api-carteira.jpg",
-    },
-    {
-      destaque: true,
-      titulo: "Papelada · Recibos, propostas e contratos em PDF",
-      descricao:
-        "API que recebe os dados e devolve o PDF pronto, na cor da marca. Confere CPF e CNPJ, inclusive o CNPJ com letras, " +
-        "escreve o valor por extenso e calcula os totais. Quando algo está errado, a resposta lista todos os campos de uma vez.",
-      tecnologias: ["Rust", "Typst", "OpenAPI", "Docker"],
-      demo: "",
-      codigo: "https://github.com/greghiapm/papelada",
-      imagem: "assets/papelada.jpg",
-    },
-    {
-      destaque: true,
-      titulo: "Restinga · Loja virtual em WooCommerce",
-      descricao:
-        "Loja fictícia de moda praia com tema e plugin próprios, sem construtor de páginas: filtro por peça, cor e tamanho, " +
-        "entrega calculada pelo CEP, cupom, frete grátis, CPF validado e desconto no Pix. Os pagamentos são simulados.",
-      tecnologias: ["WordPress", "WooCommerce", "PHP", "JavaScript", "CSS"],
-      demo: "https://playground.wordpress.net/?mode=seamless&blueprint-url=https://raw.githubusercontent.com/greghiapm/loja-restinga/main/blueprint.json",
-      codigo: "https://github.com/greghiapm/loja-restinga",
-      aviso: "A loja é montada no seu navegador: a primeira abertura leva cerca de 1 minuto.",
-      imagem: "assets/restinga.jpg",
-    },
-    {
-      destaque: true,
       titulo: "Grão Norte · E-commerce completo com clube de assinatura",
       descricao:
         "Loja fictícia de cafés especiais de ponta a ponta: cadastro, carrinho com cupom e frete por CEP, checkout com Pix, " +
-        "cartão e boleto simulados, estoque por variação e acompanhamento do pedido. Tem clube de assinatura com área " +
+        "cartão e boleto simulados e acompanhamento do pedido. Tem clube de assinatura com área " +
         "exclusiva e painel de vendas com indicadores, gestão de pedidos e exportação em CSV.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "Hash routing"],
       demo: "projetos/cafe/index.html",
@@ -127,6 +74,37 @@ const DADOS = {
       imagem: "assets/morada-serra.svg",
     },
     {
+      destaque: true,
+      titulo: "Brasa & Massa · Cardápio digital e delivery",
+      descricao:
+        "Cardápio online de uma pizzaria fictícia: aberto ou fechado pelo horário de cada dia, agendamento quando " +
+        "está fechado, pizza meio a meio, adicionais com limite, pedido mínimo, cupons, taxa e tempo por bairro ou " +
+        "retirada, troco, pedido enviado ao WhatsApp já formatado, acompanhamento em tempo real e painel da cozinha " +
+        "com quadro de pedidos, item esgotado, pausa da loja e resumo do dia.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Storage events", "SVG"],
+      demo: "projetos/delivery/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/delivery",
+      imagem: "assets/delivery.svg",
+    },
+    {
+      destaque: true,
+      titulo: "Acolher · Clínica com agendamento online",
+      descricao:
+        "Sistema completo de uma clínica de psicologia fictícia. No site, o paciente escolhe serviço, profissional, dia e " +
+        "horário; na API, a reserva é gravada com proteção contra horário duplicado, mesmo com pedidos simultâneos. A equipe " +
+        "tem um painel com acesso por profissional. Feriados nacionais, consentimento LGPD e regras cobertas por testes.",
+      tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "xUnit", "Docker"],
+      demo: "https://greghiapm.github.io/clinica-psicologia/",
+      codigo: "https://github.com/greghiapm/clinica-psicologia",
+      links: [
+        { texto: "Documentação da API ↗", url: "https://acolher-api-ze21.onrender.com/docs" },
+        { texto: "Código da API ↗", url: "https://github.com/greghiapm/clinica-api" },
+      ],
+      aviso: "Hospedagem gratuita: a API pode levar cerca de 1 minuto para responder na primeira visita.",
+      imagem: "assets/clinica-psicologia.jpg",
+    },
+    {
+      destaque: true,
       titulo: "Trilha Aquarela · Landing page de curso e área de membros",
       descricao:
         "Página de vendas de um curso online fictício, com vídeo de apresentação, conteúdo em acordeão com carga " +
@@ -139,16 +117,47 @@ const DADOS = {
       imagem: "assets/curso.svg",
     },
     {
-      titulo: "Brasa & Massa · Cardápio digital e delivery",
+      destaque: true,
+      titulo: "Telhado Claro · Landing page de energia solar",
       descricao:
-        "Cardápio online de uma pizzaria fictícia: aberto ou fechado pelo horário de cada dia, agendamento quando " +
-        "está fechado, pizza meio a meio, adicionais com limite, pedido mínimo, cupons, taxa e tempo por bairro ou " +
-        "retirada, troco, pedido enviado ao WhatsApp já formatado, acompanhamento em tempo real e painel da cozinha " +
-        "com quadro de pedidos, item esgotado, pausa da loja e resumo do dia.",
-      tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Storage events", "SVG"],
-      demo: "projetos/delivery/index.html",
-      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/delivery",
-      imagem: "assets/delivery.svg",
+        "Landing page de captação de uma empresa fictícia: simulador que transforma a conta de luz em placas desenhadas no telhado, economia e prazo de retorno, e formulário em etapas com máscaras, validação, consentimento LGPD e origem da campanha.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
+      demo: "projetos/energia-solar/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",
+      imagem: "assets/energia-solar.jpg",
+    },
+    {
+      titulo: "Carteira digital · API de transferências",
+      descricao:
+        "API para guardar saldo, transferir entre usuários e consultar extrato, com depósitos simulados. O saldo não é gasto " +
+        "duas vezes mesmo com pedidos ao mesmo tempo, um pedido repetido não cobra de novo e cada operação grava débito e " +
+        "crédito que somam zero.",
+      tecnologias: ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "OpenAPI", "GitHub Actions"],
+      demo: "https://api-carteira-1q2a.onrender.com/docs",
+      codigo: "https://github.com/greghiapm/api-carteira",
+      aviso: "Hospedagem gratuita: a primeira abertura pode levar cerca de 1 minuto.",
+      imagem: "assets/api-carteira.jpg",
+    },
+    {
+      titulo: "Papelada · Recibos, propostas e contratos em PDF",
+      descricao:
+        "API que recebe os dados e devolve o PDF pronto, na cor da marca. Confere CPF e CNPJ, inclusive o CNPJ com letras, " +
+        "escreve o valor por extenso e calcula os totais. Quando algo está errado, a resposta lista todos os campos de uma vez.",
+      tecnologias: ["Rust", "Typst", "OpenAPI", "Docker"],
+      demo: "",
+      codigo: "https://github.com/greghiapm/papelada",
+      imagem: "assets/papelada.jpg",
+    },
+    {
+      titulo: "Restinga · Loja virtual em WooCommerce",
+      descricao:
+        "Loja fictícia de moda praia com tema e plugin próprios, sem construtor de páginas: filtro por peça, cor e tamanho, " +
+        "entrega calculada pelo CEP, cupom, frete grátis, CPF validado e desconto no Pix. Os pagamentos são simulados.",
+      tecnologias: ["WordPress", "WooCommerce", "PHP", "JavaScript", "CSS"],
+      demo: "https://playground.wordpress.net/?mode=seamless&blueprint-url=https://raw.githubusercontent.com/greghiapm/loja-restinga/main/blueprint.json",
+      codigo: "https://github.com/greghiapm/loja-restinga",
+      aviso: "A loja é montada no seu navegador: a primeira abertura leva cerca de 1 minuto.",
+      imagem: "assets/restinga.jpg",
     },
     {
       titulo: "Tribuna · Busca de palestrantes em Wix",
@@ -179,15 +188,6 @@ const DADOS = {
       demo: "projetos/painel/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/painel",
       imagem: "assets/painel.jpg",
-    },
-    {
-      titulo: "Telhado Claro · Landing page de energia solar",
-      descricao:
-        "Landing page de captação de uma empresa fictícia: simulador que transforma a conta de luz em placas desenhadas no telhado, economia e prazo de retorno, e formulário em etapas com máscaras, validação, consentimento LGPD e origem da campanha.",
-      tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
-      demo: "projetos/energia-solar/index.html",
-      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",
-      imagem: "assets/energia-solar.jpg",
     },
     {
       titulo: "Folha Alta · Quiz de plantas",
