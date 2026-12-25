@@ -157,10 +157,7 @@ const DADOS = {
     },
     {
       titulo: "Carteira digital · API de transferências",
-      descricao:
-        "API para guardar saldo, transferir entre usuários e consultar extrato, com depósitos simulados. O saldo não é gasto " +
-        "duas vezes mesmo com pedidos ao mesmo tempo, um pedido repetido não cobra de novo e cada operação grava débito e " +
-        "crédito que somam zero.",
+      descricao: "API para guardar saldo, transferir entre usuários e consultar extrato, sem cobrança repetida nem saldo gasto duas vezes.",
       tecnologias: ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "OpenAPI", "GitHub Actions"],
       demo: "https://api-carteira-1q2a.onrender.com/docs",
       codigo: "https://github.com/greghiapm/api-carteira",
@@ -169,9 +166,7 @@ const DADOS = {
     },
     {
       titulo: "Papelada · Recibos, propostas e contratos em PDF",
-      descricao:
-        "API que recebe os dados e devolve o PDF pronto, na cor da marca. Confere CPF e CNPJ, inclusive o CNPJ com letras, " +
-        "escreve o valor por extenso e calcula os totais. Quando algo está errado, a resposta lista todos os campos de uma vez.",
+      descricao: "API que recebe os dados, confere CPF e CNPJ, calcula os totais e devolve o PDF pronto na cor da marca.",
       tecnologias: ["Rust", "Typst", "OpenAPI", "Docker"],
       demo: "",
       codigo: "https://github.com/greghiapm/papelada",
@@ -210,8 +205,7 @@ const DADOS = {
     },
     {
       titulo: "Balancete · Painel financeiro",
-      descricao:
-        "Painel para pequenos negócios com dados fictícios: resultado comparado ao período anterior, entradas e saídas por mês, despesas por categoria, contas a receber, importação e exportação de CSV e tema claro e escuro. Os gráficos funcionam pelo teclado.",
+      descricao: "Painel para pequenos negócios, com dados fictícios: entradas, saídas, despesas por categoria e contas a receber.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "CSV"],
       demo: "projetos/painel/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/painel",
@@ -319,9 +313,7 @@ const DADOS = {
     },
     {
       titulo: "OWASP Top 10 em C#",
-      descricao:
-        "Guia de segurança em aplicações web: para cada item do OWASP Top 10, um exemplo de código " +
-        "vulnerável em C#, a versão corrigida e a explicação do risco, de controle de acesso e injeção a SSRF.",
+      descricao: "Guia de segurança web: para cada item do OWASP Top 10, o código vulnerável em C#, a correção e o risco.",
       tecnologias: ["C#", "ASP.NET", "Segurança", "OWASP"],
       demo: "",
       codigo: "https://github.com/greghiapm/OWASP2023",
@@ -329,9 +321,7 @@ const DADOS = {
     },
     {
       titulo: "Este portfólio",
-      descricao:
-        "Site pessoal estático e responsivo, em português e inglês, com tema claro/escuro e conteúdo " +
-        "separado do código (um arquivo de dados por idioma). Feito sem frameworks.",
+      descricao: "Site pessoal responsivo, em português e inglês, com tema claro e escuro, feito sem frameworks.",
       tecnologias: ["HTML", "CSS", "JavaScript"],
       demo: "https://greghiapm.github.io",
       codigo: "https://github.com/greghiapm/greghiapm.github.io",

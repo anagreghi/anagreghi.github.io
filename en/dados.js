@@ -154,10 +154,7 @@ const DADOS = {
     },
     {
       titulo: "Digital wallet · Transfers API",
-      descricao:
-        "API to hold a balance, transfer between users and read statements, with simulated deposits. Money is never spent " +
-        "twice even with simultaneous requests, a repeated request is not charged again, and every operation records a debit " +
-        "and a credit that add up to zero.",
+      descricao: "API to hold a balance, transfer between users and read statements, with no repeated charges or double spending.",
       tecnologias: ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "OpenAPI", "GitHub Actions"],
       demo: "https://api-carteira-1q2a.onrender.com/docs",
       codigo: "https://github.com/greghiapm/api-carteira",
@@ -166,9 +163,7 @@ const DADOS = {
     },
     {
       titulo: "Papelada · Receipts, proposals and contracts in PDF",
-      descricao:
-        "API that takes the data and returns a finished PDF in the brand's color. It validates Brazilian tax IDs, writes " +
-        "amounts in words and calculates totals. When something is wrong, the response lists every field at once.",
+      descricao: "API that takes the data, validates Brazilian tax IDs, calculates totals and returns a finished PDF in the brand's color.",
       tecnologias: ["Rust", "Typst", "OpenAPI", "Docker"],
       demo: "",
       codigo: "https://github.com/greghiapm/papelada",
@@ -207,10 +202,7 @@ const DADOS = {
     },
     {
       titulo: "Balancete · Financial dashboard",
-      descricao:
-        "Dashboard for small businesses with fictional data: results compared with the previous period, monthly income " +
-        "and expenses, expenses by category, receivables, CSV import and export and light and dark themes. The charts " +
-        "work with the keyboard.",
+      descricao: "Dashboard for small businesses, with fictional data: income, expenses by category and receivables.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "CSV"],
       demo: "../projetos/painel/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/painel",
@@ -318,9 +310,7 @@ const DADOS = {
     },
     {
       titulo: "OWASP Top 10 in C#",
-      descricao:
-        "Web application security guide: for each OWASP Top 10 item, an example of vulnerable C# code, the fixed " +
-        "version and an explanation of the risk, from access control and injection to SSRF.",
+      descricao: "Web security guide: for each OWASP Top 10 item, vulnerable C# code, the fix and the risk explained.",
       tecnologias: ["C#", "ASP.NET", "Security", "OWASP"],
       demo: "",
       codigo: "https://github.com/greghiapm/OWASP2023",
@@ -328,9 +318,7 @@ const DADOS = {
     },
     {
       titulo: "This portfolio",
-      descricao:
-        "Static, responsive personal website in Portuguese and English, with light/dark themes and content kept " +
-        "separate from code (everything comes from one data file per language). Built without frameworks.",
+      descricao: "Responsive personal website in Portuguese and English, with light and dark themes, built without frameworks.",
       tecnologias: ["HTML", "CSS", "JavaScript"],
       demo: "https://greghiapm.github.io/en/",
       codigo: "https://github.com/greghiapm/greghiapm.github.io",
