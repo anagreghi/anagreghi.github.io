@@ -32,15 +32,9 @@ const DADOS = {
   curriculo: "",
 
   sobre: [
-    "I am a full stack developer with a Bachelor's degree in Software Engineering from UTFPR (2023). " +
-      "I enjoy working on both ends of a system: designing well-structured APIs and building " +
-      "responsive interfaces that are clear and easy to use.",
-    "As a full stack developer, I designed and implemented APIs connecting front end and back end, and " +
-      "built interfaces with C#, HTML, CSS and JavaScript. I also have experience with mobile development, " +
-      "agile methodologies and software testing, on both Windows and Linux.",
-    "For my final-year project, I built a web application for UTFPR in PHP with Laravel, exploring Virtual " +
-      "Reality and Artificial Intelligence. During my degree, I was part of the leadership of student " +
-      "associations, which strengthened my organization and teamwork skills.",
+    "I build websites, online stores and web systems for people who run their own business and want a good website without the technical jargon.",
+    "You tell me how your business works today. I send a written proposal with what is included, the timeline and the price. Then you follow the progress on a test link and ask for changes, and the site only goes live once you approve it.",
+    "You talk directly to me from start to finish. I have a degree in Software Engineering from UTFPR, Brazil (2023), and I take care of both what your customers see and what runs behind it, such as orders, bookings and dashboards.",
   ],
 
   habilidades: {

@@ -34,15 +34,9 @@ const DADOS = {
   curriculo: "", // opcional: "assets/curriculo.pdf"
 
   sobre: [
-    "Sou desenvolvedora full stack, formada em Engenharia de Software pela UTFPR (2023). " +
-      "Gosto de trabalhar nas duas pontas do sistema: desenhar APIs bem estruturadas e " +
-      "construir interfaces responsivas, claras e fáceis de usar.",
-    "Como desenvolvedora full stack, projetei e implementei APIs de integração entre front-end e " +
-      "back-end e desenvolvi interfaces com C#, HTML, CSS e JavaScript. Também tenho experiência com " +
-      "desenvolvimento mobile, metodologias ágeis e testes de software, em ambientes Windows e Linux.",
-    "No TCC, desenvolvi uma aplicação web para a UTFPR em PHP com Laravel, explorando Realidade " +
-      "Virtual e Inteligência Artificial. Na graduação, participei da liderança de diretórios " +
-      "estudantis, o que fortaleceu minha organização e comunicação em equipe.",
+    "Eu faço sites, lojas virtuais e sistemas para quem cuida do próprio negócio e não quer depender de termos técnicos para ter um bom site.",
+    "Você me conta pelo WhatsApp como atende hoje. Eu mando uma proposta por escrito, com o que está incluído, o prazo e o valor. Depois, você acompanha tudo em um link de teste, pede os ajustes, e o site só vai ao ar com a sua aprovação.",
+    "Você fala direto comigo do começo ao fim. Sou formada em Engenharia de Software pela UTFPR (2023) e cuido tanto da parte que o seu cliente vê quanto da que funciona por trás, como pedidos, agendamentos e painéis.",
   ],
 
   habilidades: {
