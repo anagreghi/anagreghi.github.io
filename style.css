@@ -179,3 +179,33 @@ img { max-width: 100%; display: block; }
 
 /* troca de idioma */
 .links a.idioma { border: 1px solid currentColor; border-radius: 6px; padding: 0.1rem 0.5rem; font-size: 0.85rem; font-weight: 600; }
+
+/* ---------- links e páginas por tipo de cliente ---------- */
+.por-negocio, .sv-outros { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; color: var(--suave); }
+.por-negocio { margin: -0.8rem 0 2rem; }
+.por-negocio a, .sv-outros a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.logo-nome { font-weight: 700; color: var(--texto); }
+.volta { font-weight: 500; }
+.pagina-servico :focus-visible { outline: 3px solid var(--destaque-2); outline-offset: 3px; }
+.sv-topo { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: center; padding-block: 4rem 3rem; }
+.sv-topo h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.15; margin-bottom: 1.1rem; text-wrap: balance; }
+.sv-topo figure img { width: 100%; height: auto; border-radius: var(--raio); border: 1px solid var(--borda); box-shadow: var(--sombra); }
+.sv-topo figcaption, .sv-nota { color: var(--suave); font-size: 0.9rem; margin-top: 0.8rem; }
+.pagina-servico .secao { padding-block: 3rem; }
+.sv-itens { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 3rem; }
+.sv-itens dt { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.3rem; }
+.sv-itens dd { color: var(--suave); max-width: 48ch; }
+.sv-duas { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; }
+.sv-passos, .sv-lista { padding-left: 1.3rem; display: grid; gap: 0.8rem; color: var(--suave); }
+.sv-passos li::marker { color: var(--destaque); font-weight: 700; }
+.sv-lista li::marker { color: var(--destaque); }
+.sv-perguntas { max-width: 760px; }
+.sv-perguntas details { border-bottom: 1px solid var(--borda); }
+.sv-perguntas summary { cursor: pointer; font-weight: 600; padding: 1rem 0; }
+.sv-perguntas p { color: var(--suave); padding-bottom: 1.2rem; }
+.sv-outros { justify-content: center; margin-top: 2.5rem; font-size: 1rem !important; }
+@media (max-width: 800px) {
+  .sv-topo, .sv-duas { grid-template-columns: 1fr; gap: 2rem; }
+  .sv-topo { padding-block: 2rem 1rem; }
+  .sv-itens { grid-template-columns: 1fr; gap: 1.5rem; }
+}

@@ -1,0 +1,90 @@
+// =====================================================================
+//  Páginas por tipo de cliente (uma por item). Depois de editar, rode
+//  "node gerar.mjs": ele cria <pasta>/index.html e atualiza o sitemap.xml.
+//  Para criar outra página, copie um bloco e troque os textos.
+// =====================================================================
+
+const SERVICOS = [
+  {
+    pasta: "site-para-pousada",
+    menu: "Pousada",
+    titulo: "Site para pousada com pedido de reserva | Ana Paula Greghi",
+    descricao: "Site para pousada em que o hóspede vê as datas livres, calcula a diária e manda o pedido de reserva pelo WhatsApp. Veja o modelo funcionando.",
+    chamada: "Site para pousada que responde “tem vaga e quanto fica?”",
+    resumo: "O hóspede escolhe as datas, vê o valor total e manda o pedido de reserva já escrito no WhatsApp. Você só confirma.",
+    mensagem: "Olá, Ana Paula! Vi a página de site para pousada e quero um orçamento.",
+    demo: "projetos/pousada/",
+    nomeDemo: "Pousada Remanso",
+    imagem: "assets/servicos/pousada.jpg",
+    alt: "Calendário de datas e resumo da estadia com o valor total, no modelo Pousada Remanso",
+    previa: "assets/previas/pousada.jpg",
+    tituloItens: "O que o hóspede resolve sozinho",
+    itens: [
+      ["Ver se tem vaga", "O calendário mostra as datas livres, e cada quarto avisa quando já está ocupado."],
+      ["Saber quanto vai pagar", "A conta já inclui fim de semana, alta temporada e hóspede extra, com as regras da sua pousada."],
+      ["Pedir a reserva", "Entrada, saída, quarto, hóspedes e valor chegam prontos em uma mensagem de WhatsApp."],
+      ["Conhecer o lugar", "Quartos, regras da casa e como chegar ficam na mesma página, com as suas fotos."],
+    ],
+    preciso: ["Fotos dos quartos e da área comum", "Preço de cada quarto e as datas de alta temporada", "Regras da casa: horários, animais, crianças, cancelamento", "O número de WhatsApp que recebe as reservas"],
+    perguntas: [
+      ["Como as datas ocupadas são atualizadas?", "No modelo, as datas são de exemplo. No seu site, você marca as datas em um painel. Se preferir algo mais simples, o hóspede só pede a data e você confirma na conversa."],
+      ["O hóspede paga pelo site?", "Neste modelo, não: ele pede a reserva e você combina o sinal na conversa. O pagamento pelo site pode ser incluído e entra no orçamento à parte."],
+      ["Já anuncio em sites de reserva. Ainda preciso de um?", "O site é um canal seu, para quem já conhece a pousada, veio por indicação ou achou você nas redes. Os dois podem funcionar juntos, mas as datas precisam ser mantidas em dia nos dois lugares."],
+    ],
+  },
+  {
+    pasta: "site-para-advogado",
+    menu: "Advogado",
+    titulo: "Site para advogado com agendamento | Ana Paula Greghi",
+    descricao: "Site para escritório de advocacia com lista de documentos por tipo de caso e agendamento da primeira conversa. Veja o modelo funcionando.",
+    chamada: "Site para advogado que prepara o cliente para a primeira conversa",
+    resumo: "O visitante diz o que aconteceu, recebe a lista de documentos do caso e escolhe dia e horário com quem cuida daquela área.",
+    mensagem: "Olá, Ana Paula! Vi a página de site para advogado e quero um orçamento.",
+    demo: "projetos/advocacia/",
+    nomeDemo: "Queiroga & Amarante",
+    imagem: "assets/servicos/advocacia.jpg",
+    altura: 560,
+    alt: "Lista de documentos para levar à primeira conversa, no modelo Queiroga & Amarante",
+    previa: "assets/previas/advocacia.jpg",
+    tituloItens: "O que o cliente encontra",
+    itens: [
+      ["Por onde começar", "Em três passos, ele diz a situação e descobre qual área cuida do caso."],
+      ["O que levar", "A lista de documentos muda conforme o caso e pode ser copiada para o celular."],
+      ["Quando conversar", "Ele escolhe assunto, dia, horário e se prefere no escritório ou por vídeo."],
+      ["Quem vai atender", "Cada pessoa da equipe aparece com a área em que atua e o número da OAB."],
+    ],
+    preciso: ["Áreas em que o escritório atua", "Documentos que você pede em cada tipo de caso", "Nome, OAB e foto de quem atende", "Dias e horários disponíveis para a primeira conversa"],
+    perguntas: [
+      ["O site segue as regras de publicidade da OAB?", "Os textos são escritos para informar, sem promessa de resultado. Quem conhece as regras e responde pelo conteúdo é o escritório, então nada vai ao ar sem a sua aprovação."],
+      ["Para onde vão os dados de quem agenda?", "No modelo, nada é enviado. No seu site, definimos juntos: o pedido pode ir direto para o WhatsApp, sem guardar dados, ou ficar em uma agenda com acesso só da equipe."],
+      ["Dois clientes podem marcar o mesmo horário?", "Com o pedido pelo WhatsApp, você confirma cada um. Com a agenda própria, o horário marcado sai da lista para os outros."],
+    ],
+  },
+  {
+    pasta: "agenda-para-bar",
+    menu: "Bar e restaurante",
+    titulo: "Site com agenda da semana para bar | Ana Paula Greghi",
+    descricao: "Página com a programação da semana do seu bar, que você muda pelo celular e que gera o texto pronto para o WhatsApp. Veja o modelo funcionando.",
+    chamada: "A agenda do seu bar em um link que está sempre em dia",
+    resumo: "Quem abre vê o que tem hoje. Você muda a programação pelo celular e já sai com o texto da semana pronto para o WhatsApp.",
+    mensagem: "Olá, Ana Paula! Vi a página de agenda para bar e quero um orçamento.",
+    demo: "projetos/agenda/",
+    nomeDemo: "Jatobá Bar e Quintal",
+    imagem: "assets/servicos/agenda.jpg",
+    alt: "Programação da semana aberta para edição, no modelo Jatobá Bar e Quintal",
+    previa: "assets/previas/agenda.jpg",
+    tituloItens: "O que muda na sua semana",
+    itens: [
+      ["O evento de hoje na frente", "O título da página troca sozinho todo dia, com horário e couvert."],
+      ["Mudança em poucos toques", "Inclua, edite ou tire um evento pelo celular, sem chamar ninguém."],
+      ["Semana repetida sem retrabalho", "Copie a programação da semana anterior e ajuste só o que mudou."],
+      ["Texto pronto para divulgar", "A página monta a mensagem da semana para você colar nos grupos e nas redes."],
+    ],
+    preciso: ["Nome, endereço e horário de funcionamento", "A programação de uma semana normal", "Logotipo e cores, se já tiver", "O número de WhatsApp para reservas"],
+    perguntas: [
+      ["Quem pode mudar a programação?", "No modelo, qualquer pessoa pode testar a edição, e a mudança fica só no aparelho dela. No seu site, só entra quem tem login, e a mudança aparece para todo mundo."],
+      ["Já posto tudo no Instagram. Para que o site?", "No Instagram, o post de hoje se perde no meio dos outros. O link da agenda mostra sempre a semana atual e pode ficar na sua bio."],
+      ["Dá para colocar o cardápio também?", "Dá. Existe um modelo de cardápio digital com pedido pelo WhatsApp, e os dois podem ficar no mesmo site."],
+    ],
+  },
+];

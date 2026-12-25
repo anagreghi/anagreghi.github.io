@@ -1,10 +1,13 @@
 // Grava o conteúdo de cada idioma (dados.js e en/dados.js) no index.html e no en/index.html, e atualiza o sitemap.xml.
+// Também cria as páginas por tipo de cliente (servicos.js), uma pasta para cada.
 // Uso: node gerar.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 // Cada idioma tem o seu arquivo de dados e a sua página.
 // Partes que a página pode não ter (por exemplo, a seção de experiência foi tirada).
-const OPCIONAIS = ["listaExperiencia"];
+const OPCIONAIS = ["listaExperiencia", "servicos"];
+const SERVICOS = new Function(readFileSync("servicos.js", "utf8") + "\nreturn SERVICOS;")();
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const RAIZ = "https://greghiapm.github.io/";
 const IDIOMAS = [
   { idioma: "pt-BR", dados: "dados.js", html: "index.html", pasta: "" },
@@ -17,7 +20,6 @@ function gerar(arqDados, arqHtml) {
   const r = Object.assign({ verOnline: "Ver online ↗", codigo: "Código ↗", fotoDe: "Foto de" }, d.rotulos);
   const alternativas = IDIOMAS.map((i) => `<link rel="alternate" hreflang="${i.idioma}" href="${RAIZ}${i.pasta}">`).join("\n  ") +
     `\n  <link rel="alternate" hreflang="x-default" href="${RAIZ}">`;
-  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const pendente = (v) => !v || String(v).startsWith("TODO");
   const iniciais = d.nome.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
   const tags = (l) => `<ul class="tags">${l.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
@@ -79,6 +81,7 @@ function gerar(arqDados, arqHtml) {
     sobreTexto: d.sobre.map((t) => `<p>${esc(t)}</p>`).join("\n"),
     habilidades: Object.entries(d.habilidades).map(([g, l]) => `<div><h3>${esc(g)}</h3>${tags(l)}</div>`).join("\n"),
     listaProjetos: d.projetos.filter((p) => p.destaque).map(cartao).join("\n"),
+    servicos: SERVICOS.map((s) => `<a href="${s.pasta}/">${esc(s.menu)}</a>`).join(""),
     maisProjetos: `${esc(r.maisProjetos)} (${outros.length})`,
     listaOutros: outros.map(cartao).join("\n"),
     listaExperiencia: d.experiencia.map((x) => `<li class="revelar"><span class="periodo">${esc(x.periodo)}</span><h3>${esc(x.cargo)}${x.empresa ? ` <span class="empresa">· ${esc(x.empresa)}</span>` : ""}</h3><p>${esc(x.descricao)}</p></li>`).join("\n"),
@@ -104,9 +107,113 @@ function gerar(arqDados, arqHtml) {
   return d;
 }
 
+// Página por tipo de cliente: mesmo visual do portfólio, sem depender do script.js.
+function gerarServico(s, d) {
+  const url = `${RAIZ}${s.pasta}/`;
+  const zap = esc(`https://wa.me/55${d.contato.telefone.replace(/\D/g, "")}?text=${encodeURIComponent(s.mensagem)}`);
+  const externo = 'target="_blank" rel="noopener"';
+  const ld = {
+    "@context": "https://schema.org", "@type": "Service", name: s.chamada, description: s.descricao, url,
+    areaServed: { "@type": "Country", name: "Brasil" },
+    provider: { "@type": "Person", "@id": `${RAIZ}#pessoa`, name: d.nome, url: RAIZ },
+  };
+  mkdirSync(s.pasta, { recursive: true });
+  writeFileSync(`${s.pasta}/index.html`, `<!DOCTYPE html>
+<!-- Gerado por gerar.mjs a partir de servicos.js. Não edite aqui. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${esc(s.titulo)}</title>
+  <meta name="description" content="${esc(s.descricao)}">
+  <link rel="canonical" href="${url}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="${url}">
+  <meta property="og:title" content="${esc(s.titulo)}">
+  <meta property="og:description" content="${esc(s.descricao)}">
+  <meta property="og:image" content="${RAIZ}${s.previa}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("tema"); } catch (e) {}
+      document.documentElement.dataset.tema = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro");
+    })();
+  </script>
+</head>
+<body class="pagina-servico">
+  <header class="topo">
+    <nav class="container nav" aria-label="Principal">
+      <a href="../" class="logo-nome">Ana Paula Greghi</a>
+      <a href="../#projetos" class="volta">Todos os modelos</a>
+    </nav>
+  </header>
+  <main>
+    <section class="container sv-topo">
+      <div>
+        <h1>${esc(s.chamada)}</h1>
+        <p class="resumo">${esc(s.resumo)}</p>
+        <div class="acoes">
+          <a class="btn" href="${zap}" ${externo}>Pedir orçamento no WhatsApp</a>
+          <a class="btn btn-sec" href="../${s.demo}" ${externo}>Testar o modelo</a>
+        </div>
+      </div>
+      <figure>
+        <a href="../${s.demo}" ${externo}><img src="../${s.imagem}" alt="${esc(s.alt)}" width="1200" height="${s.altura || 800}"></a>
+        <figcaption>${esc(s.nomeDemo)} é um negócio fictício, criado para você testar.</figcaption>
+      </figure>
+    </section>
+
+    <section class="container secao">
+      <h2 class="titulo">${esc(s.tituloItens)}</h2>
+      <dl class="sv-itens">${s.itens.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+    </section>
+
+    <section class="container secao sv-duas">
+      <div>
+        <h2 class="titulo">Como funciona</h2>
+        <ol class="sv-passos">
+          <li>Você me conta pelo WhatsApp como o seu negócio atende hoje.</li>
+          <li>Eu mando a proposta por escrito, com o que está incluído, o prazo e o valor.</li>
+          <li>Você acompanha o site em um link de teste e pede os ajustes.</li>
+          <li>Com a sua aprovação, o site vai ao ar.</li>
+        </ol>
+      </div>
+      <div>
+        <h2 class="titulo">O que eu preciso de você</h2>
+        <ul class="sv-lista">${s.preciso.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <p class="sv-nota">Não tem tudo? Começamos com o que houver.</p>
+      </div>
+    </section>
+
+    <section class="container secao">
+      <h2 class="titulo">Dúvidas comuns</h2>
+      <div class="sv-perguntas">${s.perguntas.map(([a, b]) => `<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`).join("")}</div>
+    </section>
+
+    <section class="container secao contato">
+      <h2 class="titulo">Quer um assim para o seu negócio?</h2>
+      <p>${esc(d.nome)}, engenheira de software formada pela UTFPR. Atendimento remoto, a partir de Piraju (SP).</p>
+      <div class="acoes centro"><a class="btn" href="${zap}" ${externo}>Pedir orçamento no WhatsApp</a></div>
+      <p class="sv-outros">Veja também: ${SERVICOS.filter((o) => o !== s).map((o) => `<a href="../${o.pasta}/">${esc(o.menu)}</a>`).join("")}<a href="../#projetos">Outros modelos</a></p>
+    </section>
+  </main>
+  <footer class="rodape"><p>© ${new Date().getFullYear()} ${esc(d.nome)}</p></footer>
+</body>
+</html>
+`);
+}
+
 const gerados = IDIOMAS.map((i) => gerar(i.dados, i.html));
+SERVICOS.forEach((s) => gerarServico(s, gerados[0]));
 const hoje = new Date().toISOString().slice(0, 10);
-const paginas = IDIOMAS.map((i) => i.pasta); // ao criar uma página nova, inclua a pasta aqui, por exemplo "servicos/"
+const paginas = [...IDIOMAS.map((i) => i.pasta), ...SERVICOS.map((s) => `${s.pasta}/`)];
 writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paginas.map((p) => `  <url><loc>${RAIZ}${p}</loc><lastmod>${hoje}</lastmod></url>`).join("\n")}

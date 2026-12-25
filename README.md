@@ -11,6 +11,7 @@ Itens com `TODO` ainda precisam ser preenchidos. Links vazios não aparecem na p
 Depois de editar, rode `node gerar.mjs`. Ele grava o conteúdo dentro do `index.html`, para o Google e as IAs lerem sem
 executar JavaScript, e atualiza o `sitemap.xml`. O `index.html` é gerado: não edite os trechos entre `<!-- gerado -->`.
 Imagens (foto, prints dos projetos, currículo em PDF) vão na pasta `assets/`.
+As páginas por tipo de cliente (`site-para-pousada/`, `site-para-advogado/`, `agenda-para-bar/`) saem do **`servicos.js`**.
 Os sites de demonstração ficam em `projetos/<nome>/index.html`; o card de cada um aponta para lá em `demo`.
 
 ## Ver no computador
