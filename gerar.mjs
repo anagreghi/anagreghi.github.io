@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 // Cada idioma tem o seu arquivo de dados e a sua página.
 // Partes que a página pode não ter (por exemplo, a seção de experiência foi tirada).
 const OPCIONAIS = ["listaExperiencia"];
-const RAIZ = "https://anagreghi.github.io/";
+const RAIZ = "https://greghiapm.github.io/";
 const IDIOMAS = [
   { idioma: "pt-BR", dados: "dados.js", html: "index.html", pasta: "" },
   { idioma: "en", dados: "en/dados.js", html: "en/index.html", pasta: "en/" },
@@ -46,6 +46,13 @@ function gerar(arqDados, arqHtml) {
 
   const fone = (d.contato.telefone || "").replace(/\D/g, "");
   const c = d.contato;
+  const cartao = (p) => {
+    const link = (texto, url) => !pendente(url) && `<a href="${esc(url)}" ${externo}>${esc(texto)}</a>`;
+    const links = [link(r.verOnline, p.demo), link(r.codigo, p.codigo), ...(p.links || []).map((l) => link(l.texto, l.url))].filter(Boolean).join("");
+    const img = p.imagem ? `<img class="card-img" src="${esc(p.imagem)}" alt="${esc(p.titulo)}" loading="lazy">` : `<div class="card-img">&lt;/&gt;</div>`;
+    return `<article class="card revelar">${img}<div class="card-corpo"><h3>${esc(p.titulo)}</h3><p>${esc(p.descricao)}</p>${tags(p.tecnologias)}${links && `<div class="card-links">${links}</div>`}${p.aviso ? `<small class="card-aviso">${esc(p.aviso)}</small>` : ""}</div></article>`;
+  };
+  const outros = d.projetos.filter((p) => !p.destaque);
   const partes = {
     head: `
   <title>${esc(b.titulo)}</title>
@@ -68,14 +75,9 @@ function gerar(arqDados, arqHtml) {
     avatar: d.foto ? `<img src="${esc(d.foto)}" alt="${esc(r.fotoDe)} ${esc(d.nome)}">` : iniciais,
     sobreTexto: d.sobre.map((t) => `<p>${esc(t)}</p>`).join("\n"),
     habilidades: Object.entries(d.habilidades).map(([g, l]) => `<div><h3>${esc(g)}</h3>${tags(l)}</div>`).join("\n"),
-    listaProjetos: d.projetos.map((p) => {
-      const links = [
-        !pendente(p.demo) && `<a href="${esc(p.demo)}" ${externo}>${esc(r.verOnline)}</a>`,
-        !pendente(p.codigo) && `<a href="${esc(p.codigo)}" ${externo}>${esc(r.codigo)}</a>`,
-      ].filter(Boolean).join("");
-      const img = p.imagem ? `<img class="card-img" src="${esc(p.imagem)}" alt="${esc(p.titulo)}" loading="lazy">` : `<div class="card-img">&lt;/&gt;</div>`;
-      return `<article class="card revelar">${img}<div class="card-corpo"><h3>${esc(p.titulo)}</h3><p>${esc(p.descricao)}</p>${tags(p.tecnologias)}${links && `<div class="card-links">${links}</div>`}</div></article>`;
-    }).join("\n"),
+    listaProjetos: d.projetos.filter((p) => p.destaque).map(cartao).join("\n"),
+    maisProjetos: `${esc(r.maisProjetos)} (${outros.length})`,
+    listaOutros: outros.map(cartao).join("\n"),
     listaExperiencia: d.experiencia.map((x) => `<li class="revelar"><span class="periodo">${esc(x.periodo)}</span><h3>${esc(x.cargo)}${x.empresa ? ` <span class="empresa">· ${esc(x.empresa)}</span>` : ""}</h3><p>${esc(x.descricao)}</p></li>`).join("\n"),
     listaContato: [
       fone && `<a class="btn" href="https://wa.me/55${fone}" ${externo}>WhatsApp</a>`,

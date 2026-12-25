@@ -6,7 +6,7 @@
 
 const DADOS = {
   idioma: "en",
-  rotulos: { verOnline: "Live demo ↗", codigo: "Code ↗", fotoDe: "Photo of" },
+  rotulos: { verOnline: "Live demo ↗", codigo: "Code ↗", fotoDe: "Photo of", maisProjetos: "See more projects" },
   nome: "Ana Paula Mourão Greghi",
   cargo: "Full Stack Developer",
   resumo:
@@ -14,7 +14,7 @@ const DADOS = {
     "I build APIs and responsive web interfaces with C#/.NET, JavaScript and PHP, from the back end to the screen the user sees.",
 
   busca: {
-    endereco: "https://anagreghi.github.io/en/",
+    endereco: "https://greghiapm.github.io/en/",
     titulo: "Ana Paula Mourão Greghi | Full Stack Developer (C#/.NET), Brazil",
     descricao:
       "Software Engineer from UTFPR, Brazil. I build websites, online stores, admin dashboards, " +
@@ -48,28 +48,82 @@ const DADOS = {
   // The project demos themselves are in Portuguese.
   projetos: [
     {
-      titulo: "Acolher · Booking API",
+      destaque: true,
+      titulo: "Acolher · Clinic with online booking",
       descricao:
-        "REST API behind the clinic's booking: slot availability and creating, viewing and cancelling sessions. " +
-        "Database with EF Core and migrations, protection against double booking (including concurrent requests), " +
-        "access codes stored as hashes, errors as Problem Details, rate limiting, OpenAPI documentation and integration tests.",
-      tecnologias: ["C#", "ASP.NET Core", "EF Core", "SQLite", "OpenAPI", "xUnit", "Docker"],
-      demo: "https://acolher-api-en.onrender.com/docs",
-      codigo: "https://github.com/anagreghi/clinic-api",
-      imagem: "../assets/clinica-api.jpg",
+        "Complete system for a fictional psychology clinic. On the website, patients choose service, psychologist, day and " +
+        "time; the API saves the booking and prevents double booking, even with concurrent requests. Staff get a dashboard " +
+        "with access per professional. Brazilian holidays, privacy consent and rules covered by tests.",
+      tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "xUnit", "Docker"],
+      demo: "https://greghiapm.github.io/clinic-site/",
+      codigo: "https://github.com/greghiapm/clinic-site",
+      links: [
+        { texto: "API docs ↗", url: "https://acolher-api-en.onrender.com/docs" },
+        { texto: "API code ↗", url: "https://github.com/greghiapm/clinic-api" },
+      ],
+      aviso: "Free hosting: the API may take about a minute to answer on the first visit.",
+      imagem: "../assets/clinica-psicologia.jpg",
     },
     {
+      destaque: true,
+      titulo: "Digital wallet · Transfers API",
+      descricao:
+        "API to hold a balance, transfer between users and read statements, with simulated deposits. Money is never spent " +
+        "twice even with simultaneous requests, a repeated request is not charged again, and every operation records a debit " +
+        "and a credit that add up to zero.",
+      tecnologias: ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "OpenAPI", "GitHub Actions"],
+      demo: "https://api-carteira-1q2a.onrender.com/docs",
+      codigo: "https://github.com/greghiapm/api-carteira",
+      aviso: "Free hosting: the first load may take about a minute.",
+      imagem: "../assets/api-carteira.jpg",
+    },
+    {
+      destaque: true,
+      titulo: "Papelada · Receipts, proposals and contracts in PDF",
+      descricao:
+        "API that takes the data and returns a finished PDF in the brand's color. It validates Brazilian tax IDs, writes " +
+        "amounts in words and calculates totals. When something is wrong, the response lists every field at once.",
+      tecnologias: ["Rust", "Typst", "OpenAPI", "Docker"],
+      demo: "",
+      codigo: "https://github.com/greghiapm/papelada",
+      imagem: "../assets/papelada.jpg",
+    },
+    {
+      destaque: true,
+      titulo: "Restinga · WooCommerce online store",
+      descricao:
+        "Fictional beachwear store with its own theme and plugin, no page builder: filters by item, color and size, delivery " +
+        "calculated by postal code, coupon, free shipping, tax ID validation and an instant-payment discount. Payments are simulated.",
+      tecnologias: ["WordPress", "WooCommerce", "PHP", "JavaScript", "CSS"],
+      demo: "https://playground.wordpress.net/?mode=seamless&blueprint-url=https://raw.githubusercontent.com/greghiapm/loja-restinga/main/blueprint.json",
+      codigo: "https://github.com/greghiapm/loja-restinga",
+      aviso: "The store is built in your browser: the first load takes about a minute.",
+      imagem: "../assets/restinga.jpg",
+    },
+    {
+      destaque: true,
       titulo: "Grão Norte · Full e-commerce with a subscription club",
       descricao:
-        "End-to-end fictional specialty coffee store: sign-up with Brazilian tax ID (CPF) validation and passwords " +
-        "stored only as hashes, login and password recovery, per-user cart with coupons and shipping by postal code, " +
-        "multi-step checkout with simulated Pix, card and bank slip payments, stock per variant, orders with tracking " +
-        "and cancellation, a subscription club with a members-only area (pause, skip, switch plans with prorated " +
-        "pricing, cancel) and a sales admin dashboard with KPIs, MRR, charts, order and product management and CSV export.",
+        "End-to-end fictional specialty coffee shop: sign-up, cart with coupons and shipping by postal code, checkout with " +
+        "simulated payments, stock per variation and order tracking. It has a subscription club with a members area and a " +
+        "sales dashboard with metrics, order management and CSV export.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "Hash routing"],
       demo: "../projetos/cafe/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/cafe",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/cafe",
       imagem: "../assets/cafe.svg",
+    },
+    {
+      destaque: true,
+      titulo: "Morada Serra · Real estate website",
+      descricao:
+        "Fictional real estate agency with multi-filter search saved in the URL, a map with pins linked to the list, " +
+        "favorites and a comparison tool, property pages with a gallery, a mortgage simulator (SAC and Price), visit " +
+        "booking with taken slots, a step-by-step listing form with a price estimate, search alerts and an " +
+        "agent area with leads and property management.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG"],
+      demo: "../projetos/morada-serra/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/morada-serra",
+      imagem: "../assets/morada-serra.svg",
     },
     {
       titulo: "Trilha Aquarela · Course landing page and members area",
@@ -80,7 +134,7 @@ const DADOS = {
         "downloads, a quiz per module, a bonus unlocked at 50% and a certificate with the student's name.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "PDF"],
       demo: "../projetos/curso/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/curso",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/curso",
       imagem: "../assets/curso.svg",
     },
     {
@@ -92,20 +146,8 @@ const DADOS = {
         "with an order board, sold-out items, store pause and a daily summary.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Storage events", "SVG"],
       demo: "../projetos/delivery/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/delivery",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/delivery",
       imagem: "../assets/delivery.svg",
-    },
-    {
-      titulo: "Morada Serra · Real estate website",
-      descricao:
-        "Fictional real estate agency with multi-filter search saved in the URL, a map with pins linked to the list, " +
-        "favorites and a comparison tool, property pages with a gallery, a mortgage simulator (SAC and Price), visit " +
-        "booking with taken slots, a step-by-step listing form with a price estimate, search alerts and an " +
-        "agent area with leads and property management.",
-      tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG"],
-      demo: "../projetos/morada-serra/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/morada-serra",
-      imagem: "../assets/morada-serra.svg",
     },
     {
       titulo: "Tribuna · Speaker search on Wix",
@@ -116,7 +158,7 @@ const DADOS = {
         "with no results for the agency.",
       tecnologias: ["Wix Headless", "Wix CMS", "JavaScript", "HTML", "CSS"],
       demo: "https://headless-kthfjzqcqji-greghiapm-1409.wix-site-host.com",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/tribuna",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/tribuna",
       imagem: "../assets/tribuna.jpg",
     },
     {
@@ -127,7 +169,7 @@ const DADOS = {
         "catalog before publishing.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "CSV"],
       demo: "../projetos/embalagens/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/embalagens",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/embalagens",
       imagem: "../assets/embalagens.jpg",
     },
     {
@@ -138,7 +180,7 @@ const DADOS = {
         "work with the keyboard.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "CSV"],
       demo: "../projetos/painel/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/painel",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/painel",
       imagem: "../assets/painel.jpg",
     },
     {
@@ -149,7 +191,7 @@ const DADOS = {
         "consent and campaign source tracking.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "../projetos/energia-solar/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/energia-solar",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",
       imagem: "../assets/energia-solar.jpg",
     },
     {
@@ -159,7 +201,7 @@ const DADOS = {
         "warning for species toxic to cats and dogs. The window illustration changes with the answers.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "../projetos/plantas/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/plantas",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/plantas",
       imagem: "../assets/plantas.jpg",
     },
     {
@@ -170,7 +212,7 @@ const DADOS = {
         "saved in the browser with coupon and shipping by postal code, and a multi-step checkout up to order confirmation.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "<dialog>", "SVG"],
       demo: "../projetos/loja/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/loja",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/loja",
       imagem: "../assets/loja.jpg",
     },
     {
@@ -180,20 +222,8 @@ const DADOS = {
         "the keyboard, floors generated with SVG patterns, a filterable gallery and a modal view with navigation.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "clip-path"],
       demo: "../projetos/ladrilho/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/ladrilho",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/ladrilho",
       imagem: "../assets/ladrilho.jpg",
-    },
-    {
-      titulo: "Acolher · Psychology clinic",
-      descricao:
-        "One-page website for a fictional psychology clinic, with step-by-step online booking: time slots computed " +
-        "from each therapist's working hours, national holidays (including movable ones), minimum notice, form " +
-        "validation and privacy (LGPD) consent. Bookings are stored by the project's API and show up on the staff " +
-        "dashboard, which is password protected. Rules covered by automated tests, with continuous deployment via GitHub Actions.",
-      tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "xUnit", "CSS", "GitHub Actions"],
-      demo: "https://anagreghi.github.io/clinic-site/",
-      codigo: "https://github.com/anagreghi/clinic-site",
-      imagem: "../assets/clinica-psicologia.jpg",
     },
     {
       titulo: "Ateliê Cedro · Guitar configurator",
@@ -203,7 +233,7 @@ const DADOS = {
         "an order queue by quarter.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "../projetos/luthier/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/luthier",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/luthier",
       imagem: "../assets/luthier.jpg",
     },
     {
@@ -214,7 +244,7 @@ const DADOS = {
         "number of colors, and a workshop calendar with the next dates computed.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Container queries"],
       demo: "../projetos/tipografia/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/tipografia",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/tipografia",
       imagem: "../assets/tipografia.jpg",
     },
     {
@@ -224,7 +254,7 @@ const DADOS = {
         "for each honey, a modal cart with quantities and total, a harvest calendar and an illustrated cross-section of a hive.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "<dialog>"],
       demo: "../projetos/meliponario/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/meliponario",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/meliponario",
       imagem: "../assets/meliponario.jpg",
     },
     {
@@ -234,7 +264,7 @@ const DADOS = {
         "region and an order summary. The keyboard at the top plays notes with the Web Audio API.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Audio API"],
       demo: "../projetos/piano/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/piano",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/piano",
       imagem: "../assets/piano.jpg",
     },
     {
@@ -244,7 +274,7 @@ const DADOS = {
         "filter, a read-later list saved in the browser and a page for each article with its own route and reading time.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Hash routing"],
       demo: "../projetos/cogumelos/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/cogumelos",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/cogumelos",
       imagem: "../assets/cogumelos.jpg",
     },
     {
@@ -254,7 +284,7 @@ const DADOS = {
         "in the browser that warns about overlapping shows, and ticket sales with quantities and total.",
       tecnologias: ["HTML", "CSS Grid", "JavaScript", "localStorage", "SVG"],
       demo: "../projetos/festival/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/festival",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/festival",
       imagem: "../assets/festival.jpg",
     },
     {
@@ -264,7 +294,7 @@ const DADOS = {
         "approval with a recalculated total and a chart of the watch's accuracy test.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "../projetos/relojoaria/index.html",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io/tree/main/projetos/relojoaria",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/relojoaria",
       imagem: "../assets/relojoaria.jpg",
     },
     {
@@ -274,7 +304,7 @@ const DADOS = {
         "version and an explanation of the risk, from access control and injection to SSRF.",
       tecnologias: ["C#", "ASP.NET", "Security", "OWASP"],
       demo: "",
-      codigo: "https://github.com/anagreghi/OWASP2023",
+      codigo: "https://github.com/greghiapm/OWASP2023",
       imagem: "",
     },
     {
@@ -283,8 +313,8 @@ const DADOS = {
         "Static, responsive personal website in Portuguese and English, with light/dark themes and content kept " +
         "separate from code (everything comes from one data file per language). Built without frameworks.",
       tecnologias: ["HTML", "CSS", "JavaScript"],
-      demo: "https://anagreghi.github.io/en/",
-      codigo: "https://github.com/anagreghi/anagreghi.github.io",
+      demo: "https://greghiapm.github.io/en/",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io",
       imagem: "",
     },
   ],
@@ -311,7 +341,7 @@ const DADOS = {
   contato: {
     email: "greghiapm@gmail.com",
     telefone: "(14) 99804-3007",
-    github: "https://github.com/anagreghi",
+    github: "https://github.com/greghiapm",
     linkedin: "",
   },
 };

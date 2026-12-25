@@ -129,7 +129,11 @@ img { max-width: 100%; display: block; }
 .card-corpo { padding: 1.4rem; display: flex; flex-direction: column; gap: 0.8rem; flex: 1; }
 .card h3 { font-size: 1.2rem; }
 .card p { color: var(--suave); flex: 1; }
-.card-links { display: flex; gap: 1.2rem; font-weight: 600; }
+.card-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; font-weight: 600; }
+.card-aviso { color: var(--suave); line-height: 1.45; }
+.mais { margin-top: 2.5rem; }
+.mais summary { cursor: pointer; width: fit-content; color: var(--destaque); font-weight: 600; font-size: 1.1rem; padding: 0.6rem 0; }
+.mais[open] summary { margin-bottom: 1rem; }
 .card-links a:hover { text-decoration: underline; }
 
 /* ---------- experiência ---------- */

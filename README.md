@@ -2,7 +2,7 @@
 
 Site pessoal estático (HTML + CSS + JavaScript puro, sem build), publicado no GitHub Pages.
 
-**Ver online:** https://anagreghi.github.io
+**Ver online:** https://greghiapm.github.io
 
 ## Editar o conteúdo
 Tudo fica em **`dados.js`** (português) e **`en/dados.js`** (inglês): nome, textos, habilidades, projetos, experiência e contatos.

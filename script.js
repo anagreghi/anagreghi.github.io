@@ -18,7 +18,7 @@ function iniciais(nome) {
 function montar(d) {
   const r = Object.assign({ verOnline: "Ver online ↗", codigo: "Código ↗", fotoDe: "Foto de" }, d.rotulos);
   // O HTML já vem pronto do gerar.mjs; aqui ele é refeito para refletir o dados.js atual.
-  ["logo", "avatar", "sobreTexto", "habilidades", "listaProjetos", "listaExperiencia", "listaContato"]
+  ["logo", "avatar", "sobreTexto", "habilidades", "listaProjetos", "listaOutros", "listaExperiencia", "listaContato"]
     .forEach((id) => $(id) && $(id).replaceChildren());
   $("logo").append(iniciais(d.nome), el("span", { textContent: "." }));
   $("nome").textContent = d.nome;
@@ -51,7 +51,8 @@ function montar(d) {
     const links = [];
     if (!pendente(p.demo)) links.push(el("a", { href: p.demo, target: "_blank", rel: "noopener", textContent: r.verOnline }));
     if (!pendente(p.codigo)) links.push(el("a", { href: p.codigo, target: "_blank", rel: "noopener", textContent: r.codigo }));
-    $("listaProjetos").append(
+    (p.links || []).forEach((l) => links.push(el("a", { href: l.url, target: "_blank", rel: "noopener", textContent: l.texto })));
+    $(p.destaque ? "listaProjetos" : "listaOutros").append(
       el("article", { className: "card revelar" }, [
         imagem,
         el("div", { className: "card-corpo" }, [
@@ -59,10 +60,13 @@ function montar(d) {
           el("p", { textContent: p.descricao }),
           el("ul", { className: "tags" }, p.tecnologias.map((t) => el("li", { textContent: t }))),
           links.length ? el("div", { className: "card-links" }, links) : null,
+          p.aviso ? el("small", { className: "card-aviso", textContent: p.aviso }) : null,
         ]),
       ])
     );
   });
+
+  $("maisProjetos").textContent = `${r.maisProjetos} (${d.projetos.filter((p) => !p.destaque).length})`;
 
   // experiência
   if ($("listaExperiencia")) d.experiencia.forEach((x) => {
