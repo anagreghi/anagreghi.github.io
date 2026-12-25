@@ -7,6 +7,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 // Partes que a página pode não ter (por exemplo, a seção de experiência foi tirada).
 const OPCIONAIS = ["listaExperiencia", "servicos"];
 const SERVICOS = new Function(readFileSync("servicos.js", "utf8") + "\nreturn SERVICOS;")();
+// Páginas de público feitas à mão, com visual próprio: entram só nos links e no sitemap.
+const PUBLICOS = [...SERVICOS, { pasta: "psicologos", menu: "Psicólogo" }];
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const RAIZ = "https://greghiapm.github.io/";
 const IDIOMAS = [
@@ -81,7 +83,7 @@ function gerar(arqDados, arqHtml) {
     sobreTexto: d.sobre.map((t) => `<p>${esc(t)}</p>`).join("\n"),
     habilidades: Object.entries(d.habilidades).map(([g, l]) => `<div><h3>${esc(g)}</h3>${tags(l)}</div>`).join("\n"),
     listaProjetos: d.projetos.filter((p) => p.destaque).map(cartao).join("\n"),
-    servicos: SERVICOS.map((s) => `<a href="${s.pasta}/">${esc(s.menu)}</a>`).join(""),
+    servicos: PUBLICOS.map((s) => `<a href="${s.pasta}/">${esc(s.menu)}</a>`).join(""),
     maisProjetos: `${esc(r.maisProjetos)} (${outros.length})`,
     listaOutros: outros.map(cartao).join("\n"),
     listaExperiencia: d.experiencia.map((x) => `<li class="revelar"><span class="periodo">${esc(x.periodo)}</span><h3>${esc(x.cargo)}${x.empresa ? ` <span class="empresa">· ${esc(x.empresa)}</span>` : ""}</h3><p>${esc(x.descricao)}</p></li>`).join("\n"),
@@ -201,7 +203,7 @@ function gerarServico(s, d) {
       <h2 class="titulo">Quer um assim para o seu negócio?</h2>
       <p>${esc(d.nome)}, engenheira de software formada pela UTFPR. Atendimento remoto, a partir de Piraju (SP).</p>
       <div class="acoes centro"><a class="btn" href="${zap}" ${externo}>Pedir orçamento no WhatsApp</a></div>
-      <p class="sv-outros">Veja também: ${SERVICOS.filter((o) => o !== s).map((o) => `<a href="../${o.pasta}/">${esc(o.menu)}</a>`).join("")}<a href="../#projetos">Outros modelos</a></p>
+      <p class="sv-outros">Veja também: ${PUBLICOS.filter((o) => o !== s).map((o) => `<a href="../${o.pasta}/">${esc(o.menu)}</a>`).join("")}<a href="../#projetos">Outros modelos</a></p>
     </section>
   </main>
   <footer class="rodape"><p>© ${new Date().getFullYear()} ${esc(d.nome)}</p></footer>
@@ -213,7 +215,7 @@ function gerarServico(s, d) {
 const gerados = IDIOMAS.map((i) => gerar(i.dados, i.html));
 SERVICOS.forEach((s) => gerarServico(s, gerados[0]));
 const hoje = new Date().toISOString().slice(0, 10);
-const paginas = [...IDIOMAS.map((i) => i.pasta), ...SERVICOS.map((s) => `${s.pasta}/`)];
+const paginas = [...IDIOMAS.map((i) => i.pasta), ...PUBLICOS.map((s) => `${s.pasta}/`)];
 writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paginas.map((p) => `  <url><loc>${RAIZ}${p}</loc><lastmod>${hoje}</lastmod></url>`).join("\n")}
