@@ -49,63 +49,10 @@ const DADOS = {
   projetos: [
     {
       destaque: true,
-      titulo: "Acolher · Clinic with online booking",
-      descricao:
-        "Complete system for a fictional psychology clinic. On the website, patients choose service, psychologist, day and " +
-        "time; the API saves the booking and prevents double booking, even with concurrent requests. Staff get a dashboard " +
-        "with access per professional. Brazilian holidays, privacy consent and rules covered by tests.",
-      tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "xUnit", "Docker"],
-      demo: "https://greghiapm.github.io/clinic-site/",
-      codigo: "https://github.com/greghiapm/clinic-site",
-      links: [
-        { texto: "API docs ↗", url: "https://acolher-api-en.onrender.com/docs" },
-        { texto: "API code ↗", url: "https://github.com/greghiapm/clinic-api" },
-      ],
-      aviso: "Free hosting: the API may take about a minute to answer on the first visit.",
-      imagem: "../assets/clinica-psicologia.jpg",
-    },
-    {
-      destaque: true,
-      titulo: "Digital wallet · Transfers API",
-      descricao:
-        "API to hold a balance, transfer between users and read statements, with simulated deposits. Money is never spent " +
-        "twice even with simultaneous requests, a repeated request is not charged again, and every operation records a debit " +
-        "and a credit that add up to zero.",
-      tecnologias: ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "OpenAPI", "GitHub Actions"],
-      demo: "https://api-carteira-1q2a.onrender.com/docs",
-      codigo: "https://github.com/greghiapm/api-carteira",
-      aviso: "Free hosting: the first load may take about a minute.",
-      imagem: "../assets/api-carteira.jpg",
-    },
-    {
-      destaque: true,
-      titulo: "Papelada · Receipts, proposals and contracts in PDF",
-      descricao:
-        "API that takes the data and returns a finished PDF in the brand's color. It validates Brazilian tax IDs, writes " +
-        "amounts in words and calculates totals. When something is wrong, the response lists every field at once.",
-      tecnologias: ["Rust", "Typst", "OpenAPI", "Docker"],
-      demo: "",
-      codigo: "https://github.com/greghiapm/papelada",
-      imagem: "../assets/papelada.jpg",
-    },
-    {
-      destaque: true,
-      titulo: "Restinga · WooCommerce online store",
-      descricao:
-        "Fictional beachwear store with its own theme and plugin, no page builder: filters by item, color and size, delivery " +
-        "calculated by postal code, coupon, free shipping, tax ID validation and an instant-payment discount. Payments are simulated.",
-      tecnologias: ["WordPress", "WooCommerce", "PHP", "JavaScript", "CSS"],
-      demo: "https://playground.wordpress.net/?mode=seamless&blueprint-url=https://raw.githubusercontent.com/greghiapm/loja-restinga/main/blueprint.json",
-      codigo: "https://github.com/greghiapm/loja-restinga",
-      aviso: "The store is built in your browser: the first load takes about a minute.",
-      imagem: "../assets/restinga.jpg",
-    },
-    {
-      destaque: true,
       titulo: "Grão Norte · Full e-commerce with a subscription club",
       descricao:
         "End-to-end fictional specialty coffee shop: sign-up, cart with coupons and shipping by postal code, checkout with " +
-        "simulated payments, stock per variation and order tracking. It has a subscription club with a members area and a " +
+        "simulated payments and order tracking. It has a subscription club with a members area and a " +
         "sales dashboard with metrics, order management and CSV export.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "Hash routing"],
       demo: "../projetos/cafe/index.html",
@@ -124,6 +71,61 @@ const DADOS = {
       demo: "../projetos/morada-serra/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/morada-serra",
       imagem: "../assets/morada-serra.svg",
+    },
+    {
+      destaque: true,
+      titulo: "Brasa & Massa · Digital menu and delivery",
+      descricao:
+        "Online menu for a fictional pizzeria: open or closed by each day's hours, scheduled orders while closed, " +
+        "half-and-half pizzas, add-ons with limits, minimum order, coupons, fee and time per neighborhood or pickup, " +
+        "change for cash, order sent to WhatsApp already formatted, real-time tracking and a kitchen dashboard " +
+        "with an order board, sold-out items, store pause and a daily summary.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Storage events", "SVG"],
+      demo: "../projetos/delivery/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/delivery",
+      imagem: "../assets/delivery.svg",
+    },
+    {
+      destaque: true,
+      titulo: "Acolher · Clinic with online booking",
+      descricao:
+        "Complete system for a fictional psychology clinic. On the website, patients choose service, psychologist, day and " +
+        "time; the API saves the booking and prevents double booking, even with concurrent requests. Staff get a dashboard " +
+        "with access per professional. Brazilian holidays, privacy consent and rules covered by tests.",
+      tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "xUnit", "Docker"],
+      demo: "https://greghiapm.github.io/clinic-site/",
+      codigo: "https://github.com/greghiapm/clinic-site",
+      links: [
+        { texto: "API docs ↗", url: "https://acolher-api-en.onrender.com/docs" },
+        { texto: "API code ↗", url: "https://github.com/greghiapm/clinic-api" },
+      ],
+      aviso: "Free hosting: the API may take about a minute to answer on the first visit.",
+      imagem: "../assets/clinica-psicologia.jpg",
+    },
+    {
+      destaque: true,
+      titulo: "Trilha Aquarela · Course landing page and members area",
+      descricao:
+        "Sales page for a fictional online course, with an intro video, accordion syllabus with computed course hours, " +
+        "testimonials, batch countdown, lead capture with a privacy (LGPD) notice and a PDF guide generated in the browser, " +
+        "simulated checkout with coupon and installments, and a members area with progress, lessons, notes, comments, " +
+        "downloads, a quiz per module, a bonus unlocked at 50% and a certificate with the student's name.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "PDF"],
+      demo: "../projetos/curso/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/curso",
+      imagem: "../assets/curso.svg",
+    },
+    {
+      destaque: true,
+      titulo: "Telhado Claro · Solar energy landing page",
+      descricao:
+        "Lead generation page for a fictional company: a simulator that turns the electricity bill into panels drawn " +
+        "on the roof, savings and payback time, and a multi-step form with input masks, validation, privacy (LGPD) " +
+        "consent and campaign source tracking.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
+      demo: "../projetos/energia-solar/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",
+      imagem: "../assets/energia-solar.jpg",
     },
     {
       titulo: "Queiroga & Amarante · Law firm website",
@@ -153,28 +155,37 @@ const DADOS = {
       imagem: "../assets/agenda.jpg",
     },
     {
-      titulo: "Trilha Aquarela · Course landing page and members area",
+      titulo: "Digital wallet · Transfers API",
       descricao:
-        "Sales page for a fictional online course, with an intro video, accordion syllabus with computed course hours, " +
-        "testimonials, batch countdown, lead capture with a privacy (LGPD) notice and a PDF guide generated in the browser, " +
-        "simulated checkout with coupon and installments, and a members area with progress, lessons, notes, comments, " +
-        "downloads, a quiz per module, a bonus unlocked at 50% and a certificate with the student's name.",
-      tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "PDF"],
-      demo: "../projetos/curso/index.html",
-      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/curso",
-      imagem: "../assets/curso.svg",
+        "API to hold a balance, transfer between users and read statements, with simulated deposits. Money is never spent " +
+        "twice even with simultaneous requests, a repeated request is not charged again, and every operation records a debit " +
+        "and a credit that add up to zero.",
+      tecnologias: ["TypeScript", "Node.js", "Fastify", "PostgreSQL", "OpenAPI", "GitHub Actions"],
+      demo: "https://api-carteira-1q2a.onrender.com/docs",
+      codigo: "https://github.com/greghiapm/api-carteira",
+      aviso: "Free hosting: the first load may take about a minute.",
+      imagem: "../assets/api-carteira.jpg",
     },
     {
-      titulo: "Brasa & Massa · Digital menu and delivery",
+      titulo: "Papelada · Receipts, proposals and contracts in PDF",
       descricao:
-        "Online menu for a fictional pizzeria: open or closed by each day's hours, scheduled orders while closed, " +
-        "half-and-half pizzas, add-ons with limits, minimum order, coupons, fee and time per neighborhood or pickup, " +
-        "change for cash, order sent to WhatsApp already formatted, real-time tracking and a kitchen dashboard " +
-        "with an order board, sold-out items, store pause and a daily summary.",
-      tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Storage events", "SVG"],
-      demo: "../projetos/delivery/index.html",
-      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/delivery",
-      imagem: "../assets/delivery.svg",
+        "API that takes the data and returns a finished PDF in the brand's color. It validates Brazilian tax IDs, writes " +
+        "amounts in words and calculates totals. When something is wrong, the response lists every field at once.",
+      tecnologias: ["Rust", "Typst", "OpenAPI", "Docker"],
+      demo: "",
+      codigo: "https://github.com/greghiapm/papelada",
+      imagem: "../assets/papelada.jpg",
+    },
+    {
+      titulo: "Restinga · WooCommerce online store",
+      descricao:
+        "Fictional beachwear store with its own theme and plugin, no page builder: filters by item, color and size, delivery " +
+        "calculated by postal code, coupon, free shipping, tax ID validation and an instant-payment discount. Payments are simulated.",
+      tecnologias: ["WordPress", "WooCommerce", "PHP", "JavaScript", "CSS"],
+      demo: "https://playground.wordpress.net/?mode=seamless&blueprint-url=https://raw.githubusercontent.com/greghiapm/loja-restinga/main/blueprint.json",
+      codigo: "https://github.com/greghiapm/loja-restinga",
+      aviso: "The store is built in your browser: the first load takes about a minute.",
+      imagem: "../assets/restinga.jpg",
     },
     {
       titulo: "Tribuna · Speaker search on Wix",
@@ -209,17 +220,6 @@ const DADOS = {
       demo: "../projetos/painel/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/painel",
       imagem: "../assets/painel.jpg",
-    },
-    {
-      titulo: "Telhado Claro · Solar energy landing page",
-      descricao:
-        "Lead generation page for a fictional company: a simulator that turns the electricity bill into panels drawn " +
-        "on the roof, savings and payback time, and a multi-step form with input masks, validation, privacy (LGPD) " +
-        "consent and campaign source tracking.",
-      tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
-      demo: "../projetos/energia-solar/index.html",
-      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",
-      imagem: "../assets/energia-solar.jpg",
     },
     {
       titulo: "Folha Alta · Plant quiz",
