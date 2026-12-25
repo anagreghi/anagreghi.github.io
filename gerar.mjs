@@ -64,7 +64,7 @@ function gerar(arqDados, arqHtml) {
   <meta property="og:url" content="${b.endereco}">
   <meta property="og:title" content="${esc(b.titulo)}">
   <meta property="og:description" content="${esc(b.descricao)}">
-  <meta property="og:image" content="${b.endereco}assets/compartilhar.png">
+  <meta property="og:image" content="${RAIZ}assets/compartilhar.png">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
   `,
