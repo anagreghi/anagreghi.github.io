@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-IeZcAOGJctNIrn9EjZdUX5D1MEQ+Xhd5wHAEMnb1v/8='; style-src 'sha256-SV2BqBL6aT4PQiswhCHDmeH9zYMYtUSY6AD2uVV20Ok=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pousada Remanso</title>
+<meta name="description" content="Site demonstrativo de uma pousada fictícia à beira do rio: calendário de diárias com datas ocupadas, preço por temporada e pedido de reserva pelo WhatsApp.">
+<link rel="canonical" href="https://greghiapm.github.io/projetos/pousada/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://greghiapm.github.io/projetos/pousada/">
+<meta property="og:title" content="Pousada Remanso">
+<meta property="og:description" content="Site demonstrativo de uma pousada fictícia à beira do rio: calendário de diárias com datas ocupadas, preço por temporada e pedido de reserva pelo WhatsApp.">
+<meta property="og:image" content="https://greghiapm.github.io/assets/previas/pousada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ceu:#CFE3EC;--rio:#1C6670;--mata:#16382F;--sol:#F0A63A;--nevoa:#F2F7F6;--branco:#fff;--suave:#4C635C;--linha:#C9D8D4;--claro:#E1EEEC}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--nevoa);color:var(--mata);font:18px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,82px)}
+h2{font-size:clamp(32px,4vw,50px)}
+h3{font-size:25px}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.faixa{padding-block:clamp(48px,7vw,92px)}
+.lead{font-size:21px;color:var(--suave);max-width:56ch;margin-top:14px}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+
+.aviso{background:var(--mata);color:#fff;font-size:15px;text-align:center;padding:8px 16px}
+.topo{position:sticky;top:0;z-index:5;background:var(--ceu)}
+.topo .in{display:flex;align-items:center;gap:26px;min-height:66px}
+.marca{font:700 29px Alegreya,Georgia,serif;text-decoration:none;margin-right:auto}
+.marca i{font-weight:500;font-size:19px}
+.links{display:flex;gap:24px}
+.links a{text-decoration:none;font-weight:500;padding-block:10px}
+.links a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:26px;border:0;background:var(--mata);color:#fff;font:700 18px "Alegreya Sans",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--rio)}
+.btn:disabled{opacity:.45;cursor:not-allowed;background:var(--mata)}
+
+.abre{background:var(--ceu)}
+.abre .in{padding-block:clamp(28px,5vw,64px) clamp(8px,2vw,24px)}
+.abre .lead{color:#2F4A52}
+.vista{display:block;width:100%;height:clamp(230px,36vw,470px)}
+
+.reserva{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);margin-top:34px;align-items:start}
+.cal{background:var(--branco);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+.cal-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.cal-topo button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--linha);background:var(--branco);color:var(--mata);font-size:22px;line-height:1;cursor:pointer}
+.cal-topo button:disabled{opacity:.3;cursor:default}
+.meses{display:grid;grid-template-columns:repeat(auto-fit,minmax(216px,1fr));gap:26px}
+.mes h3{font-size:22px;text-align:center;margin-bottom:8px}
+.mes h3::first-letter{text-transform:uppercase}
+.grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:3px}
+.grade span{text-align:center;font-size:14px;color:var(--suave);padding:4px 0}
+.grade button{aspect-ratio:1;min-height:38px;border:0;background:transparent;color:var(--mata);font:500 17px "Alegreya Sans",sans-serif;cursor:pointer;border-radius:50%}
+.grade button:hover:not(:disabled){background:var(--claro)}
+.grade button:disabled{color:#9BAFAA;cursor:default}
+.grade button.lotado{text-decoration:line-through}
+.grade button.meio{background:var(--claro);border-radius:0}
+.grade button.ini,.grade button.fim{background:var(--rio);color:#fff;font-weight:700}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:var(--suave);margin-top:14px}
+.legenda s{color:#9BAFAA}
+.pessoas{display:flex;align-items:center;gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid var(--linha);font-weight:700}
+.pessoas button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--mata);background:var(--branco);color:var(--mata);font-size:22px;line-height:1;cursor:pointer}
+.pessoas button:disabled{opacity:.3;cursor:default}
+.pessoas output{min-width:1.4em;text-align:center;font:700 26px Alegreya,Georgia,serif}
+.pessoas span{margin-right:auto}
+
+.quartos{border:0;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.quartos legend{font:700 25px Alegreya,Georgia,serif;padding:0;margin-bottom:10px}
+.quarto{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start;background:var(--branco);border:2px solid transparent;border-radius:16px;padding:16px 18px;cursor:pointer}
+.quarto:has(input:checked){border-color:var(--rio)}
+.quarto:has(input:disabled){cursor:default;background:transparent;border:1.5px dashed var(--linha)}
+.quarto input{width:22px;height:22px;margin:4px 0 0;accent-color:var(--rio)}
+.quarto b{font:700 22px Alegreya,Georgia,serif}
+.quarto .preco{font-weight:700;text-align:right;white-space:nowrap}
+.quarto p{grid-column:2/-1;color:var(--suave);font-size:17px}
+.quarto .motivo{color:#8A4B12;font-weight:500}
+
+.conta{background:var(--mata);color:#fff;border-radius:18px;padding:clamp(18px,2.6vw,28px);position:sticky;top:86px}
+.conta h3{color:#fff}
+.conta .guia{color:#C4D8D3;margin-top:8px}
+.conta dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:14px 0 0}
+.conta dt{color:#C4D8D3}
+.conta dd{margin:0;text-align:right;font-weight:500}
+.conta .total{border-top:1px solid #3C5A52;margin-top:12px;padding-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.conta .total b{font:700 clamp(32px,3.6vw,42px)/1 Alegreya,Georgia,serif}
+.conta .sinal{color:#C4D8D3;font-size:16px;margin-top:6px}
+.conta form{display:grid;gap:12px;margin-top:18px}
+.conta label{display:grid;gap:5px;font-weight:700;font-size:16px}
+.conta input{font:18px "Alegreya Sans",sans-serif;min-height:48px;padding:8px 14px;border-radius:12px;border:1.5px solid #3C5A52;background:#1E463B;color:#fff;width:100%}
+.conta input::placeholder{color:#9DB8B1}
+.conta input[aria-invalid=true]{border-color:var(--sol)}
+.conta .btn{background:var(--sol);color:var(--mata)}
+.conta .btn:hover{background:#F6BC62}
+.conta .btn:disabled{background:var(--sol)}
+#r-ok{font-size:16px;color:#F6D48E;min-height:1.5em}
+.mensagem{background:#E7F5D9;color:#1B3A12;border-radius:4px 16px 16px 16px;padding:12px 14px;white-space:pre-wrap;font-size:16px;line-height:1.45;margin-top:4px}
+
+.branca{background:var(--branco)}
+.dupla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.tem{list-style:none;margin:20px 0 0;padding:0;border-top:1.5px solid var(--mata)}
+.tem li{padding:13px 0;border-bottom:1px solid var(--linha);display:grid;gap:2px}
+.tem b{font:700 21px Alegreya,Georgia,serif}
+.tem span{color:var(--suave)}
+.horas{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:18px}
+.horas li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:14px;align-items:baseline}
+.horas time{font:italic 500 27px Alegreya,Georgia,serif;color:var(--rio)}
+.horas p{color:var(--suave)}
+
+.regras{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px 36px;margin-top:26px}
+.regras div{border-top:1.5px solid var(--mata);padding-top:12px}
+.regras p{color:var(--suave);margin-top:4px}
+
+footer{background:var(--mata);color:#fff;padding-block:40px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:baseline;justify-content:space-between}
+footer p{color:#C4D8D3;font-size:16px;max-width:60ch}
+
+@media(max-width:900px){
+  .reserva,.dupla{grid-template-columns:minmax(0,1fr)}
+  .conta{position:static}
+  .links{display:none}
+}
+@media(max-width:480px){.topo .btn{padding:0 16px}.quarto{grid-template-columns:auto minmax(0,1fr)}.quarto .preco{grid-column:2;text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aviso">Site demonstrativo de portfólio. A pousada é fictícia e nenhuma reserva é feita.</div>
+
+<nav class="topo" aria-label="Principal"><div class="in">
+  <a class="marca" href="#inicio">Remanso <i>pousada</i></a>
+  <span class="links"><a href="#estadia">A estadia</a><a href="#regras">Antes de vir</a></span>
+  <a class="btn" href="#reservar">Ver datas</a>
+</div></nav>
+
+<main>
+<header id="inicio" class="abre">
+  <div class="in">
+    <h1>Três quartos, um deque e o rio passando devagar</h1>
+    <p class="lead">Pousada pequena à beira do rio, no interior paulista. Café da manhã até as 10h30, caiaques à disposição e silêncio depois das dez da noite.</p>
+  </div>
+  <svg class="vista" viewBox="0 0 1440 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustração: o sol baixo sobre o rio, morros ao fundo, um deque de madeira e uma canoa amarrada">
+    <defs>
+      <linearGradient id="g-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3EC"/><stop offset=".62" stop-color="#F3E6C9"/><stop offset="1" stop-color="#F7D49A"/></linearGradient>
+      <linearGradient id="g-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFD3A0"/><stop offset=".28" stop-color="#7FB5B0"/><stop offset="1" stop-color="#1C6670"/></linearGradient>
+    </defs>
+    <rect width="1440" height="470" fill="url(#g-ceu)"/>
+    <circle cx="930" cy="214" r="50" fill="#F0A63A"/>
+    <path d="M0 232C150 196 290 214 430 226S700 180 880 214s330-34 560 6v60H0Z" fill="#9DBFB8"/>
+    <path d="M0 252c120-30 250-18 370-4s260-30 420-6 300-26 650 2v40H0Z" fill="#5C948A"/>
+    <path d="M0 268q30-22 60-6 26-24 58-4 34-26 70-2 30-20 62 0 40-26 78-2 30-18 60 0 36-22 72-2 28-20 60 2 40-24 80-2 30-20 62 0 34-22 70-2 30-18 62 2 38-24 76-2 30-20 60 0 36-22 72-2 30-18 62 2 36-22 72-2 28-18 60 2 36-22 72-4 30-18 60 4 22-12 40-2 30-20 62 2 16-10 34 0v24H0Z" fill="#245A4E"/>
+    <rect y="282" width="1440" height="188" fill="url(#g-agua)"/>
+    <g fill="#F6D48E">
+      <rect x="884" y="292" width="92" height="5" rx="2.5" opacity=".95"/>
+      <rect x="868" y="308" width="124" height="5" rx="2.5" opacity=".8"/>
+      <rect x="896" y="324" width="68" height="5" rx="2.5" opacity=".7"/>
+      <rect x="856" y="342" width="148" height="6" rx="3" opacity=".5"/>
+      <rect x="888" y="362" width="84" height="6" rx="3" opacity=".38"/>
+      <rect x="872" y="386" width="116" height="7" rx="3.5" opacity=".25"/>
+    </g>
+    <g fill="#F3F8F7" opacity=".35">
+      <rect x="140" y="316" width="180" height="3" rx="1.5"/><rect x="420" y="348" width="220" height="3" rx="1.5"/><rect x="1120" y="330" width="200" height="3" rx="1.5"/><rect x="1060" y="402" width="260" height="4" rx="2"/><rect x="60" y="410" width="170" height="4" rx="2"/>
+    </g>
+    <!-- deque -->
+    <g>
+      <rect x="250" y="352" width="10" height="118" fill="#3D2A1C"/><rect x="430" y="352" width="10" height="118" fill="#3D2A1C"/><rect x="600" y="352" width="10" height="118" fill="#3D2A1C"/>
+      <path d="M0 338h640v20H0Z" fill="#8C5F3A"/>
+      <path d="M0 338h640v6H0Z" fill="#B07E4E"/>
+      <path d="M80 338v20M160 338v20M240 338v20M320 338v20M400 338v20M480 338v20M560 338v20" stroke="#6E4729" stroke-width="2"/>
+      <rect x="618" y="312" width="12" height="34" rx="2" fill="#3D2A1C"/>
+    </g>
+    <!-- canoa -->
+    <g>
+      <path d="M624 330q40 26 98 44" stroke="#3D2A1C" stroke-width="2" fill="none"/>
+      <path d="M700 372h250q-18 30-52 30H752q-34 0-52-30Z" fill="#16382F"/>
+      <path d="M700 372h250l-8 9H708Z" fill="#2F6B5C"/>
+      <rect x="770" y="373" width="110" height="5" fill="#F0A63A"/>
+      <path d="M718 410h214" stroke="#16382F" stroke-width="3" stroke-linecap="round" opacity=".28"/>
+    </g>
+    <!-- margem próxima -->
+    <path d="M1440 470V392q-60-16-120 6t-140 22-150 34-120 16Z" fill="#16382F"/>
+    <path d="M1290 398c4-40 18-66 44-84-6 30-2 54 10 80M1340 396c10-32 28-52 56-62-12 24-14 44-8 64" fill="#16382F"/>
+  </svg>
+</header>
+
+<section id="reservar" class="faixa"><div class="in">
+  <h2>Escolha as datas</h2>
+  <p class="lead">Toque no dia de entrada e depois no de saída. O valor aparece na hora, já com a temporada e o fim de semana na conta.</p>
+  <div class="reserva">
+    <div>
+      <div class="cal">
+        <div class="cal-topo"><button type="button" id="antes" aria-label="Meses anteriores">‹</button><span id="cal-diz" role="status"></span><button type="button" id="depois" aria-label="Próximos meses">›</button></div>
+        <div class="meses" id="meses"></div>
+        <p class="legenda"><span>Check-in às 14h, saída até o meio-dia</span><span><s>12</s> sem quartos livres</span></p>
+        <div class="pessoas"><span id="p-rot">Hóspedes</span><button type="button" id="menos" aria-label="Um hóspede a menos">−</button><output id="pessoas" aria-labelledby="p-rot">2</output><button type="button" id="mais" aria-label="Um hóspede a mais">+</button></div>
+      </div>
+      <fieldset class="quartos" id="quartos"><legend>Quartos</legend></fieldset>
+    </div>
+    <aside class="conta" aria-labelledby="c-t">
+      <h3 id="c-t">Sua estadia</h3>
+      <div id="conta" aria-live="polite"></div>
+      <form id="pedido" novalidate>
+        <label for="r-nome">Seu nome<input id="r-nome" autocomplete="name"></label>
+        <label for="r-fone">WhatsApp<input id="r-fone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(14) 90000-0000"></label>
+        <button class="btn" type="submit" id="r-ir" disabled>Pedir reserva</button>
+        <p id="r-ok" role="status"></p>
+        <div id="r-msg" hidden></div>
+      </form>
+    </aside>
+  </div>
+</div></section>
+
+<section id="estadia" class="faixa branca"><div class="in dupla">
+  <div>
+    <h2>O que está na diária</h2>
+    <ul class="tem">
+      <li><b>Café da manhã</b><span>Pão feito na casa, queijo da região, frutas e bolo do dia, das 7h30 às 10h30.</span></li>
+      <li><b>Caiaques e coletes</b><span>Quatro caiaques duplos no deque, sem hora marcada.</span></li>
+      <li><b>Roupa de cama e banho</b><span>Trocadas a cada três dias ou quando você pedir.</span></li>
+      <li><b>Estacionamento e wi-fi</b><span>Uma vaga por quarto. A internet alcança os quartos e o deque.</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Um dia por aqui</h2>
+    <ol class="horas">
+      <li><time>6h</time><p>A neblina sobe do rio. É a melhor hora para o caiaque e para ver as garças.</p></li>
+      <li><time>8h</time><p>Café na varanda, sem pressa.</p></li>
+      <li><time>11h</time><p>Trilha curta até a prainha, 20 minutos pela margem.</p></li>
+      <li><time>17h</time><p>O sol desce bem em frente ao deque. Leve a cadeira.</p></li>
+      <li><time>20h</time><p>Fogueira acesa no quintal nas noites sem chuva.</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="regras" class="faixa"><div class="in">
+  <h2>Antes de vir</h2>
+  <div class="regras">
+    <div><h3>Entrada e saída</h3><p>Check-in das 14h às 21h. Saída até o meio-dia. Chegada mais tarde, só combinando antes.</p></div>
+    <div><h3>Fins de semana</h3><p>Estadias que incluem a noite de sábado têm mínimo de duas diárias.</p></div>
+    <div><h3>Crianças e animais</h3><p>Crianças são bem-vindas. Cães de pequeno porte ficam no Chalé Beira-Rio, com aviso na reserva.</p></div>
+    <div><h3>Sinal e cancelamento</h3><p>A reserva vale com 30% de sinal por Pix. Devolvemos tudo se o cancelamento vier até 7 dias antes.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <span class="marca">Remanso <i>pousada</i></span>
+  <p>Estrada da Balsa, km 4 (endereço de exemplo). WhatsApp (14) 95555-0163. Projeto demonstrativo de portfólio: a pousada não existe. <a href="../../index.html#projetos">Voltar ao portfólio</a></p>
+</div></footer>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const DIA = 864e5;
+const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+const QUARTOS = [
+  { id: 'chale', nome: 'Chalé Beira-Rio', cabe: 4, base: 420, txt: 'Varanda com rede de frente para o rio, cama de casal e bicama.' },
+  { id: 'jardim', nome: 'Suíte Jardim', cabe: 2, base: 290, txt: 'Térrea, com entrada pelo jardim. Boa para quem prefere não subir escadas.' },
+  { id: 'familia', nome: 'Quarto Família', cabe: 5, base: 380, txt: 'Dois ambientes, com uma cama de casal e três de solteiro.' },
+];
+const EXTRA = 60, MAX_NOITES = 14, MESES_ADIANTE = 6;
+const st = { ini: null, fim: null, pessoas: 2, quarto: null, mes: 0 };
+
+const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const numero = (d) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DIA);
+const curta = (t) => new Date(t).toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
+const longa = (d) => d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+
+// Ocupação de exemplo: blocos de noites seguidas, sempre iguais para a mesma data.
+const ocupado = (q, d) => { const bloco = Math.floor((numero(d) + q * 2) / (4 + q)); return ((bloco * 2654435761 + q * 97) >>> 0) % 4 === 0; };
+const lotado = (d) => QUARTOS.every((_, q) => ocupado(q, d));
+const fimDeSemana = (d) => d.getDay() === 5 || d.getDay() === 6;
+const alta = (d) => (d.getMonth() === 11 && d.getDate() >= 20) || d.getMonth() === 0 || d.getMonth() === 6;
+const diaria = (q, d) => Math.round(QUARTOS[q].base * (fimDeSemana(d) ? 1.25 : 1) * (alta(d) ? 1.35 : 1) / 10) * 10;
+const somarDias = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); return d.getTime(); };
+const listaNoites = () => { const l = []; if (st.ini && st.fim) for (let t = st.ini; t < st.fim; t = somarDias(t, 1)) l.push(new Date(t)); return l; };
+
+const regraGeral = (l) => (l.length === 1 && l[0].getDay() === 6 ? 'Estadias com a noite de sábado têm mínimo de 2 diárias. Escolha uma saída mais tarde ou uma entrada mais cedo.' : '');
+function avaliar(q, l) {
+  const r = QUARTOS[q];
+  if (st.pessoas > r.cabe) return { motivo: `Cabe até ${r.cabe} pessoas.` };
+  if (!l.length) return { de: diaria(q, hoje) };
+  const cheias = l.filter((d) => ocupado(q, d)).length;
+  if (cheias) return { motivo: cheias === l.length ? 'Ocupado nessas datas.' : `Ocupado em ${plural(cheias, 'noite', 'noites')} das ${l.length} escolhidas.` };
+  const comuns = l.filter((d) => !fimDeSemana(d)), fds = l.filter(fimDeSemana);
+  const soma = (x) => x.reduce((a, d) => a + diaria(q, d), 0);
+  const extra = Math.max(0, st.pessoas - 2) * EXTRA * l.length;
+  return { comuns: comuns.length, vComuns: soma(comuns), fds: fds.length, vFds: soma(fds), extra, total: soma(l) + extra };
+}
+
+// ---------- Calendário ----------
+function desenharCalendario() {
+  let html = '';
+  for (let m = st.mes; m < st.mes + 2; m++) {
+    const base = new Date(hoje.getFullYear(), hoje.getMonth() + m, 1), ano = base.getFullYear(), mes = base.getMonth();
+    const total = new Date(ano, mes + 1, 0).getDate();
+    let g = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map((x) => `<span aria-hidden="true">${x}</span>`).join('') + '<span></span>'.repeat(base.getDay());
+    for (let i = 1; i <= total; i++) {
+      const d = new Date(ano, mes, i), t = d.getTime(), cheio = lotado(d);
+      const escolhendoSaida = st.ini && !st.fim;
+      const ehIni = t === st.ini, ehFim = t === st.fim, meio = st.ini && st.fim && t > st.ini && t < st.fim;
+      const longe = escolhendoSaida && t > somarDias(st.ini, MAX_NOITES);
+      // Na escolha da saída, um dia lotado serve: quem sai de manhã não ocupa a noite.
+      const fora = d < hoje || longe || (cheio && !(escolhendoSaida && t > st.ini) && !ehFim);
+      const papel = ehIni ? ', entrada' : ehFim ? ', saída' : meio ? ', dentro da estadia' : cheio ? ', sem quartos livres' : '';
+      g += `<button type="button" data-t="${t}" class="${ehIni ? 'ini' : ehFim ? 'fim' : meio ? 'meio' : ''}${cheio && d >= hoje ? ' lotado' : ''}" ${fora ? 'disabled' : ''} aria-pressed="${ehIni || ehFim}" aria-label="${longa(d)}${papel}">${i}</button>`;
+    }
+    html += `<div class="mes"><h3>${base.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</h3><div class="grade">${g}</div></div>`;
+  }
+  $('meses').innerHTML = html;
+  $('antes').disabled = st.mes === 0;
+  $('depois').disabled = st.mes >= MESES_ADIANTE - 2;
+  $('cal-diz').textContent = !st.ini ? 'Escolha o dia de entrada' : !st.fim ? 'Agora escolha o dia de saída' : plural(listaNoites().length, 'diária', 'diárias');
+}
+
+$('meses').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-t]'); if (!b) return;
+  const t = +b.dataset.t;
+  if (st.ini && !st.fim && t > st.ini) st.fim = t;
+  else { st.ini = t; st.fim = null; }
+  $('r-msg').hidden = true; $('r-ok').textContent = '';
+  tudo();
+  const mesmo = $('meses').querySelector(`[data-t="${t}"]`);
+  if (mesmo) mesmo.focus();
+});
+$('antes').addEventListener('click', () => { st.mes--; desenharCalendario(); });
+$('depois').addEventListener('click', () => { st.mes++; desenharCalendario(); });
+$('menos').addEventListener('click', () => { st.pessoas--; tudo(); });
+$('mais').addEventListener('click', () => { st.pessoas++; tudo(); });
+
+// ---------- Quartos e conta ----------
+function desenharQuartos() {
+  const l = listaNoites(), geral = regraGeral(l);
+  $('pessoas').textContent = st.pessoas;
+  $('menos').disabled = st.pessoas <= 1;
+  $('mais').disabled = st.pessoas >= 5;
+  const linhas = QUARTOS.map((r, q) => {
+    const a = avaliar(q, l), livre = !a.motivo && !geral;
+    if (!livre && st.quarto === q) st.quarto = null;
+    const preco = a.motivo ? '' : a.total ? brl(a.total) : `a partir de ${brl(r.base)}`;
+    return `<label class="quarto"><input type="radio" name="quarto" value="${q}" ${st.quarto === q ? 'checked' : ''} ${livre ? '' : 'disabled'}><b>${r.nome}</b><span class="preco">${preco}</span>
+      <p>${r.txt} Até ${r.cabe} pessoas.</p>${a.motivo ? `<p class="motivo">${a.motivo}</p>` : ''}</label>`;
+  }).join('');
+  $('quartos').innerHTML = '<legend>Quartos</legend>' + linhas;
+}
+$('quartos').addEventListener('change', (e) => { st.quarto = +e.target.value; desenharConta(); });
+
+function desenharConta() {
+  const l = listaNoites(), geral = regraGeral(l);
+  let html, pronto = false;
+  if (!st.ini) html = '<p class="guia">Escolha o dia de entrada e o de saída no calendário.</p>';
+  else if (!st.fim) html = `<p class="guia">Entrada em ${curta(st.ini)}. Agora escolha a saída.</p>`;
+  else if (geral) html = `<p class="guia">${geral}</p>`;
+  else {
+    const periodo = `<dt>Entrada</dt><dd>${curta(st.ini)}, 14h</dd><dt>Saída</dt><dd>${curta(st.fim)}, 12h</dd><dt>Hóspedes</dt><dd>${st.pessoas}</dd>`;
+    if (st.quarto === null) html = `<dl>${periodo}</dl><p class="guia">${plural(l.length, 'diária', 'diárias')}. Agora escolha o quarto.</p>`;
+    else {
+      const a = avaliar(st.quarto, l);
+      html = `<dl>${periodo}<dt>Quarto</dt><dd>${QUARTOS[st.quarto].nome}</dd>` +
+        (a.comuns ? `<dt>${plural(a.comuns, 'noite', 'noites')} de domingo a quinta</dt><dd>${brl(a.vComuns)}</dd>` : '') +
+        (a.fds ? `<dt>${plural(a.fds, 'noite', 'noites')} de sexta e sábado</dt><dd>${brl(a.vFds)}</dd>` : '') +
+        (a.extra ? `<dt>${plural(st.pessoas - 2, 'hóspede', 'hóspedes')} além de dois</dt><dd>${brl(a.extra)}</dd>` : '') +
+        `</dl><p class="total"><span>Total</span><b>${brl(a.total)}</b></p>` +
+        `<p class="sinal">Sinal de ${brl(Math.round(a.total * .3))} por Pix para confirmar. O restante, na chegada.${l.some(alta) ? ' Datas de alta temporada.' : ''}</p>`;
+      pronto = true;
+    }
+  }
+  $('conta').innerHTML = html;
+  $('r-ir').disabled = !pronto;
+}
+function tudo() { desenharCalendario(); desenharQuartos(); desenharConta(); }
+
+// ---------- Pedido ----------
+const mascara = (v) => {
+  const d = v.replace(/\D/g, '').slice(0, 11);
+  if (d.length < 3) return d;
+  if (d.length < 7) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  const corte = d.length === 11 ? 7 : 6;
+  return `(${d.slice(0, 2)}) ${d.slice(2, corte)}-${d.slice(corte)}`;
+};
+$('r-fone').addEventListener('input', (e) => { e.target.value = mascara(e.target.value); });
+$('pedido').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const nome = $('r-nome'), fone = $('r-fone');
+  [nome, fone].forEach((c) => c.removeAttribute('aria-invalid'));
+  const erro = (c, t) => { c.setAttribute('aria-invalid', 'true'); c.focus(); $('r-ok').textContent = t; $('r-msg').hidden = true; };
+  if (nome.value.trim().length < 3) return erro(nome, 'Digite seu nome completo.');
+  if (fone.value.replace(/\D/g, '').length < 10) return erro(fone, 'Digite o WhatsApp com DDD, por exemplo (14) 91234-5678.');
+  const l = listaNoites(), a = avaliar(st.quarto, l);
+  const texto = `Olá! Quero fazer uma reserva.\nQuarto: ${QUARTOS[st.quarto].nome}\nEntrada: ${longa(new Date(st.ini))}\nSaída: ${longa(new Date(st.fim))} (${plural(l.length, 'diária', 'diárias')})\nHóspedes: ${st.pessoas}\nTotal: ${brl(a.total)}\nNome: ${nome.value.trim()}`;
+  $('r-ok').textContent = 'É uma demonstração e nada foi enviado. A pousada receberia esta mensagem no WhatsApp:';
+  $('r-msg').innerHTML = '<p class="mensagem"></p>';
+  $('r-msg').firstChild.textContent = texto;
+  $('r-msg').hidden = false;
+});
+
+tudo();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-X+Saaw+GVKx2ddZkikLbrz0ut/oUvdUmF0KlUh9MJ6Y='; style-src 'sha256-s2CewMdq2hPP5Iv1LZByal+LMXCc6epOFm5TQ3ed4T8=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queiroga &amp; Amarante Advogados</title>
+<meta name="description" content="Site demonstrativo de um escritório de advocacia fictício: triagem do caso com lista de documentos, áreas de atuação, equipe e agendamento da primeira conversa.">
+<link rel="canonical" href="https://greghiapm.github.io/projetos/advocacia/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://greghiapm.github.io/projetos/advocacia/">
+<meta property="og:title" content="Queiroga &amp; Amarante Advogados">
+<meta property="og:description" content="Site demonstrativo de um escritório de advocacia fictício: triagem do caso com lista de documentos, áreas de atuação, equipe e agendamento da primeira conversa.">
+<meta property="og:image" content="https://greghiapm.github.io/assets/previas/advocacia.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--papel:#F5F7F4;--branco:#fff;--verde:#163A33;--verde2:#245A4E;--vinho:#7B2434;--tinta:#14211E;--suave:#55645F;--linha:#D2DAD5;--lavado:#E6EDE9}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Crimson Pro",Georgia,serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(40px,5.2vw,66px)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:25px}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.faixa{padding-block:clamp(48px,7vw,96px)}
+.lead{font-size:19px;color:var(--suave);max-width:58ch;margin-top:16px}
+:focus-visible{outline:3px solid var(--vinho);outline-offset:3px}
+
+.aviso{background:var(--tinta);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.topo{position:sticky;top:0;z-index:5;background:var(--branco);border-bottom:1px solid var(--linha)}
+.topo .in{display:flex;align-items:center;gap:26px;min-height:68px}
+.marca{font:600 25px "Crimson Pro",Georgia,serif;text-decoration:none;margin-right:auto;line-height:1.05}
+.marca span{font:500 13px Figtree,sans-serif;color:var(--suave);display:block}
+.links{display:flex;gap:24px}
+.links a{text-decoration:none;font-weight:500;padding-block:10px}
+.links a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:3px;border:0;background:var(--verde);color:#fff;font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--verde2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.claro{background:transparent;color:var(--verde);box-shadow:inset 0 0 0 1.5px var(--verde)}
+.btn.claro:hover{background:var(--lavado)}
+.texto{background:none;border:0;padding:10px 0;font:500 16px Figtree,sans-serif;color:var(--suave);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+.abre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:clamp(28px,5vw,72px);align-items:start}
+.abre .contato{margin-top:30px;display:grid;gap:4px;color:var(--suave)}
+.abre .contato b{color:var(--tinta);font-weight:600}
+
+/* Folha de papel almaço: a linha vermelha da margem é a marca do escritório. */
+.folha{background:var(--branco);border:1px solid var(--linha);padding:28px 26px 26px 52px;position:relative;box-shadow:0 18px 40px -28px rgba(22,58,51,.55)}
+.folha::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:1.5px;background:var(--vinho);opacity:.55}
+.passo{font-size:14px;color:var(--suave);font-weight:500}
+.folha h2{font-size:32px;margin:2px 0 14px}
+.ops{list-style:none;margin:0;padding:0}
+.ops button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 0;background:none;border:0;border-bottom:1px solid var(--linha);font:500 17px Figtree,sans-serif;color:var(--tinta);text-align:left;cursor:pointer}
+.ops li:first-child button{border-top:1px solid var(--linha)}
+.ops button::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--vinho);border-top:2px solid var(--vinho);transform:rotate(45deg);margin-right:4px}
+.ops button:hover{background:var(--papel)}
+.lista{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:2px}
+.lista label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--linha);cursor:pointer}
+.lista input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--verde);flex:none}
+.lista input:checked+span{color:var(--suave);text-decoration:line-through}
+.prazo{border-left:3px solid var(--vinho);background:#F8EEF0;padding:12px 14px;font-size:16px;margin-bottom:18px}
+.prazo b{display:block;color:var(--vinho)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.status{min-height:1.6em;font-size:15px;color:var(--verde2);margin-top:8px}
+
+.areas{margin-top:34px;border-top:1.5px solid var(--tinta)}
+.area{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--linha);align-items:baseline}
+.area p:last-child{color:var(--suave);font-size:16px}
+
+.branca{background:var(--branco);border-block:1px solid var(--linha)}
+.etapas{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);counter-reset:e}
+.etapas li{counter-increment:e;border-top:1.5px solid var(--tinta);padding-top:14px}
+.etapas li::before{content:counter(e);font:600 44px/1 "Crimson Pro",Georgia,serif;color:var(--vinho);display:block;margin-bottom:8px}
+.etapas p{color:var(--suave);margin-top:6px}
+
+.equipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:36px}
+.pessoa .mono{width:92px;height:112px;background:var(--lavado);display:grid;place-items:center;font:600 40px "Crimson Pro",Georgia,serif;color:var(--verde);margin-bottom:16px}
+.pessoa .papel{color:var(--vinho);font-weight:600;margin:2px 0 8px}
+.pessoa p{color:var(--suave)}
+.pessoa small{display:block;margin-top:10px;font-size:14px;color:var(--suave)}
+
+.escura{background:var(--verde);color:#fff}
+.escura .lead{color:#C9DAD4}
+.agenda{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:34px;align-items:start}
+.painel{background:var(--branco);color:var(--tinta);padding:clamp(18px,2.6vw,28px)}
+.painel h3{font-size:22px;margin:22px 0 10px}
+.painel h3:first-child{margin-top:0}
+.dias{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.dias button,.horas button{border:1.5px solid var(--linha);background:var(--branco);color:var(--tinta);border-radius:3px;cursor:pointer;font-family:Figtree,sans-serif}
+.dias button{padding:8px 4px;display:grid;gap:0;justify-items:center;min-height:68px;font-size:14px;color:var(--suave)}
+.dias button b{font:600 26px/1.1 "Crimson Pro",Georgia,serif;color:var(--tinta)}
+.horas{display:flex;flex-wrap:wrap;gap:8px}
+.horas button{min-height:46px;padding:0 18px;font-weight:600;font-size:16px}
+.horas button:disabled{opacity:.4;text-decoration:line-through;cursor:default}
+.dias button[aria-pressed=true],.horas button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+.dias button[aria-pressed=true] b{color:#fff}
+.modo{display:flex;gap:22px;flex-wrap:wrap;border:0;padding:0;margin:0}
+.modo label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.modo input{width:20px;height:20px;accent-color:var(--verde)}
+.campos{display:grid;gap:14px}
+.campos label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.campos input:not([type=checkbox]),.campos select{font:16px Figtree,sans-serif;min-height:48px;padding:10px 12px;border:1.5px solid var(--linha);border-radius:3px;background:var(--branco);color:var(--tinta);width:100%}
+.campos [aria-invalid=true]{border-color:var(--vinho)}
+.campos .aceite{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;color:var(--suave)}
+.campos .aceite input{width:20px;height:20px;margin-top:2px;accent-color:var(--verde);flex:none}
+.resumo{font-size:16px;color:var(--suave)}
+.resumo b{color:var(--tinta)}
+#ag-ok{min-height:1.6em;font-size:15px;color:var(--vinho);font-weight:500}
+
+.perguntas{max-width:780px;margin-top:28px;border-top:1.5px solid var(--tinta)}
+.perguntas details{border-bottom:1px solid var(--linha)}
+.perguntas summary{cursor:pointer;padding:18px 0;font:600 22px "Crimson Pro",Georgia,serif;list-style-position:outside}
+.perguntas details p{padding:0 0 20px;color:var(--suave);max-width:66ch}
+
+footer{background:var(--tinta);color:#fff;padding-block:44px}
+footer .in{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:28px}
+footer .marca span,footer p{color:#B8C6C1}
+footer p{font-size:15px}
+footer b{display:block;color:#fff;font-weight:600;margin-bottom:4px}
+footer .fim{grid-column:1/-1;border-top:1px solid #33433F;padding-top:18px;font-size:14px}
+
+@media(max-width:900px){
+  .abre,.agenda{grid-template-columns:minmax(0,1fr)}
+  .area{grid-template-columns:minmax(0,1fr)}
+  .etapas,.equipe{grid-template-columns:minmax(0,1fr)}
+  footer .in{grid-template-columns:minmax(0,1fr)}
+  .links{display:none}
+  .folha{padding-left:44px}.folha::before{left:24px}
+}
+@media(max-width:480px){.topo .in{gap:12px}.topo .btn{padding:0 12px;font-size:15px;min-height:44px}.marca{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aviso">Site demonstrativo de portfólio. O escritório e os advogados são fictícios e nenhum dado é enviado.</div>
+
+<nav class="topo" aria-label="Principal"><div class="in">
+  <a class="marca" href="#inicio">Queiroga &amp; Amarante <span>Advogados</span></a>
+  <span class="links"><a href="#areas">Áreas</a><a href="#consulta">Primeira conversa</a><a href="#equipe">Equipe</a></span>
+  <a class="btn" href="#agendar">Agendar conversa</a>
+</div></nav>
+
+<main>
+<header id="inicio" class="faixa"><div class="in abre">
+  <div>
+    <h1>Conte o que aconteceu e veja por onde começar</h1>
+    <p class="lead">Atendemos famílias, trabalhadores e consumidores do interior paulista. Responda duas perguntas e saia com a lista de documentos para a primeira conversa.</p>
+    <p class="contato"><span><b>Atendimento</b> de segunda a sexta, das 9h às 18h</span><span><b>Presencial ou por vídeo</b>, você escolhe ao agendar</span><span><b>Telefone</b> (14) 3555-0142</span></p>
+  </div>
+  <section class="folha" aria-labelledby="tri-t">
+    <p class="passo" id="tri-p">Passo 1 de 3</p>
+    <h2 id="tri-t" tabindex="-1">O que aconteceu?</h2>
+    <div id="tri"></div>
+    <p class="status" id="tri-ok" role="status"></p>
+  </section>
+</div></header>
+
+<section id="areas" class="faixa branca"><div class="in">
+  <h2>Áreas em que atuamos</h2>
+  <p class="lead">Cuidamos de poucos assuntos para conhecer bem cada um deles.</p>
+  <div class="areas" id="lista-areas"></div>
+</div></section>
+
+<section id="consulta" class="faixa"><div class="in">
+  <h2>Como é a primeira conversa</h2>
+  <p class="lead">Dura cerca de 40 minutos e serve para você entender a situação antes de decidir qualquer coisa.</p>
+  <ol class="etapas">
+    <li><h3>Você conta o caso</h3><p>No seu ritmo e com os documentos que tiver em mãos. O que faltar, a gente diz como conseguir.</p></li>
+    <li><h3>Explicamos os caminhos</h3><p>Quais são as opções, o que cada uma exige, os riscos e os prazos, em linguagem do dia a dia.</p></li>
+    <li><h3>Você decide com calma</h3><p>Os honorários vão por escrito antes de qualquer contrato. Ninguém assina nada no mesmo dia por obrigação.</p></li>
+  </ol>
+</div></section>
+
+<section id="equipe" class="faixa branca"><div class="in">
+  <h2>Quem vai atender você</h2>
+  <div class="equipe">
+    <article class="pessoa"><div class="mono" aria-hidden="true">HQ</div><h3>Helena Queiroga</h3><p class="papel">Família e sucessões</p><p>Sócia. Conduz divórcios, guarda, pensão e inventários, com preferência pelo acordo quando ele protege quem precisa.</p><small>OAB/SP 000.000 (número de exemplo)</small></article>
+    <article class="pessoa"><div class="mono" aria-hidden="true">RA</div><h3>Rui Amarante</h3><p class="papel">Trabalhista e previdenciário</p><p>Sócio. Atua em rescisões, verbas não pagas e benefícios negados pelo INSS, do pedido administrativo à ação judicial.</p><small>OAB/SP 000.000 (número de exemplo)</small></article>
+    <article class="pessoa"><div class="mono" aria-hidden="true">LB</div><h3>Lívia Brandão</h3><p class="papel">Consumidor</p><p>Advogada associada. Cuida de cobranças indevidas, negativas de plano de saúde e problemas com compras e bancos.</p><small>OAB/SP 000.000 (número de exemplo)</small></article>
+  </div>
+</div></section>
+
+<section id="agendar" class="faixa escura"><div class="in">
+  <h2>Agende a primeira conversa</h2>
+  <p class="lead">Escolha o assunto, o dia e o horário. A confirmação chega pelo WhatsApp.</p>
+  <div class="agenda">
+    <div class="painel">
+      <h3 id="t-dia">Dia</h3>
+      <div class="dias" id="ag-dias" role="group" aria-labelledby="t-dia"></div>
+      <h3 id="t-hora">Horário</h3>
+      <div class="horas" id="ag-horas" role="group" aria-labelledby="t-hora"></div>
+      <h3 id="t-modo">Como prefere conversar</h3>
+      <fieldset class="modo" aria-labelledby="t-modo">
+        <label><input type="radio" name="modo" value="no escritório" checked>No escritório</label>
+        <label><input type="radio" name="modo" value="por vídeo">Por vídeo</label>
+      </fieldset>
+    </div>
+    <form class="painel campos" id="ag-form" novalidate>
+      <label for="ag-area">Assunto<select id="ag-area"></select></label>
+      <label for="ag-nome">Seu nome<input id="ag-nome" autocomplete="name"></label>
+      <label for="ag-fone">WhatsApp<input id="ag-fone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(14) 90000-0000"></label>
+      <label class="aceite"><input type="checkbox" id="ag-aceite"><span>Autorizo o uso destes dados só para marcar e confirmar a conversa.</span></label>
+      <p class="resumo" id="ag-resumo"></p>
+      <button class="btn" type="submit">Pedir agendamento</button>
+      <p id="ag-ok" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+<section class="faixa"><div class="in">
+  <h2>Dúvidas comuns</h2>
+  <div class="perguntas">
+    <details><summary>Preciso levar todos os documentos da lista?</summary><p>Não. Leve o que tiver. Na conversa a gente diz quais fazem falta e como pedir a segunda via de cada um.</p></details>
+    <details><summary>O que eu contar fica entre nós?</summary><p>Fica. O sigilo profissional vale desde o primeiro contato, mesmo que você decida não contratar o escritório.</p></details>
+    <details><summary>Quanto tempo o processo vai levar?</summary><p>Depende do tipo de caso e da vara. Ninguém consegue prometer data, mas dá para explicar as etapas e o prazo que cada uma costuma ter.</p></details>
+    <details><summary>Dá para resolver sem ir ao fórum?</summary><p>Muitas vezes, sim. Acordos, cartório e pedidos administrativos resolvem boa parte dos casos de família, inventário e INSS.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <div><span class="marca">Queiroga &amp; Amarante <span>Advogados</span></span></div>
+  <p><b>Onde estamos</b>Rua das Paineiras, 142, sala 3<br>Centro (endereço de exemplo)</p>
+  <p><b>Fale com a gente</b>(14) 3555-0142<br>Segunda a sexta, das 9h às 18h</p>
+  <p class="fim">Projeto demonstrativo de portfólio: o escritório não existe e os textos e prazos são ilustrativos e não substituem a orientação de um advogado. <a href="../../index.html#projetos">Voltar ao portfólio</a></p>
+</div></footer>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+
+// ---------- Triagem: situação -> detalhe -> lista de documentos ----------
+const CASOS = [
+  { rot: 'Saí ou fui demitido do trabalho', area: 'Trabalhista', adv: 'Rui Amarante',
+    oque: 'Rescisão, verbas não pagas, horas extras e reconhecimento de vínculo.',
+    comuns: 'Demissão sem acerto, trabalho sem registro, acidente de trabalho.',
+    perg: 'Como terminou o contrato?',
+    ops: [['Fui demitido sem justa causa'], ['Pedi demissão'], ['Fui demitido por justa causa', 'Carta ou comunicado da justa causa'], ['Ainda trabalho, mas há algo errado', 'Registros de ponto ou mensagens com a chefia']],
+    docs: ['Carteira de trabalho (a digital também serve)', 'Termo de rescisão, se já recebeu', 'Três últimos holerites', 'Extrato do FGTS'],
+    prazo: 'Depois que o contrato termina, o prazo para entrar com ação trabalhista é de 2 anos, e só é possível cobrar os últimos 5 anos.' },
+  { rot: 'Separação, pensão ou guarda', area: 'Família', adv: 'Helena Queiroga',
+    oque: 'Divórcio, união estável, pensão alimentícia, guarda e convivência.',
+    comuns: 'Divórcio em cartório, revisão de pensão, regulamentação de visitas.',
+    perg: 'O que você precisa resolver?',
+    ops: [['Divórcio', 'Lista de bens e dívidas do casal'], ['Pensão alimentícia', 'Gastos mensais da criança (escola, saúde, alimentação)'], ['Guarda e convivência'], ['União estável', 'Provas da vida em comum: contas, fotos, contrato de aluguel']],
+    docs: ['Certidão de casamento ou escritura de união estável', 'Certidão de nascimento dos filhos', 'Comprovantes de renda dos dois', 'Comprovante de residência'],
+    prazo: 'Quando há acordo, em muitos casos o divórcio pode ser feito em cartório, sem processo.' },
+  { rot: 'Faleceu alguém da família', area: 'Sucessões', adv: 'Helena Queiroga',
+    oque: 'Inventário judicial e em cartório, testamento e planejamento da herança.',
+    comuns: 'Inventário com imóvel, saque de valores, herdeiro que mora longe.',
+    perg: 'Os herdeiros estão de acordo?',
+    ops: [['Sim, todos de acordo'], ['Não há acordo', 'Mensagens ou documentos que mostrem o ponto de divergência'], ['Ainda não conversamos']],
+    docs: ['Certidão de óbito', 'Documentos pessoais de todos os herdeiros', 'Certidão de casamento de quem faleceu', 'Matrículas de imóveis, documentos de veículos e extratos bancários', 'Testamento, se houver'],
+    prazo: 'O inventário deve ser aberto em até 2 meses do falecimento. Depois disso, o estado pode cobrar multa sobre o imposto.' },
+  { rot: 'O INSS negou ou cortou meu benefício', area: 'Previdenciário', adv: 'Rui Amarante',
+    oque: 'Aposentadorias, benefícios por incapacidade, pensão por morte e BPC.',
+    comuns: 'Tempo de contribuição não reconhecido, perícia negada, benefício cortado.',
+    perg: 'Qual benefício?',
+    ops: [['Aposentadoria'], ['Auxílio por incapacidade', 'Laudos, exames e receitas médicas'], ['Pensão por morte', 'Certidão de óbito e prova do vínculo com quem faleceu'], ['BPC (LOAS)', 'Comprovantes de renda de todos da casa']],
+    docs: ['Carta de indeferimento ou de cessação', 'Extrato CNIS, emitido no Meu INSS', 'Carteiras de trabalho e carnês de contribuição', 'Documento com foto e CPF'],
+    prazo: 'O recurso ao próprio INSS tem prazo de 30 dias a partir da decisão.' },
+  { rot: 'Problema com compra, banco ou plano de saúde', area: 'Consumidor', adv: 'Lívia Brandão',
+    oque: 'Cobranças indevidas, negativas de cobertura, produtos e serviços com defeito.',
+    comuns: 'Nome negativado por engano, cirurgia negada, voo cancelado.',
+    perg: 'Com quem é o problema?',
+    ops: [['Loja ou site', 'Fotos do produto ou do defeito'], ['Banco ou cartão', 'Extratos e faturas do período'], ['Plano de saúde', 'Pedido médico e negativa por escrito'], ['Companhia aérea', 'Cartões de embarque e recibos de gastos extras']],
+    docs: ['Nota fiscal, contrato ou fatura', 'Protocolos de atendimento', 'Prints de conversas e e-mails'],
+    prazo: 'Para reclamar de defeito aparente, o prazo é de 30 dias em produtos não duráveis e de 90 dias nos duráveis.' },
+];
+
+let caso = null, opcao = null;
+const cabecalho = (passo, titulo, foco) => { $('tri-p').textContent = `Passo ${passo} de 3`; $('tri-t').textContent = titulo; $('tri-ok').textContent = ''; if (foco) $('tri-t').focus(); };
+
+function passo1(foco) {
+  caso = opcao = null;
+  cabecalho(1, 'O que aconteceu?', foco);
+  $('tri').innerHTML = '<ul class="ops">' + CASOS.map((c, i) => `<li><button type="button" data-caso="${i}">${c.rot}</button></li>`).join('') + '</ul>';
+}
+function passo2() {
+  cabecalho(2, caso.perg, true);
+  $('tri').innerHTML = '<ul class="ops">' + caso.ops.map((o, i) => `<li><button type="button" data-op="${i}">${o[0]}</button></li>`).join('') +
+    '</ul><button type="button" class="texto" data-voltar>Voltar</button>';
+}
+const documentos = () => [...caso.docs, ...(opcao[1] ? [opcao[1]] : [])];
+function passo3() {
+  cabecalho(3, 'Leve para a primeira conversa', true);
+  $('tri').innerHTML = '<ul class="lista">' + documentos().map((d) => `<li><label><input type="checkbox"><span>${d}</span></label></li>`).join('') + '</ul>' +
+    `<p class="prazo"><b>Fique de olho no prazo</b>${caso.prazo} Prazo ilustrativo desta demonstração: confirme sempre com um advogado.</p>` +
+    '<div class="acoes"><button type="button" class="btn" data-agendar>Agendar conversa sobre isso</button>' +
+    '<button type="button" class="btn claro" data-copiar>Copiar lista</button><button type="button" class="texto" data-voltar>Recomeçar</button></div>';
+}
+$('tri').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.caso) { caso = CASOS[+b.dataset.caso]; passo2(); }
+  else if (b.dataset.op) { opcao = caso.ops[+b.dataset.op]; passo3(); }
+  else if ('voltar' in b.dataset) passo1(true);
+  else if ('copiar' in b.dataset) {
+    const texto = `Documentos para a conversa (${caso.area}):\n` + documentos().map((d) => '- ' + d).join('\n');
+    const dizer = (t) => { $('tri-ok').textContent = t; };
+    if (navigator.clipboard) navigator.clipboard.writeText(texto).then(() => dizer('Lista copiada. Cole no seu bloco de notas ou no WhatsApp.'), () => dizer('Não foi possível copiar. Selecione a lista e copie manualmente.'));
+    else dizer('Seu navegador não permite copiar por aqui. Selecione a lista e copie manualmente.');
+  } else if ('agendar' in b.dataset) {
+    $('ag-area').value = caso.area;
+    resumir();
+    $('agendar').scrollIntoView();
+    $('ag-dias').querySelector('button').focus({ preventScroll: true });
+  }
+});
+
+// ---------- Áreas (mesma fonte de dados da triagem) ----------
+$('lista-areas').innerHTML = CASOS.map((c) => `<div class="area"><h3>${c.area}</h3><p>${c.oque}</p><p>Casos comuns: ${c.comuns.charAt(0).toLowerCase() + c.comuns.slice(1)}</p></div>`).join('');
+
+// ---------- Agendamento ----------
+const HORAS = ['9h', '10h30', '14h', '15h30', '17h'];
+const FERIADOS = ['1/1', '21/4', '1/5', '7/9', '12/10', '2/11', '15/11', '20/11', '25/12'];
+const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+const dias = [];
+for (const d = new Date(hoje); dias.length < 10;) {
+  d.setDate(d.getDate() + 1);
+  if (d.getDay() % 6 && !FERIADOS.includes(`${d.getDate()}/${d.getMonth() + 1}`)) dias.push(new Date(d));
+}
+// Horários ocupados de exemplo: sempre os mesmos para o mesmo dia.
+const ocupado = (d, i) => (d.getDate() * 5 + d.getMonth() * 3 + i * 7) % 4 === 0 || (d.getDate() + i * 2) % 7 === 0;
+const ag = { dia: 0, hora: null };
+const porExtenso = (d) => d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+
+function desenharDias() {
+  $('ag-dias').innerHTML = dias.map((d, i) => `<button type="button" data-dia="${i}" aria-pressed="${ag.dia === i}" aria-label="${porExtenso(d)}">${d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')}<b>${d.getDate()}</b>${d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</button>`).join('');
+}
+function desenharHoras() {
+  const d = dias[ag.dia];
+  $('ag-horas').innerHTML = HORAS.map((h, i) => `<button type="button" data-hora="${h}" ${ocupado(d, i) ? 'disabled aria-label="' + h + ', ocupado"' : ''} aria-pressed="${ag.hora === h}">${h}</button>`).join('');
+}
+function resumir() {
+  const c = CASOS.find((x) => x.area === $('ag-area').value);
+  const modo = document.querySelector('[name=modo]:checked').value;
+  $('ag-resumo').innerHTML = ag.hora
+    ? `<b>${porExtenso(dias[ag.dia])}, às ${ag.hora}</b>, ${modo}, com ${c.adv}.`
+    : `Conversa ${modo} com ${c.adv}. Escolha um horário livre.`;
+}
+$('ag-area').innerHTML = CASOS.map((c) => `<option>${c.area}</option>`).join('');
+$('ag-area').addEventListener('change', resumir);
+document.querySelectorAll('[name=modo]').forEach((r) => r.addEventListener('change', resumir));
+$('ag-dias').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  ag.dia = +b.dataset.dia; ag.hora = null;
+  desenharDias(); desenharHoras(); resumir();
+  $('ag-dias').querySelector(`[data-dia="${ag.dia}"]`).focus();
+});
+$('ag-horas').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  ag.hora = b.dataset.hora;
+  desenharHoras(); resumir();
+  $('ag-horas').querySelector(`[data-hora="${ag.hora}"]`).focus();
+});
+
+const mascara = (v) => {
+  const d = v.replace(/\D/g, '').slice(0, 11);
+  if (d.length < 3) return d;
+  if (d.length < 7) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  const corte = d.length === 11 ? 7 : 6;
+  return `(${d.slice(0, 2)}) ${d.slice(2, corte)}-${d.slice(corte)}`;
+};
+$('ag-fone').addEventListener('input', (e) => { e.target.value = mascara(e.target.value); });
+
+$('ag-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const nome = $('ag-nome'), fone = $('ag-fone'), aceite = $('ag-aceite');
+  [nome, fone].forEach((c) => c.removeAttribute('aria-invalid'));
+  const erro = (campo, texto) => { if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); } $('ag-ok').textContent = texto; };
+  if (!ag.hora) return erro(null, 'Escolha um horário livre antes de pedir o agendamento.');
+  if (nome.value.trim().length < 3) return erro(nome, 'Digite seu nome completo.');
+  const digitos = fone.value.replace(/\D/g, '').length;
+  if (digitos < 10) return erro(fone, 'Digite o WhatsApp com DDD, por exemplo (14) 91234-5678.');
+  if (!aceite.checked) { aceite.focus(); return erro(null, 'Marque a autorização para usarmos seus dados no agendamento.'); }
+  $('ag-ok').textContent = `Pedido montado para ${porExtenso(dias[ag.dia])}, às ${ag.hora}. Este site é uma demonstração e nada foi enviado.`;
+});
+
+passo1(false);
+desenharDias(); desenharHoras(); resumir();
+}
+</script>
+</body>
+</html>

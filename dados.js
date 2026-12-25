@@ -127,6 +127,33 @@ const DADOS = {
       imagem: "assets/morada-serra.svg",
     },
     {
+      titulo: "Queiroga & Amarante · Site de escritório de advocacia",
+      descricao:
+        "Escritório fictício em que o visitante responde a três passos e sai com a lista de documentos do caso dele. Depois escolhe assunto, dia, horário e atendimento presencial ou por vídeo, já com o advogado da área.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "Content Security Policy"],
+      demo: "projetos/advocacia/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/advocacia",
+      imagem: "assets/advocacia.jpg",
+    },
+    {
+      titulo: "Pousada Remanso · Diárias e pedido de reserva",
+      descricao:
+        "Pousada fictícia com calendário de datas livres e ocupadas, preço de fim de semana e de alta temporada, mínimo de noites, hóspede extra e pedido de reserva montado como mensagem de WhatsApp.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Content Security Policy"],
+      demo: "projetos/pousada/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/pousada",
+      imagem: "assets/pousada.jpg",
+    },
+    {
+      titulo: "Jatobá Bar e Quintal · Agenda da semana",
+      descricao:
+        "Página única de um bar fictício em que o título é o evento de hoje. No modo dono, dá para incluir, editar e tirar eventos, repetir a semana anterior e gerar o texto pronto para o WhatsApp.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Content Security Policy"],
+      demo: "projetos/agenda/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/agenda",
+      imagem: "assets/agenda.jpg",
+    },
+    {
       titulo: "Trilha Aquarela · Landing page de curso e área de membros",
       descricao:
         "Página de vendas de um curso online fictício, com vídeo de apresentação, conteúdo em acordeão com carga " +

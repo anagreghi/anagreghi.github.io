@@ -126,6 +126,33 @@ const DADOS = {
       imagem: "../assets/morada-serra.svg",
     },
     {
+      titulo: "Queiroga & Amarante · Law firm website",
+      descricao:
+        "Fictional law firm where visitors answer a three-step intake and leave with the document list for their case. They then pick a topic, day, time and an in-person or video meeting with the lawyer for that area. In Portuguese.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "Content Security Policy"],
+      demo: "../projetos/advocacia/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/advocacia",
+      imagem: "../assets/advocacia.jpg",
+    },
+    {
+      titulo: "Pousada Remanso · Room rates and booking requests",
+      descricao:
+        "Fictional riverside inn with a calendar of free and taken dates, weekend and high-season prices, minimum stay, extra guest and a booking request composed as a WhatsApp message. In Portuguese.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Content Security Policy"],
+      demo: "../projetos/pousada/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/pousada",
+      imagem: "../assets/pousada.jpg",
+    },
+    {
+      titulo: "Jatobá Bar e Quintal · Weekly events page",
+      descricao:
+        "One-page site for a fictional bar whose headline is today's event. In owner mode you can add, edit and remove events, repeat the previous week and generate text ready for WhatsApp. In Portuguese.",
+      tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Content Security Policy"],
+      demo: "../projetos/agenda/index.html",
+      codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/agenda",
+      imagem: "../assets/agenda.jpg",
+    },
+    {
       titulo: "Trilha Aquarela · Course landing page and members area",
       descricao:
         "Sales page for a fictional online course, with an intro video, accordion syllabus with computed course hours, " +
