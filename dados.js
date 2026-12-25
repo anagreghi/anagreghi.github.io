@@ -6,20 +6,25 @@
 const DADOS = {
   idioma: "pt-BR",
   // Textos fixos usados pelo script.js e pelo gerar.mjs.
-  rotulos: { verOnline: "Ver online ↗", codigo: "Código ↗", fotoDe: "Foto de", maisProjetos: "Ver mais projetos" },
+  rotulos: { verOnline: "Ver online ↗", codigo: "Código ↗", fotoDe: "Foto de", maisProjetos: "Ver mais projetos", queroUm: "Quero um assim" },
   nome: "Ana Paula Mourão Greghi",
   cargo: "Desenvolvedora Full Stack",
+  chamada: "Sites, lojas virtuais e sistemas web para pequenos negócios",
   resumo:
-    "Engenheira de Software formada pela UTFPR. Construo APIs e interfaces web responsivas " +
-    "com C#/.NET, JavaScript e PHP, do back-end à tela que o usuário vê.",
+    "Escolha um modelo parecido com o seu negócio e eu adapto à sua marca, aos seus produtos e ao jeito como você atende. Sou engenheira de software formada pela UTFPR e atendo de Piraju (SP), de forma remota.",
+
+  // Mensagens que já vão escritas no WhatsApp. {modelo} é trocado pelo "modelo" de cada projeto.
+  mensagens: {
+    geral: "Olá, Ana Paula! Vi o seu site e quero conversar sobre um projeto.",
+    modelo: "Olá, Ana Paula! Vi o seu modelo de {modelo} e quero um orçamento.",
+  },
 
   // O que aparece no Google, nas respostas de IA e ao compartilhar o link.
   busca: {
     endereco: "https://greghiapm.github.io/",
-    titulo: "Ana Paula Mourão Greghi | Desenvolvedora Full Stack em Piraju, SP",
+    titulo: "Sites e lojas virtuais para pequenos negócios | Ana Paula Greghi, Piraju SP",
     descricao:
-      "Engenheira de Software formada pela UTFPR. Crio sites, lojas virtuais, painéis administrativos, " +
-      "sistemas web e APIs com C#/.NET, PHP e JavaScript. Atendimento remoto.",
+      "Sites, lojas virtuais, cardápios, agendamentos e sistemas web para pequenos negócios. Veja os modelos funcionando e peça o seu pelo WhatsApp. Atendimento remoto.",
     cidade: "Piraju",
     estado: "SP",
   },
@@ -47,14 +52,14 @@ const DADOS = {
   },
 
   // "destaque: true" aparece primeiro; os outros ficam em "Ver mais projetos". "links" e "aviso" são opcionais.
+  // "modelo" liga o botão "Quero um assim"; sem ele, o card não tem o botão.
   projetos: [
     {
       destaque: true,
       titulo: "Grão Norte · E-commerce completo com clube de assinatura",
+      modelo: "loja virtual com assinatura",
       descricao:
-        "Loja fictícia de cafés especiais de ponta a ponta: cadastro, carrinho com cupom e frete por CEP, checkout com Pix, " +
-        "cartão e boleto simulados e acompanhamento do pedido. Tem clube de assinatura com área " +
-        "exclusiva e painel de vendas com indicadores, gestão de pedidos e exportação em CSV.",
+        "Venda pela internet e receba todo mês de quem assina. O cliente compra ou assina sozinho, e você acompanha pedidos e vendas em um painel. Loja de cafés fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "Hash routing"],
       demo: "projetos/cafe/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/cafe",
@@ -63,11 +68,9 @@ const DADOS = {
     {
       destaque: true,
       titulo: "Morada Serra · Site de imobiliária",
+      modelo: "site de imobiliária",
       descricao:
-        "Imobiliária fictícia com busca por vários filtros guardados no link, mapa com pinos ligados à lista, " +
-        "favoritos e comparador, página do imóvel com galeria, simulador de financiamento SAC e Price, agendamento " +
-        "de visita com horários ocupados, anúncio de imóvel em etapas com estimativa de valor, alertas de busca e " +
-        "área do corretor com leads e cadastro de imóveis.",
+        "O cliente acha o imóvel pelo mapa e pelos filtros, simula o financiamento e marca a visita. Os contatos chegam organizados para o corretor. Imobiliária fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG"],
       demo: "projetos/morada-serra/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/morada-serra",
@@ -76,11 +79,9 @@ const DADOS = {
     {
       destaque: true,
       titulo: "Brasa & Massa · Cardápio digital e delivery",
+      modelo: "cardápio digital com delivery",
       descricao:
-        "Cardápio online de uma pizzaria fictícia: aberto ou fechado pelo horário de cada dia, agendamento quando " +
-        "está fechado, pizza meio a meio, adicionais com limite, pedido mínimo, cupons, taxa e tempo por bairro ou " +
-        "retirada, troco, pedido enviado ao WhatsApp já formatado, acompanhamento em tempo real e painel da cozinha " +
-        "com quadro de pedidos, item esgotado, pausa da loja e resumo do dia.",
+        "Receba o pedido pronto no WhatsApp, com taxa de entrega e troco calculados, sem anotar item por item. A cozinha acompanha tudo em um painel. Pizzaria fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Storage events", "SVG"],
       demo: "projetos/delivery/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/delivery",
@@ -89,10 +90,9 @@ const DADOS = {
     {
       destaque: true,
       titulo: "Acolher · Clínica com agendamento online",
+      modelo: "site de clínica com agendamento",
       descricao:
-        "Sistema completo de uma clínica de psicologia fictícia. No site, o paciente escolhe serviço, profissional, dia e " +
-        "horário; na API, a reserva é gravada com proteção contra horário duplicado, mesmo com pedidos simultâneos. A equipe " +
-        "tem um painel com acesso por profissional. Feriados nacionais, consentimento LGPD e regras cobertas por testes.",
+        "O paciente marca o horário sozinho e dois não caem na mesma vaga. A equipe vê a agenda em um painel com acesso por profissional. Clínica fictícia.",
       tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "xUnit", "Docker"],
       demo: "https://greghiapm.github.io/clinica-psicologia/",
       codigo: "https://github.com/greghiapm/clinica-psicologia",
@@ -106,11 +106,9 @@ const DADOS = {
     {
       destaque: true,
       titulo: "Trilha Aquarela · Landing page de curso e área de membros",
+      modelo: "página de curso com área de alunos",
       descricao:
-        "Página de vendas de um curso online fictício, com vídeo de apresentação, conteúdo em acordeão com carga " +
-        "horária calculada, depoimentos, contagem de lote, captura de leads com aviso LGPD e guia em PDF gerado no " +
-        "navegador, checkout simulado com cupom e parcelas, e área de membros com progresso, aulas, anotações, " +
-        "comentários, materiais para baixar, quiz por módulo, bônus liberado aos 50% e certificado com o nome do aluno.",
+        "Uma página para vender o seu curso e uma área para o aluno assistir, acompanhar o progresso e emitir o certificado. Curso e pagamento de demonstração.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "PDF"],
       demo: "projetos/curso/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/curso",
@@ -119,8 +117,9 @@ const DADOS = {
     {
       destaque: true,
       titulo: "Telhado Claro · Landing page de energia solar",
+      modelo: "página de captação de clientes",
       descricao:
-        "Landing page de captação de uma empresa fictícia: simulador que transforma a conta de luz em placas desenhadas no telhado, economia e prazo de retorno, e formulário em etapas com máscaras, validação, consentimento LGPD e origem da campanha.",
+        "O visitante faz a conta com os próprios números e já deixa o contato. Você recebe um pedido com as informações que precisa para responder. Empresa de energia solar fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "projetos/energia-solar/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",
@@ -128,8 +127,9 @@ const DADOS = {
     },
     {
       titulo: "Queiroga & Amarante · Site de escritório de advocacia",
+      modelo: "site de escritório de advocacia",
       descricao:
-        "Escritório fictício em que o visitante responde a três passos e sai com a lista de documentos do caso dele. Depois escolhe assunto, dia, horário e atendimento presencial ou por vídeo, já com o advogado da área.",
+        "O cliente chega à primeira conversa sabendo quais documentos levar e já com dia e horário escolhidos. Escritório fictício.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Content Security Policy"],
       demo: "projetos/advocacia/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/advocacia",
@@ -137,8 +137,9 @@ const DADOS = {
     },
     {
       titulo: "Pousada Remanso · Diárias e pedido de reserva",
+      modelo: "site de pousada com pedido de reserva",
       descricao:
-        "Pousada fictícia com calendário de datas livres e ocupadas, preço de fim de semana e de alta temporada, mínimo de noites, hóspede extra e pedido de reserva montado como mensagem de WhatsApp.",
+        "O hóspede vê as datas livres, sabe quanto vai pagar e manda o pedido de reserva pronto no WhatsApp. Pousada fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Content Security Policy"],
       demo: "projetos/pousada/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/pousada",
@@ -146,8 +147,9 @@ const DADOS = {
     },
     {
       titulo: "Jatobá Bar e Quintal · Agenda da semana",
+      modelo: "agenda da semana para bar",
       descricao:
-        "Página única de um bar fictício em que o título é o evento de hoje. No modo dono, dá para incluir, editar e tirar eventos, repetir a semana anterior e gerar o texto pronto para o WhatsApp.",
+        "Quem abre o site vê o que tem hoje. Você muda a programação pelo celular e já sai com o texto pronto para o WhatsApp. Bar fictício.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Content Security Policy"],
       demo: "projetos/agenda/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/agenda",
@@ -177,9 +179,9 @@ const DADOS = {
     },
     {
       titulo: "Restinga · Loja virtual em WooCommerce",
+      modelo: "loja virtual em WooCommerce",
       descricao:
-        "Loja fictícia de moda praia com tema e plugin próprios, sem construtor de páginas: filtro por peça, cor e tamanho, " +
-        "entrega calculada pelo CEP, cupom, frete grátis, CPF validado e desconto no Pix. Os pagamentos são simulados.",
+        "Loja de roupas em WordPress, que você atualiza sem depender de programador: filtros por cor e tamanho, entrega pelo CEP e desconto no Pix. Loja fictícia, com pagamentos simulados.",
       tecnologias: ["WordPress", "WooCommerce", "PHP", "JavaScript", "CSS"],
       demo: "https://playground.wordpress.net/?mode=seamless&blueprint-url=https://raw.githubusercontent.com/greghiapm/loja-restinga/main/blueprint.json",
       codigo: "https://github.com/greghiapm/loja-restinga",
@@ -188,11 +190,9 @@ const DADOS = {
     },
     {
       titulo: "Tribuna · Busca de palestrantes em Wix",
+      modelo: "site de agência com busca",
       descricao:
-        "Site demonstrativo de uma agência fictícia, com o conteúdo no Wix CMS: busca por tema, público e mês, " +
-        "classificação por aderência, carteira própria separada da rede, perfil de cada palestrante, lista de " +
-        "interesse com link para compartilhar, pedido já preenchido quando ninguém atende a tudo e registro " +
-        "das buscas sem resultado para a agência.",
+        "O cliente descreve o evento e recebe os nomes que mais combinam, com lista para compartilhar. O conteúdo é editado no Wix. Agência de palestrantes fictícia.",
       tecnologias: ["Wix Headless", "Wix CMS", "JavaScript", "HTML", "CSS"],
       demo: "https://headless-kthfjzqcqji-greghiapm-1409.wix-site-host.com",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/tribuna",
@@ -200,8 +200,9 @@ const DADOS = {
     },
     {
       titulo: "Caixa Certa · Catálogo B2B com planilha",
+      modelo: "catálogo de produtos",
       descricao:
-        "Catálogo de uma empresa fictícia de embalagens: encontra a menor caixa para a medida do produto, desenha cada caixa em escala, calcula preço por quantidade e monta orçamento. A planilha do fornecedor é validada e comparada com o catálogo antes de publicar.",
+        "O cliente informa a medida, encontra o produto certo e monta o orçamento sozinho. Você atualiza o catálogo por planilha. Empresa de embalagens fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "CSV"],
       demo: "projetos/embalagens/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/embalagens",
@@ -218,10 +219,9 @@ const DADOS = {
     },
     {
       titulo: "Folha Alta · Quiz de plantas",
+      modelo: "site com teste de recomendação",
       descricao:
-        "Quiz de recomendação para uma loja fictícia de plantas: quatro perguntas em etapas, pontuação de " +
-        "compatibilidade em porcentagem e alerta das espécies tóxicas para gatos e cães. A ilustração da " +
-        "janela muda conforme as respostas.",
+        "Um teste de quatro perguntas indica o produto certo para quem não sabe o que escolher. Loja de plantas fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "projetos/plantas/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/plantas",
@@ -229,11 +229,9 @@ const DADOS = {
     },
     {
       titulo: "Novelo · E-commerce de fios",
+      modelo: "loja virtual",
       descricao:
-        "Loja virtual fictícia de fios para tricô e crochê: catálogo com busca sem acento, filtros por " +
-        "categoria, fibra, espessura e preço, ordenação, página de produto com variações de cor e tamanho, " +
-        "calculadora de novelos por projeto, carrinho salvo no navegador com cupom e frete por CEP, e " +
-        "checkout em etapas até a confirmação do pedido.",
+        "Loja completa, da busca à confirmação do pedido, com uma calculadora que diz quanto comprar para cada projeto. Loja de fios fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "<dialog>", "SVG"],
       demo: "projetos/loja/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/loja",
@@ -241,10 +239,9 @@ const DADOS = {
     },
     {
       titulo: "Oficina Ladrilho · Galeria de antes e depois",
+      modelo: "site com galeria de antes e depois",
       descricao:
-        "Portfólio de obras de uma oficina fictícia de restauro: comparador de antes e depois arrastável e " +
-        "acessível por teclado, pisos gerados com padrões SVG, galeria filtrável e obra ampliada em modal " +
-        "com navegação.",
+        "Mostre o resultado do seu serviço: o visitante arrasta a imagem e compara o antes e o depois de cada obra. Oficina de restauro fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "clip-path"],
       demo: "projetos/ladrilho/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/ladrilho",
@@ -252,10 +249,9 @@ const DADOS = {
     },
     {
       titulo: "Ateliê Cedro · Configurador de violão",
+      modelo: "site com produto sob medida",
       descricao:
-        "Site de uma luthieria fictícia com configurador de produto: o visitante escolhe modelo, madeiras, " +
-        "roseta e acabamento, e o violão desenhado em SVG, o preço e o prazo mudam na hora. Inclui etapas " +
-        "da construção em gráfico de barras e fila de encomendas por trimestre.",
+        "O cliente monta o produto do jeito dele e vê o desenho, o preço e o prazo mudarem na hora. Ateliê de violões fictício.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "projetos/luthier/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/luthier",
@@ -263,10 +259,9 @@ const DADOS = {
     },
     {
       titulo: "Prensa · Personalizador de impressão",
+      modelo: "site para produtos personalizados",
       descricao:
-        "Oficina fictícia de letterpress em que o visitante digita o próprio texto e escolhe tipos, tinta e " +
-        "papel, vendo a prova impressa e os tipos espelhados no componedor. Tem calculadora de orçamento por " +
-        "tiragem e número de cores e agenda de oficinas com as próximas datas calculadas.",
+        "O cliente digita o texto, vê como a peça fica e já sai com o orçamento pela quantidade. Oficina de impressão fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Container queries"],
       demo: "projetos/tipografia/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/tipografia",
@@ -274,10 +269,9 @@ const DADOS = {
     },
     {
       titulo: "Guaraipo · Loja de mel nativo",
+      modelo: "loja virtual de produtos artesanais",
       descricao:
-        "Loja fictícia de mel de abelhas sem ferrão: prateleira ilustrada e navegável por teclado, perfil de " +
-        "sabor de cada mel, sacola em modal com quantidades e total, calendário de colheita e corte " +
-        "ilustrado de uma caixa de abelhas.",
+        "Vitrine para poucos produtos com história: cada um tem o seu perfil, e o cliente monta a sacola na mesma página. Produtor de mel fictício.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "<dialog>"],
       demo: "projetos/meliponario/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/meliponario",
@@ -285,10 +279,9 @@ const DADOS = {
     },
     {
       titulo: "Lá 440 · Agendamento de afinador",
+      modelo: "site com agendamento",
       descricao:
-        "Agendamento online para um afinador de pianos fictício: calendário mensal com dias e horários " +
-        "livres, taxa de deslocamento por região e resumo do pedido. O teclado do topo toca as notas com " +
-        "Web Audio API.",
+        "O cliente escolhe o dia e o horário livres e já vê o preço com o deslocamento até a casa dele. Afinador de pianos fictício.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Audio API"],
       demo: "projetos/piano/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/piano",
@@ -296,10 +289,9 @@ const DADOS = {
     },
     {
       titulo: "Micélio · Revista de cultivo",
+      modelo: "blog ou revista online",
       descricao:
-        "Revista online fictícia sobre cultivo de cogumelos: busca sem acento com destaque nos resultados, " +
-        "filtro por assunto, lista para ler depois salva no navegador e página de cada artigo com rota " +
-        "própria e tempo de leitura.",
+        "Organize seus artigos para o leitor achar o assunto, guardar para depois e voltar. Revista fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Hash routing"],
       demo: "projetos/cogumelos/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/cogumelos",
@@ -307,10 +299,9 @@ const DADOS = {
     },
     {
       titulo: "Ponteio · Site de festival",
+      modelo: "site de evento",
       descricao:
-        "Festival fictício de viola caipira com contagem regressiva, programação em grade por palco e " +
-        "horário, agenda pessoal salva no navegador com aviso de shows no mesmo horário e venda de " +
-        "ingressos com quantidades e total.",
+        "Programação por palco, agenda pessoal que avisa quando dois shows batem e venda de ingressos na mesma página. Festival fictício, com venda simulada.",
       tecnologias: ["HTML", "CSS Grid", "JavaScript", "localStorage", "SVG"],
       demo: "projetos/festival/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/festival",
@@ -318,10 +309,9 @@ const DADOS = {
     },
     {
       titulo: "Ponteiro · Área do cliente",
+      modelo: "área do cliente para assistência técnica",
       descricao:
-        "Portal de uma relojoaria fictícia: consulta da ordem de serviço por código, linha do tempo do " +
-        "conserto, aprovação do orçamento item a item com total recalculado e gráfico do teste de precisão " +
-        "do relógio.",
+        "O cliente acompanha o conserto pelo código e aprova o orçamento item a item, sem precisar ligar. Relojoaria fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "projetos/relojoaria/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/relojoaria",

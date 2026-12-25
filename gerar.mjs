@@ -46,11 +46,13 @@ function gerar(arqDados, arqHtml) {
 
   const fone = (d.contato.telefone || "").replace(/\D/g, "");
   const c = d.contato;
+  const zap = (texto) => `https://wa.me/55${fone}?text=${encodeURIComponent(texto)}`;
   const cartao = (p) => {
+    const pedir = fone && p.modelo ? `<a class="btn btn-card" href="${esc(zap(d.mensagens.modelo.replace("{modelo}", p.modelo)))}" ${externo} aria-label="${esc(`${r.queroUm}: ${p.titulo}`)}">${esc(r.queroUm)}</a>` : "";
     const link = (texto, url) => !pendente(url) && `<a href="${esc(url)}" ${externo}>${esc(texto)}</a>`;
     const links = [link(r.verOnline, p.demo), link(r.codigo, p.codigo), ...(p.links || []).map((l) => link(l.texto, l.url))].filter(Boolean).join("");
     const img = p.imagem ? `<img class="card-img" src="${esc(p.imagem)}" alt="${esc(p.titulo)}" loading="lazy">` : `<div class="card-img">&lt;/&gt;</div>`;
-    return `<article class="card revelar">${img}<div class="card-corpo"><h3>${esc(p.titulo)}</h3><p>${esc(p.descricao)}</p>${tags(p.tecnologias)}${links && `<div class="card-links">${links}</div>`}${p.aviso ? `<small class="card-aviso">${esc(p.aviso)}</small>` : ""}</div></article>`;
+    return `<article class="card revelar">${img}<div class="card-corpo"><h3>${esc(p.titulo)}</h3><p>${esc(p.descricao)}</p>${tags(p.tecnologias)}${links && `<div class="card-links">${links}</div>`}${pedir}${p.aviso ? `<small class="card-aviso">${esc(p.aviso)}</small>` : ""}</div></article>`;
   };
   const outros = d.projetos.filter((p) => !p.destaque);
   const partes = {
@@ -70,7 +72,8 @@ function gerar(arqDados, arqHtml) {
   `,
     logo: `${iniciais}<span>.</span>`,
     nome: esc(d.nome),
-    cargo: esc(d.cargo),
+    chamada: esc(d.chamada),
+    zapTopo: fone ? `<a class="btn" href="${esc(zap(d.mensagens.geral))}" ${externo}>${d.idioma === "en" ? "Message me on WhatsApp" : "Falar no WhatsApp"}</a>` : "",
     resumo: esc(d.resumo),
     avatar: d.foto ? `<img src="${esc(d.foto)}" alt="${esc(r.fotoDe)} ${esc(d.nome)}">` : iniciais,
     sobreTexto: d.sobre.map((t) => `<p>${esc(t)}</p>`).join("\n"),
@@ -80,7 +83,7 @@ function gerar(arqDados, arqHtml) {
     listaOutros: outros.map(cartao).join("\n"),
     listaExperiencia: d.experiencia.map((x) => `<li class="revelar"><span class="periodo">${esc(x.periodo)}</span><h3>${esc(x.cargo)}${x.empresa ? ` <span class="empresa">· ${esc(x.empresa)}</span>` : ""}</h3><p>${esc(x.descricao)}</p></li>`).join("\n"),
     listaContato: [
-      fone && `<a class="btn" href="https://wa.me/55${fone}" ${externo}>WhatsApp</a>`,
+      fone && `<a class="btn" href="${esc(zap(d.mensagens.geral))}" ${externo}>WhatsApp</a>`,
       fone && `<a class="btn btn-sec" href="tel:+55${fone}">${esc(c.telefone)}</a>`,
       !pendente(c.email) && `<a class="btn btn-sec" href="mailto:${esc(c.email)}">E-mail</a>`,
       !pendente(c.github) && `<a class="btn btn-sec" href="${esc(c.github)}" ${externo}>GitHub</a>`,

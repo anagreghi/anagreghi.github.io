@@ -67,12 +67,7 @@ img { max-width: 100%; display: block; }
   padding-block: 4rem;
 }
 .ola { color: var(--destaque); font-weight: 600; }
-.hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.1; }
-.hero h2 {
-  font-size: clamp(1.3rem, 3vw, 1.9rem); margin: 0.4rem 0 1rem;
-  background: linear-gradient(90deg, var(--destaque), var(--destaque-2));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+.hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); line-height: 1.12; margin: 0.5rem 0 1.1rem; text-wrap: balance; }
 .resumo { color: var(--suave); font-size: 1.1rem; max-width: 55ch; }
 .acoes { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
 .acoes.centro { justify-content: center; }
@@ -130,6 +125,8 @@ img { max-width: 100%; display: block; }
 .card h3 { font-size: 1.2rem; }
 .card p { color: var(--suave); flex: 1; }
 .card-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; font-weight: 600; }
+.btn-card { padding: 0.6rem 1.2rem; text-align: center; }
+[data-tema="escuro"] .btn:not(.btn-sec) { color: #1e1038; }
 .card-aviso { color: var(--suave); line-height: 1.45; }
 .mais { margin-top: 2.5rem; }
 .mais summary { cursor: pointer; width: fit-content; color: var(--destaque); font-weight: 600; font-size: 1.1rem; padding: 0.6rem 0; }

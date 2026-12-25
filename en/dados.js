@@ -6,19 +6,23 @@
 
 const DADOS = {
   idioma: "en",
-  rotulos: { verOnline: "Live demo ↗", codigo: "Code ↗", fotoDe: "Photo of", maisProjetos: "See more projects" },
+  rotulos: { verOnline: "Live demo ↗", codigo: "Code ↗", fotoDe: "Photo of", maisProjetos: "See more projects", queroUm: "I want one like this" },
   nome: "Ana Paula Mourão Greghi",
   cargo: "Full Stack Developer",
+  chamada: "Websites, online stores and web systems for small businesses",
   resumo:
-    "Software Engineer with a degree from UTFPR (Federal University of Technology – Paraná, Brazil). " +
-    "I build APIs and responsive web interfaces with C#/.NET, JavaScript and PHP, from the back end to the screen the user sees.",
+    "Pick a model close to your business and I adapt it to your brand, your products and the way you work. I am a software engineer with a degree from UTFPR, Brazil, and I work remotely.",
+
+  mensagens: {
+    geral: "Hi, Ana Paula! I saw your website and would like to talk about a project.",
+    modelo: "Hi, Ana Paula! I saw your model: {modelo}. I would like a quote.",
+  },
 
   busca: {
     endereco: "https://greghiapm.github.io/en/",
-    titulo: "Ana Paula Mourão Greghi | Full Stack Developer (C#/.NET), Brazil",
+    titulo: "Websites and online stores for small businesses | Ana Paula Greghi",
     descricao:
-      "Software Engineer from UTFPR, Brazil. I build websites, online stores, admin dashboards, " +
-      "web systems and APIs with C#/.NET, PHP and JavaScript. Available for remote work.",
+      "Websites, online stores, digital menus, booking and web systems for small businesses. Try the live models and ask for yours on WhatsApp. Remote work.",
     cidade: "Piraju",
     estado: "SP",
   },
@@ -50,10 +54,9 @@ const DADOS = {
     {
       destaque: true,
       titulo: "Grão Norte · Full e-commerce with a subscription club",
+      modelo: "online store with subscriptions",
       descricao:
-        "End-to-end fictional specialty coffee shop: sign-up, cart with coupons and shipping by postal code, checkout with " +
-        "simulated payments and order tracking. It has a subscription club with a members area and a " +
-        "sales dashboard with metrics, order management and CSV export.",
+        "Sell online and earn monthly from subscribers. Customers buy or subscribe on their own, and you follow orders and sales in a dashboard. Fictional coffee shop.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "Hash routing"],
       demo: "../projetos/cafe/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/cafe",
@@ -62,11 +65,9 @@ const DADOS = {
     {
       destaque: true,
       titulo: "Morada Serra · Real estate website",
+      modelo: "real estate website",
       descricao:
-        "Fictional real estate agency with multi-filter search saved in the URL, a map with pins linked to the list, " +
-        "favorites and a comparison tool, property pages with a gallery, a mortgage simulator (SAC and Price), visit " +
-        "booking with taken slots, a step-by-step listing form with a price estimate, search alerts and an " +
-        "agent area with leads and property management.",
+        "Clients find a property by map and filters, simulate the mortgage and book a visit. Leads reach the agent already organized. Fictional agency.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG"],
       demo: "../projetos/morada-serra/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/morada-serra",
@@ -75,11 +76,9 @@ const DADOS = {
     {
       destaque: true,
       titulo: "Brasa & Massa · Digital menu and delivery",
+      modelo: "digital menu with delivery",
       descricao:
-        "Online menu for a fictional pizzeria: open or closed by each day's hours, scheduled orders while closed, " +
-        "half-and-half pizzas, add-ons with limits, minimum order, coupons, fee and time per neighborhood or pickup, " +
-        "change for cash, order sent to WhatsApp already formatted, real-time tracking and a kitchen dashboard " +
-        "with an order board, sold-out items, store pause and a daily summary.",
+        "Get each order ready on WhatsApp, with delivery fee and change worked out, instead of writing it down item by item. The kitchen follows it all on a board. Fictional pizzeria.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Storage events", "SVG"],
       demo: "../projetos/delivery/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/delivery",
@@ -88,10 +87,9 @@ const DADOS = {
     {
       destaque: true,
       titulo: "Acolher · Clinic with online booking",
+      modelo: "clinic website with booking",
       descricao:
-        "Complete system for a fictional psychology clinic. On the website, patients choose service, psychologist, day and " +
-        "time; the API saves the booking and prevents double booking, even with concurrent requests. Staff get a dashboard " +
-        "with access per professional. Brazilian holidays, privacy consent and rules covered by tests.",
+        "Patients book on their own and two never land on the same slot. The team sees the schedule in a dashboard with a login per professional. Fictional clinic.",
       tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "xUnit", "Docker"],
       demo: "https://greghiapm.github.io/clinic-site/",
       codigo: "https://github.com/greghiapm/clinic-site",
@@ -105,11 +103,9 @@ const DADOS = {
     {
       destaque: true,
       titulo: "Trilha Aquarela · Course landing page and members area",
+      modelo: "course page with a members area",
       descricao:
-        "Sales page for a fictional online course, with an intro video, accordion syllabus with computed course hours, " +
-        "testimonials, batch countdown, lead capture with a privacy (LGPD) notice and a PDF guide generated in the browser, " +
-        "simulated checkout with coupon and installments, and a members area with progress, lessons, notes, comments, " +
-        "downloads, a quiz per module, a bonus unlocked at 50% and a certificate with the student's name.",
+        "One page to sell your course and an area where students watch lessons, track progress and get a certificate. Demo course and payments.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Crypto", "localStorage", "SVG", "PDF"],
       demo: "../projetos/curso/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/curso",
@@ -118,10 +114,9 @@ const DADOS = {
     {
       destaque: true,
       titulo: "Telhado Claro · Solar energy landing page",
+      modelo: "lead generation page",
       descricao:
-        "Lead generation page for a fictional company: a simulator that turns the electricity bill into panels drawn " +
-        "on the roof, savings and payback time, and a multi-step form with input masks, validation, privacy (LGPD) " +
-        "consent and campaign source tracking.",
+        "Visitors run the numbers with their own bill and leave their contact. You receive a request with the details you need to reply. Fictional solar company.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "../projetos/energia-solar/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",
@@ -129,8 +124,9 @@ const DADOS = {
     },
     {
       titulo: "Queiroga & Amarante · Law firm website",
+      modelo: "law firm website",
       descricao:
-        "Fictional law firm where visitors answer a three-step intake and leave with the document list for their case. They then pick a topic, day, time and an in-person or video meeting with the lawyer for that area. In Portuguese.",
+        "Clients reach the first meeting knowing which documents to bring, with the day and time already chosen. Fictional firm, in Portuguese.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Content Security Policy"],
       demo: "../projetos/advocacia/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/advocacia",
@@ -138,8 +134,9 @@ const DADOS = {
     },
     {
       titulo: "Pousada Remanso · Room rates and booking requests",
+      modelo: "inn website with booking requests",
       descricao:
-        "Fictional riverside inn with a calendar of free and taken dates, weekend and high-season prices, minimum stay, extra guest and a booking request composed as a WhatsApp message. In Portuguese.",
+        "Guests see the free dates, know what they will pay and send a ready-made booking request on WhatsApp. Fictional inn, in Portuguese.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Content Security Policy"],
       demo: "../projetos/pousada/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/pousada",
@@ -147,8 +144,9 @@ const DADOS = {
     },
     {
       titulo: "Jatobá Bar e Quintal · Weekly events page",
+      modelo: "weekly events page for a bar",
       descricao:
-        "One-page site for a fictional bar whose headline is today's event. In owner mode you can add, edit and remove events, repeat the previous week and generate text ready for WhatsApp. In Portuguese.",
+        "Visitors see what is on today. You change the schedule from your phone and get the text ready for WhatsApp. Fictional bar, in Portuguese.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Content Security Policy"],
       demo: "../projetos/agenda/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/agenda",
@@ -178,9 +176,9 @@ const DADOS = {
     },
     {
       titulo: "Restinga · WooCommerce online store",
+      modelo: "WooCommerce store",
       descricao:
-        "Fictional beachwear store with its own theme and plugin, no page builder: filters by item, color and size, delivery " +
-        "calculated by postal code, coupon, free shipping, tax ID validation and an instant-payment discount. Payments are simulated.",
+        "A WordPress clothing store you can update yourself: color and size filters, delivery by postal code and an instant-payment discount. Fictional store, simulated payments.",
       tecnologias: ["WordPress", "WooCommerce", "PHP", "JavaScript", "CSS"],
       demo: "https://playground.wordpress.net/?mode=seamless&blueprint-url=https://raw.githubusercontent.com/greghiapm/loja-restinga/main/blueprint.json",
       codigo: "https://github.com/greghiapm/loja-restinga",
@@ -189,11 +187,9 @@ const DADOS = {
     },
     {
       titulo: "Tribuna · Speaker search on Wix",
+      modelo: "agency website with search",
       descricao:
-        "Demo site for a fictional speakers agency, with content in Wix CMS: search by topic, audience and month, " +
-        "ranking by fit, the agency's own roster kept apart from its partner network, a profile for each speaker, " +
-        "a shareable shortlist, a pre-filled request when no one matches everything and a log of searches " +
-        "with no results for the agency.",
+        "Clients describe the event and get the best-matching names, with a list they can share. Content is edited in Wix. Fictional speaker agency.",
       tecnologias: ["Wix Headless", "Wix CMS", "JavaScript", "HTML", "CSS"],
       demo: "https://headless-kthfjzqcqji-greghiapm-1409.wix-site-host.com",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/tribuna",
@@ -201,10 +197,9 @@ const DADOS = {
     },
     {
       titulo: "Caixa Certa · B2B catalog with spreadsheet import",
+      modelo: "product catalog",
       descricao:
-        "Catalog for a fictional packaging company: finds the smallest box for a product's size, draws each box to " +
-        "scale, prices by quantity and builds a quote. The supplier's spreadsheet is validated and compared with the " +
-        "catalog before publishing.",
+        "Clients enter a size, find the right product and build their own quote. You update the catalog with a spreadsheet. Fictional packaging company.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "CSV"],
       demo: "../projetos/embalagens/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/embalagens",
@@ -223,9 +218,9 @@ const DADOS = {
     },
     {
       titulo: "Folha Alta · Plant quiz",
+      modelo: "website with a recommendation quiz",
       descricao:
-        "Recommendation quiz for a fictional plant shop: four questions in steps, a percentage match score and a " +
-        "warning for species toxic to cats and dogs. The window illustration changes with the answers.",
+        "A four-question quiz points undecided visitors to the right product. Fictional plant shop.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "../projetos/plantas/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/plantas",
@@ -233,10 +228,9 @@ const DADOS = {
     },
     {
       titulo: "Novelo · Yarn e-commerce",
+      modelo: "online store",
       descricao:
-        "Fictional online store for knitting and crochet yarn: accent-insensitive search, filters by category, fiber, " +
-        "weight and price, sorting, product pages with color and size variants, a yarn calculator per project, a cart " +
-        "saved in the browser with coupon and shipping by postal code, and a multi-step checkout up to order confirmation.",
+        "A complete store, from search to order confirmation, with a calculator that tells how much to buy for each project. Fictional yarn shop.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "<dialog>", "SVG"],
       demo: "../projetos/loja/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/loja",
@@ -244,9 +238,9 @@ const DADOS = {
     },
     {
       titulo: "Oficina Ladrilho · Before and after gallery",
+      modelo: "website with a before and after gallery",
       descricao:
-        "Project portfolio for a fictional restoration workshop: a draggable before/after slider that also works with " +
-        "the keyboard, floors generated with SVG patterns, a filterable gallery and a modal view with navigation.",
+        "Show the results of your work: visitors drag the image to compare each job before and after. Fictional restoration workshop.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "clip-path"],
       demo: "../projetos/ladrilho/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/ladrilho",
@@ -254,10 +248,9 @@ const DADOS = {
     },
     {
       titulo: "Ateliê Cedro · Guitar configurator",
+      modelo: "website for made-to-order products",
       descricao:
-        "Website for a fictional luthier with a product configurator: visitors choose the model, woods, rosette and " +
-        "finish, and the SVG guitar, price and lead time update instantly. Includes build stages in a bar chart and " +
-        "an order queue by quarter.",
+        "Clients build the product their way and see the drawing, price and lead time change right away. Fictional guitar workshop.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "../projetos/luthier/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/luthier",
@@ -265,10 +258,9 @@ const DADOS = {
     },
     {
       titulo: "Prensa · Print customizer",
+      modelo: "website for custom products",
       descricao:
-        "Fictional letterpress studio where visitors type their own text and choose typefaces, ink and paper, seeing " +
-        "the printed proof and the mirrored type in the composing stick. Includes a quote calculator by print run and " +
-        "number of colors, and a workshop calendar with the next dates computed.",
+        "Clients type their text, see how the piece will look and leave with a quote for the quantity. Fictional print shop.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Container queries"],
       demo: "../projetos/tipografia/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/tipografia",
@@ -276,9 +268,9 @@ const DADOS = {
     },
     {
       titulo: "Guaraipo · Native honey shop",
+      modelo: "online store for handmade products",
       descricao:
-        "Fictional shop selling honey from stingless bees: an illustrated shelf navigable by keyboard, a flavor profile " +
-        "for each honey, a modal cart with quantities and total, a harvest calendar and an illustrated cross-section of a hive.",
+        "A showcase for a few products with a story: each has its own profile, and customers fill the bag on the same page. Fictional honey producer.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "<dialog>"],
       demo: "../projetos/meliponario/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/meliponario",
@@ -286,9 +278,9 @@ const DADOS = {
     },
     {
       titulo: "Lá 440 · Piano tuner booking",
+      modelo: "website with booking",
       descricao:
-        "Online booking for a fictional piano tuner: a monthly calendar with open days and times, a travel fee by " +
-        "region and an order summary. The keyboard at the top plays notes with the Web Audio API.",
+        "Clients pick a free day and time and see the price including travel to their home. Fictional piano tuner.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Audio API"],
       demo: "../projetos/piano/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/piano",
@@ -296,9 +288,9 @@ const DADOS = {
     },
     {
       titulo: "Micélio · Growing magazine",
+      modelo: "blog or online magazine",
       descricao:
-        "Fictional online magazine about growing mushrooms: accent-insensitive search with highlighted results, topic " +
-        "filter, a read-later list saved in the browser and a page for each article with its own route and reading time.",
+        "Organize your articles so readers can find a topic, save it for later and come back. Fictional magazine.",
       tecnologias: ["HTML", "CSS", "JavaScript", "localStorage", "Hash routing"],
       demo: "../projetos/cogumelos/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/cogumelos",
@@ -306,9 +298,9 @@ const DADOS = {
     },
     {
       titulo: "Ponteio · Festival website",
+      modelo: "event website",
       descricao:
-        "Fictional Brazilian viola festival with a countdown, a schedule grid by stage and time, a personal agenda saved " +
-        "in the browser that warns about overlapping shows, and ticket sales with quantities and total.",
+        "Schedule by stage, a personal agenda that warns when two shows clash and ticket sales on the same page. Fictional festival, simulated sales.",
       tecnologias: ["HTML", "CSS Grid", "JavaScript", "localStorage", "SVG"],
       demo: "../projetos/festival/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/festival",
@@ -316,9 +308,9 @@ const DADOS = {
     },
     {
       titulo: "Ponteiro · Customer portal",
+      modelo: "customer area for a repair shop",
       descricao:
-        "Portal for a fictional watch repair shop: service order lookup by code, a repair timeline, item-by-item quote " +
-        "approval with a recalculated total and a chart of the watch's accuracy test.",
+        "Customers follow the repair by code and approve the quote item by item, without having to call. Fictional watch repair shop.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "../projetos/relojoaria/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/relojoaria",

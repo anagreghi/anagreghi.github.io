@@ -22,7 +22,7 @@ function montar(d) {
     .forEach((id) => $(id) && $(id).replaceChildren());
   $("logo").append(iniciais(d.nome), el("span", { textContent: "." }));
   $("nome").textContent = d.nome;
-  $("cargo").textContent = d.cargo;
+  $("chamada").textContent = d.chamada;
   $("resumo").textContent = d.resumo;
   $("nomeRodape").textContent = d.nome;
   $("ano").textContent = new Date().getFullYear();
@@ -43,6 +43,9 @@ function montar(d) {
     );
   }
 
+  const fone = (d.contato.telefone || "").replace(/\D/g, ""); // só dígitos, com DDD
+  const zap = (texto) => `https://wa.me/55${fone}?text=${encodeURIComponent(texto)}`;
+
   // projetos
   d.projetos.forEach((p) => {
     const imagem = p.imagem
@@ -60,6 +63,10 @@ function montar(d) {
           el("p", { textContent: p.descricao }),
           el("ul", { className: "tags" }, p.tecnologias.map((t) => el("li", { textContent: t }))),
           links.length ? el("div", { className: "card-links" }, links) : null,
+          fone && p.modelo ? el("a", {
+            className: "btn btn-card", href: zap(d.mensagens.modelo.replace("{modelo}", p.modelo)), target: "_blank", rel: "noopener",
+            textContent: r.queroUm, ariaLabel: `${r.queroUm}: ${p.titulo}`,
+          }) : null,
           p.aviso ? el("small", { className: "card-aviso", textContent: p.aviso }) : null,
         ]),
       ])
@@ -81,9 +88,8 @@ function montar(d) {
 
   // contato
   const c = d.contato;
-  const fone = (c.telefone || "").replace(/\D/g, ""); // só dígitos, com DDD
   const contatos = [
-    fone && el("a", { className: "btn", href: "https://wa.me/55" + fone, target: "_blank", rel: "noopener", textContent: "WhatsApp" }),
+    fone && el("a", { className: "btn", href: zap(d.mensagens.geral), target: "_blank", rel: "noopener", textContent: "WhatsApp" }),
     fone && el("a", { className: "btn btn-sec", href: "tel:+55" + fone, textContent: c.telefone }),
     !pendente(c.email) && el("a", { className: "btn btn-sec", href: "mailto:" + c.email, textContent: "E-mail" }),
     !pendente(c.github) && el("a", { className: "btn btn-sec", href: c.github, target: "_blank", rel: "noopener", textContent: "GitHub" }),
