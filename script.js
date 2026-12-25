@@ -15,10 +15,20 @@ function iniciais(nome) {
   return nome.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
 }
 
+// "Nome · tipo de projeto": o nome vira o título do card e o tipo, a linha de baixo (igual ao gerar.mjs).
+function partesTitulo(t) {
+  const i = t.indexOf(" · ");
+  return i < 0 ? [t, ""] : [t.slice(0, i), t.slice(i + 3)];
+}
+
+function ancora(t) {
+  return "p-" + t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 function montar(d) {
   const r = Object.assign({ verOnline: "Ver online ↗", codigo: "Código ↗", fotoDe: "Foto de" }, d.rotulos);
   // O HTML já vem pronto do gerar.mjs; aqui ele é refeito para refletir o dados.js atual.
-  ["logo", "avatar", "sobreTexto", "habilidades", "listaProjetos", "listaExperiencia", "listaContato"]
+  ["logo", "avatar", "palcoAbas", "palcoTela", "sobreTexto", "habilidades", "listaProjetos", "listaExperiencia", "listaContato"]
     .forEach((id) => $(id) && $(id).replaceChildren());
   $("logo").append(iniciais(d.nome), el("span", { textContent: "." }));
   $("nome").textContent = d.nome;
@@ -43,31 +53,54 @@ function montar(d) {
     );
   }
 
+  // palco: as cinco primeiras demonstrações que rodam dentro do próprio site
+  const noPalco = d.projetos.filter((p) => !pendente(p.demo) && !/^https?:/.test(p.demo)).slice(0, 5);
+  noPalco.forEach((p, i) => {
+    const aba = el("a", { href: p.demo, textContent: partesTitulo(p.titulo)[0] });
+    aba.dataset.img = p.imagem || "";
+    if (!i) aba.setAttribute("aria-current", "true");
+    $("palcoAbas").append(aba);
+  });
+  if (noPalco[0]) {
+    if (noPalco[0].imagem) $("palcoTela").append(el("img", { src: noPalco[0].imagem, alt: "" }));
+    $("palcoAbrir").href = noPalco[0].demo;
+  } else $("palco").hidden = true;
+
   // projetos
+  const lerTudo = d.idioma === "en" ? ["Read more", "Show less"] : ["Ler tudo", "Mostrar menos"];
   d.projetos.forEach((p) => {
+    const [nome, tipo] = partesTitulo(p.titulo);
     const imagem = p.imagem
-      ? el("img", { className: "card-img", src: p.imagem, alt: p.titulo, loading: "lazy" })
-      : el("div", { className: "card-img", textContent: "</>" });
+      ? el("img", { className: "card-img", src: p.imagem, alt: "", loading: "lazy" })
+      : el("div", { className: "card-img sem-img", textContent: nome, ariaHidden: "true" });
     const links = [];
     if (!pendente(p.demo)) links.push(el("a", { href: p.demo, target: "_blank", rel: "noopener", textContent: r.verOnline }));
     if (!pendente(p.codigo)) links.push(el("a", { href: p.codigo, target: "_blank", rel: "noopener", textContent: r.codigo }));
-    $("listaProjetos").append(
-      el("article", { className: "card revelar" }, [
-        imagem,
-        el("div", { className: "card-corpo" }, [
-          el("h3", { textContent: p.titulo }),
-          el("p", { textContent: p.descricao }),
-          el("ul", { className: "tags" }, p.tecnologias.map((t) => el("li", { textContent: t }))),
-          links.length ? el("div", { className: "card-links" }, links) : null,
-        ]),
-      ])
-    );
+    const ler = el("button", { type: "button", className: "ler", textContent: lerTudo[0], hidden: true });
+    const card = el("article", { className: "card recolhido", id: ancora(p.titulo) }, [
+      imagem,
+      el("div", { className: "card-corpo" }, [
+        el("h3", { textContent: nome }),
+        tipo ? el("p", { className: "card-tipo", textContent: tipo }) : null,
+        el("p", { className: "card-texto", textContent: p.descricao }),
+        ler,
+        el("ul", { className: "tags" }, p.tecnologias.map((t) => el("li", { textContent: t }))),
+        links.length ? el("div", { className: "card-links" }, links) : null,
+      ]),
+    ]);
+    ler.setAttribute("aria-expanded", "false");
+    ler.addEventListener("click", () => {
+      const recolhido = card.classList.toggle("recolhido");
+      ler.textContent = lerTudo[recolhido ? 0 : 1];
+      ler.setAttribute("aria-expanded", String(!recolhido));
+    });
+    $("listaProjetos").append(card);
   });
 
   // experiência
   if ($("listaExperiencia")) d.experiencia.forEach((x) => {
     $("listaExperiencia").append(
-      el("li", { className: "revelar" }, [
+      el("li", {}, [
         el("span", { className: "periodo", textContent: x.periodo }),
         el("h3", {}, [x.cargo, x.empresa ? el("span", { className: "empresa", textContent: " · " + x.empresa }) : null]),
         el("p", { textContent: x.descricao }),
@@ -116,14 +149,65 @@ function interacoes() {
     if (e.key === "Escape" && links.classList.contains("aberto")) { fecharMenu(); $("menuBtn").focus(); }
   });
 
-  // animação ao rolar
-  const obs = new IntersectionObserver(
-    (entradas) => entradas.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add("visivel"); obs.unobserve(en.target); }
-    }),
-    { threshold: 0, rootMargin: "0px 0px -8% 0px" }
-  );
-  document.querySelectorAll(".revelar").forEach((e) => obs.observe(e));
+  // "Ler tudo" só aparece no card em que o texto não coube
+  const medirCards = () => document.querySelectorAll(".card.recolhido").forEach((c) => {
+    const t = c.querySelector(".card-texto");
+    c.querySelector(".ler").hidden = t.scrollHeight <= t.clientHeight + 2;
+  });
+  medirCards();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(medirCards);
+  addEventListener("resize", medirCards);
+
+  palco();
+}
+
+// Palco da abertura: carrega a demonstração de verdade num quadro, em tamanho de computador ou de celular.
+function palco() {
+  const tela = $("palcoTela"), abas = $("palcoAbas");
+  if (!abas.children.length) return;
+  const quadro = el("iframe", { title: tela.dataset.titulo || "Demo" });
+  quadro.addEventListener("load", () => { if (quadro.getAttribute("src")) quadro.classList.add("pronto"); });
+  tela.append(quadro);
+
+  let modo = matchMedia("(max-width: 640px)").matches ? "celular" : "computador";
+  const ajustar = () => {
+    const w = tela.clientWidth, h = tela.clientHeight;
+    if (!w || !h) return;
+    const base = modo === "celular" ? 390 : 1280;
+    const escala = modo === "celular" ? Math.min(1, w / base) : w / base;
+    quadro.style.width = base + "px";
+    quadro.style.height = Math.ceil(h / escala) + "px";
+    quadro.style.transform = "translateX(" + Math.max(0, (w - base * escala) / 2) + "px) scale(" + escala + ")";
+  };
+  const marcarModo = () => {
+    tela.classList.toggle("celular", modo === "celular");
+    $("modoPc").setAttribute("aria-pressed", modo === "computador");
+    $("modoCel").setAttribute("aria-pressed", modo === "celular");
+    ajustar();
+  };
+  $("modoPc").addEventListener("click", () => { modo = "computador"; marcarModo(); });
+  $("modoCel").addEventListener("click", () => { modo = "celular"; marcarModo(); });
+  if (window.ResizeObserver) new ResizeObserver(ajustar).observe(tela); else addEventListener("resize", ajustar);
+  marcarModo();
+
+  const abrir = (aba) => {
+    [...abas.children].forEach((a) => (a === aba ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    const capa = tela.querySelector("img");
+    if (capa && aba.dataset.img) capa.src = aba.dataset.img;
+    $("palcoAbrir").href = aba.href;
+    quadro.classList.remove("pronto");
+    quadro.src = aba.href;
+  };
+  abas.addEventListener("click", (e) => {
+    const aba = e.target.closest("a");
+    if (!aba) return;
+    e.preventDefault();
+    abrir(aba);
+  });
+  // A primeira demonstração entra sozinha depois que a página termina de carregar (não em modo de economia de dados).
+  const economia = navigator.connection && navigator.connection.saveData;
+  const iniciar = () => { if (!economia) abrir(abas.children[0]); };
+  if (document.readyState === "complete") iniciar(); else addEventListener("load", iniciar);
 }
 
 montar(DADOS);
