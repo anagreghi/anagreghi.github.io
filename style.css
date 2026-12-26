@@ -152,13 +152,13 @@ img { max-width: 100%; display: block; }
   padding: 0.7rem 0.9rem; border-top: 1px solid var(--borda); font-size: 0.9rem;
 }
 .palco-pe p { color: var(--suave); font-weight: 600; }
-.palco-controles { display: flex; align-items: center; gap: 0.35rem; }
+.palco-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
 .palco-controles button {
   font: inherit; font-weight: 700; cursor: pointer; padding: 0.3rem 0.75rem; border-radius: 999px;
   color: var(--suave); background: none; border: 1px solid transparent;
 }
 .palco-controles button[aria-pressed="true"] { color: var(--texto); border-color: var(--borda); background: var(--superficie-2); }
-.palco-controles a { font-weight: 700; margin-left: 0.5rem; }
+.palco-controles a { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; font-weight: 700; margin-left: 0.5rem; }
 html:not(.js) .palco-controles button { display: none; }
 
 /* ---------- faixa em movimento ---------- */
@@ -213,7 +213,7 @@ html:not(.js) .palco-controles button { display: none; }
 #listaProjetos .card:nth-child(-n+3) h3 { font-size: 1.5rem; }
 @media (min-width: 1001px) {
   #listaProjetos .card:first-child { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  #listaProjetos .card:first-child .card-img { height: 100%; aspect-ratio: auto; min-height: 340px; }
+  #listaProjetos .card:first-child .card-img { height: 100%; aspect-ratio: auto; min-height: 340px; object-position: left top; }
   #listaProjetos .card:first-child .card-corpo { padding: 2.25rem; justify-content: center; }
   #listaProjetos .card:first-child h3 { font-size: 2rem; }
   #listaProjetos .card:first-child .tags { margin-top: 0; }
@@ -293,6 +293,7 @@ html:not(.js) .palco-controles button { display: none; }
   .habilidades { grid-template-columns: 1fr; }
   .palco-tela { aspect-ratio: 3 / 4.4; }
   .palco-pe p { width: 100%; }
+  .palco-controles a { margin-left: 0.75rem; }
 }
 
 /* ---------- conteúdo atual: pedido por modelo, avisos e "ver mais" ---------- */
