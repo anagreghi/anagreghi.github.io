@@ -124,7 +124,7 @@ const DADOS = {
       titulo: "Telhado Claro · Landing page de energia solar",
       modelo: "página de captação de clientes",
       descricao:
-        "O visitante faz a conta com os próprios números e já deixa o contato. Você recebe um pedido com as informações que precisa para responder. Empresa de energia solar fictícia.",
+        "O visitante faz a conta com os próprios números e já deixa o contato. Você recebe um pedido com as informações de que precisa para responder. Empresa de energia solar fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "projetos/energia-solar/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",

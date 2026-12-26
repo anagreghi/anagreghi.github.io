@@ -75,7 +75,7 @@
       <div class="cab-vitrine"><h2 id="vt">Nossos cafés e acessórios</h2>${membro ? '<p class="selo-membro">Você é assinante: preço de membro (−10%) já aplicado nos cafés.</p>' : '<p class="dica">Assinantes do clube pagam 10% a menos em todos os cafés.</p>'}</div>
       <div class="loja">
         <form class="filtros" id="filtros" aria-label="Filtros">
-          <div class="campo"><label for="busca">Buscar</label><input id="busca" type="search" placeholder="ex.: chocolate, cafe lavado, moedor" value="${esc(filtro.busca)}" autocomplete="off"></div>
+          <div class="campo"><label for="busca">Buscar</label><input id="busca" type="search" placeholder="ex.: chocolate, café lavado, moedor" value="${esc(filtro.busca)}" autocomplete="off"></div>
           <fieldset><legend>Tipo</legend>${chk('tipo', 'cafe', 'Cafés', filtro.tipos)}${chk('tipo', 'acessorio', 'Acessórios', filtro.tipos)}</fieldset>
           <fieldset><legend>Torra</legend>${chk('torra', 'clara', 'Clara', filtro.torras)}${chk('torra', 'media', 'Média', filtro.torras)}${chk('torra', 'escura', 'Escura', filtro.torras)}</fieldset>
           <fieldset><legend>Região</legend>${chk('regiao', 'Sudeste', 'Sudeste', filtro.regioes)}${chk('regiao', 'Nordeste', 'Nordeste', filtro.regioes)}${chk('regiao', 'Norte', 'Norte', filtro.regioes)}</fieldset>
@@ -241,7 +241,7 @@
           <div class="dir"><b>${G.dinheiro(l.total)}</b><button type="button" class="lnk" data-acao="remover">Remover</button></div></li>`;
       }).join('')}</ul>
       <form id="form-cupom" class="mini-form" novalidate><label for="cupom">Cupom de desconto</label><div class="lado"><input id="cupom" autocomplete="off" value="${esc(c.cupom)}" placeholder="ex.: BEMVINDO10" aria-describedby="cupom-msg"><button class="btn ghost peq" type="submit">Aplicar</button></div>
-        <p id="cupom-msg" class="${c.cupom ? (r.cupom.ok ? 'ok' : 'erro') : 'dica'}" aria-live="polite">${c.cupom ? esc(r.cupom.msg) : 'Cupons do demo: BEMVINDO10, FRETEGRATIS e ASSINANTE15 (só assinantes).'}</p>
+        <p id="cupom-msg" class="${c.cupom ? (r.cupom.ok ? 'ok' : 'erro') : 'dica'}" aria-live="polite">${c.cupom ? esc(r.cupom.msg) : 'Cupons da demonstração: BEMVINDO10, FRETEGRATIS e ASSINANTE15 (só assinantes).'}</p>
         ${c.cupom ? '<button type="button" class="lnk" data-acao="tirar-cupom">Remover cupom</button>' : ''}</form>
       <form id="form-cep" class="mini-form" novalidate><label for="cep-carrinho">Calcular frete</label><div class="lado"><input id="cep-carrinho" inputmode="numeric" data-mascara="cep" value="${G.mascara.cep(c.cep)}" placeholder="00000-000" aria-describedby="cep-carrinho-erro"><button class="btn ghost peq" type="submit">Calcular</button></div><p class="erro" id="cep-carrinho-erro" aria-live="polite"></p>
         ${r.opcoes.length ? `<fieldset class="fretes"><legend class="sr">Opções de entrega</legend>${r.opcoes.map((o) => `<label class="chk"><input type="radio" name="frete-c" value="${o.id}" ${r.freteOpcao && r.freteOpcao.id === o.id ? 'checked' : ''}> ${o.nome} · até ${o.prazo} dias úteis <b>${o.valor === 0 ? 'Grátis' : G.dinheiro(o.valor)}</b></label>`).join('')}</fieldset>` : ''}</form>

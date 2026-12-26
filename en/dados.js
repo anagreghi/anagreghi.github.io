@@ -50,7 +50,7 @@ const DADOS = {
     verTodas: "See all",
     grupos: {
       "Used in my projects": ["TypeScript", "Node.js", "Fastify", "ASP.NET Core", "Blazor", "EF Core", "PostgreSQL", "SQLite", "WordPress", "WooCommerce", "Rust", "Typst", "SVG", "OpenAPI", "Docker", "Git", "GitHub Actions", "Render"],
-      "Can also use in yours": ["React", "Next.js", "Vue", "Astro", "Tailwind CSS", "Bootstrap", "Python", "MySQL", "Supabase", "Firebase", "Shopify", "Vercel"],
+      "Also available for your project": ["React", "Next.js", "Vue", "Astro", "Tailwind CSS", "Bootstrap", "Python", "MySQL", "Supabase", "Firebase", "Shopify", "Vercel"],
     },
   },
 
@@ -94,7 +94,7 @@ const DADOS = {
       titulo: "Acolher · Clinic with online booking",
       modelo: "clinic website with booking",
       descricao:
-        "Patients book on their own and two never land on the same slot. The team sees the schedule in a dashboard with a login per professional. Fictional clinic.",
+        "Patients book on their own and two never land on the same slot. The team sees the schedule in a dashboard with a separate login for each professional. Fictional clinic.",
       tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "xUnit", "Docker"],
       demo: "https://greghiapm.github.io/clinic-site/",
       codigo: "https://github.com/greghiapm/clinic-site",
@@ -121,7 +121,7 @@ const DADOS = {
       titulo: "Telhado Claro · Solar energy landing page",
       modelo: "lead generation page",
       descricao:
-        "Visitors run the numbers with their own bill and leave their contact. You receive a request with the details you need to reply. Fictional solar company.",
+        "Visitors run the numbers with their own bill and leave their contact details. You receive a request with the details you need to reply. Fictional solar company.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "../projetos/energia-solar/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",
@@ -141,7 +141,7 @@ const DADOS = {
       titulo: "Pousada Remanso · Room rates and booking requests",
       modelo: "inn website with booking requests",
       descricao:
-        "Guests see the free dates, know what they will pay and send a ready-made booking request on WhatsApp. Fictional inn, in Portuguese.",
+        "Guests see the available dates, know what they will pay and send a ready-made booking request on WhatsApp. Fictional inn, in Portuguese.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Content Security Policy"],
       demo: "../projetos/pousada/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/pousada",
@@ -277,14 +277,14 @@ const DADOS = {
       titulo: "Lá 440 · Piano tuner booking",
       modelo: "website with booking",
       descricao:
-        "Clients pick a free day and time and see the price including travel to their home. Fictional piano tuner.",
+        "Clients pick an available day and time and see the price including travel to their home. Fictional piano tuner.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Audio API"],
       demo: "../projetos/piano/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/piano",
       imagem: "../assets/piano.jpg",
     },
     {
-      titulo: "Micélio · Growing magazine",
+      titulo: "Micélio · Mushroom growing magazine",
       modelo: "blog or online magazine",
       descricao:
         "Organize your articles so readers can find a topic, save it for later and come back. Fictional magazine.",

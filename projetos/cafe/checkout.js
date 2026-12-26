@@ -104,9 +104,9 @@
       return `<div class="pix"><div>${G.qrSvg(ck.pix.codigo)}</div><div><p>Escaneie o QR Code ou copie o código Pix. Valor: <b>${G.dinheiro(t.total)}</b>.</p>
         <label for="pix-codigo">Código Pix copia e cola</label><textarea id="pix-codigo" readonly rows="3">${ck.pix.codigo}</textarea>
         <button type="button" class="btn ghost peq" id="copiar-pix">Copiar código</button>
-        <p class="tempo-pix">Expira em <b id="pix-tempo" aria-live="off">15:00</b></p><p class="dica">Na revisão, confirme o pedido: neste demo o Pix é aprovado na hora.</p></div></div>`;
+        <p class="tempo-pix">Expira em <b id="pix-tempo" aria-live="off">15:00</b></p><p class="dica">Na revisão, confirme o pedido: nesta demonstração, o Pix é aprovado na hora.</p></div></div>`;
     }
-    if (ck.pag === 'boleto') return `<div class="boleto"><p>O boleto vence em <b>3 dias úteis</b>. Neste demo a compensação é simulada como imediata para o pedido seguir.</p><p class="dica">Você verá a linha digitável na confirmação.</p></div>`;
+    if (ck.pag === 'boleto') return `<div class="boleto"><p>O boleto vence em <b>3 dias úteis</b>. Nesta demonstração, a compensação é simulada como imediata para o pedido seguir.</p><p class="dica">Você verá a linha digitável na confirmação.</p></div>`;
     const parc = ck.modo === 'assinatura' ? [1] : [1, 2, 3, 4, 5, 6].filter((n) => n === 1 || t.total / n >= 25);
     return `<div class="g2 cartao">
       ${G.campo({ id: 'cc-numero', rotulo: 'Número do cartão', auto: 'cc-number', attrs: 'inputmode="numeric" data-mascara="cartao" placeholder="0000 0000 0000 0000"', classe: 'larga', dica: 'Teste com 4111 1111 1111 1111. O número não é guardado.' })}

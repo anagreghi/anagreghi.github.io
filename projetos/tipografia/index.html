@@ -143,7 +143,7 @@ footer small{font-size:14px;color:#d6ddff}
 
 <section id="oficinas" class="band"><div class="in">
   <h2>Oficinas de sábado</h2>
-  <p class="lead">Quatro horas na bancada: você compõe, trava, tinta e imprime um cartaz seu, e leva dez cópias para casa. Oito pessoas por turma, R$ 320 com material.</p>
+  <p class="lead">Quatro horas na bancada: você compõe, trava, entinta e imprime um cartaz seu, e leva dez cópias para casa. Oito pessoas por turma, R$ 320 com material.</p>
   <div class="oficinas" id="ofs"></div>
   <p id="ofmsg" role="status"></p>
 </div></section>
@@ -191,7 +191,7 @@ const ico={
   impr:'<path d="M6 34h32" stroke="currentColor" stroke-width="4"/><path d="M10 8h24v10H10z" fill="currentColor"/><path d="M22 18v10" stroke="currentColor" stroke-width="4"/><path d="M12 28h20v4H12z" fill="var(--red)"/>',
   sec:'<path d="M4 12h36" stroke="currentColor" stroke-width="3"/><path d="M10 12h10v22H10zM26 12h10v18H26z" fill="var(--red)"/>',
 };
-const etapas=[['comp','Composição','Letra a letra no componedor, com os espaços em chumbo.'],['trav','Travamento','A forma vai para a rama e é presa com cunhas.'],['tint','Tintagem','Os rolos espalham a tinta, misturada na hora.'],['impr','Impressão','Uma folha por vez, uma cor por passada.'],['sec','Secagem','Dois dias no varal antes do corte.']];
+const etapas=[['comp','Composição','Letra a letra no componedor, com os espaços em chumbo.'],['trav','Travamento','A forma vai para a rama e é presa com cunhas.'],['tint','Entintagem','Os rolos espalham a tinta, misturada na hora.'],['impr','Impressão','Uma folha por vez, uma cor por passada.'],['sec','Secagem','Dois dias no varal antes do corte.']];
 $('flow').innerHTML=etapas.map(e=>`<div><svg viewBox="0 0 44 44" aria-hidden="true">${ico[e[0]]}</svg><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join('');
 
 const prods=[{n:'Convite 15 × 21 cm',u:8.5,c:420,d:12},{n:'Cartão de visita',u:1.9,c:260,d:7},{n:'Cartaz 33 × 48 cm',u:24,c:380,d:10}];

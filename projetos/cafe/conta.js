@@ -70,7 +70,7 @@
           <div>${senhaNova('ca-senha', 'Senha')}</div>
           ${G.campo({ id: 'ca-senha2', rotulo: 'Confirmar senha', type: 'password', auto: 'new-password' })}
         </div>
-        <details class="termos"><summary>Ler os termos de uso e a política de privacidade</summary><p>Esta é uma loja fictícia de demonstração. Seus dados ficam apenas no armazenamento local deste navegador, não são enviados a nenhum servidor e podem ser apagados no botão "Restaurar dados do demo". Nenhuma compra é cobrada.</p></details>
+        <details class="termos"><summary>Ler os termos de uso e a política de privacidade</summary><p>Esta é uma loja fictícia de demonstração. Seus dados ficam apenas no armazenamento local deste navegador, não são enviados a nenhum servidor e podem ser apagados no botão "Restaurar dados da demonstração". Nenhuma compra é cobrada.</p></details>
         <div class="campo"><label class="chk"><input type="checkbox" id="ca-termos" aria-describedby="ca-termos-erro"> Li e aceito os termos de uso e a política de privacidade</label><p class="erro" id="ca-termos-erro"></p></div>
         <button class="btn largo" type="submit">Criar minha conta</button>
         <p class="links">Já tem conta? <a href="#/entrar${v ? '?volta=' + encodeURIComponent(v) : ''}">Entrar</a></p>
