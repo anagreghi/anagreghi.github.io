@@ -38,10 +38,20 @@ const DADOS = {
   ],
 
   habilidades: {
-    "Front end": ["HTML", "CSS", "JavaScript", "Responsive design"],
-    "Back end": ["C#", ".NET", "Blazor", "PHP", "Laravel", "REST APIs"],
-    "Practices": ["Agile methodologies", "Software testing", "Mobile development"],
-    "Tools": ["Wix Headless", "Wix CMS", "Git", "GitHub", "Windows", "Linux"],
+    "What I build": ["Business websites", "Online stores", "Digital menus", "Online booking"],
+    "What you get": ["A site that works on phones", "Direct contact via WhatsApp", "A look that fits your brand"],
+    "How I work": ["Written proposal", "Test link to follow along", "Live only once you approve"],
+  },
+
+  // "principais" fica sempre à vista; "grupos" abre no botão. Em "já usei", só o que aparece em algum projeto publicado.
+  tecnologias: {
+    titulo: "Technologies",
+    principais: ["HTML", "CSS", "JavaScript", "C#", ".NET", "PHP", "Laravel", "Wix"],
+    verTodas: "See all",
+    grupos: {
+      "Used in my projects": ["TypeScript", "Node.js", "Fastify", "ASP.NET Core", "Blazor", "EF Core", "PostgreSQL", "SQLite", "WordPress", "WooCommerce", "Rust", "Typst", "SVG", "OpenAPI", "Docker", "Git", "GitHub Actions", "Render"],
+      "Can also use in yours": ["React", "Next.js", "Vue", "Astro", "Tailwind CSS", "Bootstrap", "Python", "MySQL", "Supabase", "Firebase", "Shopify", "Vercel"],
+    },
   },
 
   // The project demos themselves are in Portuguese.

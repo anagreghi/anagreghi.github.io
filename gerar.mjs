@@ -30,6 +30,7 @@ function gerar(arqDados, arqHtml) {
   // Demonstrações que rodam dentro do próprio site: as cinco primeiras vão para o palco da abertura.
   const noPalco = d.projetos.filter((p) => !pendente(p.demo) && !/^https?:/.test(p.demo)).slice(0, 5);
 
+  const tec = d.tecnologias;
   const pessoa = {
     "@type": "Person",
     "@id": b.endereco + "#pessoa",
@@ -39,7 +40,7 @@ function gerar(arqDados, arqHtml) {
     url: b.endereco,
     address: { "@type": "PostalAddress", addressLocality: b.cidade, addressRegion: b.estado, addressCountry: "BR" },
     alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade Tecnológica Federal do Paraná (UTFPR)" },
-    knowsAbout: Object.values(d.habilidades).slice(0, 2).flat(),
+    knowsAbout: [Object.values(d.habilidades)[0], d.tecnologias.principais].flat(),
     sameAs: [d.contato.github, d.contato.linkedin].filter((v) => !pendente(v)),
   };
   const ld = {
@@ -91,7 +92,10 @@ function gerar(arqDados, arqHtml) {
     resumo: esc(d.resumo),
     avatar: d.foto ? `<img src="${esc(d.foto)}" alt="${esc(r.fotoDe)} ${esc(d.nome)}">` : iniciais,
     sobreTexto: d.sobre.map((t) => `<p>${esc(t)}</p>`).join("\n"),
-    habilidades: Object.entries(d.habilidades).map(([g, l]) => `<div><h3>${esc(g)}</h3>${tags(l)}</div>`).join("\n"),
+    habilidades: [
+      ...Object.entries(d.habilidades).map(([g, l]) => `<div><h3>${esc(g)}</h3><ul class="itens">${l.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`),
+      `<div class="tec"><h3>${esc(tec.titulo)}</h3>${tags(tec.principais)}<details><summary>${esc(tec.verTodas)} (${[tec.principais, ...Object.values(tec.grupos)].flat().length})</summary>${Object.entries(tec.grupos).map(([g, l]) => `<h4>${esc(g)}</h4>${tags(l)}`).join("")}</details></div>`,
+    ].join("\n"),
     listaProjetos: d.projetos.filter((p) => p.destaque).map(cartao).join("\n"),
     servicos: SERVICOS.map((s) => `<a href="${s.pasta}/">${esc(s.menu)}</a>`).join(""),
     maisProjetos: `${esc(r.maisProjetos)} (${outros.length})`,

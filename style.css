@@ -234,6 +234,14 @@ html:not(.js) .palco-controles button { display: none; }
 .habilidades > div:nth-child(4) { border-top-color: var(--link); }
 .habilidades h3 { font-family: var(--titulos); font-size: 1rem; font-weight: 700; margin-bottom: 0.8rem; }
 
+.itens { list-style: none; display: grid; gap: 0.45rem; color: var(--suave); font-size: 0.95rem; line-height: 1.4; }
+.itens li { padding-left: 1.4rem; position: relative; }
+.itens li::before { content: "✓"; position: absolute; left: 0; color: var(--link); font-weight: 800; }
+.tec details { margin-top: 0.6rem; }
+.tec summary { cursor: pointer; width: fit-content; color: var(--link); font-weight: 700; font-size: 0.92rem; padding: 0.5rem 0; }
+.tec h4 { font-size: 0.92rem; margin: 0.9rem 0 0.5rem; }
+.tec:has(details[open]) { grid-column: 1 / -1; }
+
 /* ---------- experiência ---------- */
 .linha-tempo { list-style: none; display: grid; gap: 1.25rem; }
 .linha-tempo li { background: var(--superficie); border: 1px solid var(--borda); border-radius: 24px; padding: 1.5rem; }

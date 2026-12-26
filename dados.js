@@ -40,10 +40,20 @@ const DADOS = {
   ],
 
   habilidades: {
-    "Front-end": ["HTML", "CSS", "JavaScript", "Design responsivo"],
-    "Back-end": ["C#", ".NET", "Blazor", "PHP", "Laravel", "APIs REST"],
-    "Práticas": ["Metodologias ágeis", "Testes de software", "Desenvolvimento mobile"],
-    "Ferramentas": ["Wix Headless", "Wix CMS", "Git", "GitHub", "Windows", "Linux"],
+    "O que eu faço": ["Sites para empresas", "Lojas virtuais", "Cardápio digital", "Agendamento online"],
+    "O que você recebe": ["Site que funciona no celular", "Contato direto pelo WhatsApp", "Visual com a sua marca"],
+    "Como eu trabalho": ["Proposta por escrito", "Link de teste para acompanhar", "Só publico com a sua aprovação"],
+  },
+
+  // "principais" fica sempre à vista; "grupos" abre no botão. Em "já usei", só o que aparece em algum projeto publicado.
+  tecnologias: {
+    titulo: "Tecnologias",
+    principais: ["HTML", "CSS", "JavaScript", "C#", ".NET", "PHP", "Laravel", "Wix"],
+    verTodas: "Ver todas",
+    grupos: {
+      "Já usei em projetos": ["TypeScript", "Node.js", "Fastify", "ASP.NET Core", "Blazor", "EF Core", "PostgreSQL", "SQLite", "WordPress", "WooCommerce", "Rust", "Typst", "SVG", "OpenAPI", "Docker", "Git", "GitHub Actions", "Render"],
+      "Também posso usar no seu projeto": ["React", "Next.js", "Vue", "Astro", "Tailwind CSS", "Bootstrap", "Python", "MySQL", "Supabase", "Firebase", "Shopify", "Vercel"],
+    },
   },
 
   // "destaque: true" aparece primeiro; os outros ficam em "Ver mais projetos". "links" e "aviso" são opcionais.
