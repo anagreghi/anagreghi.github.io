@@ -26,7 +26,13 @@ function gerar(arqDados, arqHtml) {
   const iniciais = d.nome.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
   const tags = (l) => `<ul class="tags">${l.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
   const externo = 'target="_blank" rel="noopener"';
+  // "Nome · tipo de projeto": o nome vira o título do card e o tipo, a linha de baixo (igual ao script.js).
+  const partesTitulo = (t) => { const i = t.indexOf(" · "); return i < 0 ? [t, ""] : [t.slice(0, i), t.slice(i + 3)]; };
+  const ancora = (t) => "p-" + t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  // Demonstrações que rodam dentro do próprio site: as cinco primeiras vão para o palco da abertura.
+  const noPalco = d.projetos.filter((p) => !pendente(p.demo) && !/^https?:/.test(p.demo)).slice(0, 5);
 
+  const tec = d.tecnologias;
   const pessoa = {
     "@type": "Person",
     "@id": b.endereco + "#pessoa",
@@ -36,7 +42,7 @@ function gerar(arqDados, arqHtml) {
     url: b.endereco,
     address: { "@type": "PostalAddress", addressLocality: b.cidade, addressRegion: b.estado, addressCountry: "BR" },
     alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade Tecnológica Federal do Paraná (UTFPR)" },
-    knowsAbout: Object.values(d.habilidades).slice(0, 2).flat(),
+    knowsAbout: [Object.values(d.habilidades)[0], d.tecnologias.principais].flat(),
     sameAs: [d.contato.github, d.contato.linkedin].filter((v) => !pendente(v)),
   };
   const ld = {
@@ -53,10 +59,13 @@ function gerar(arqDados, arqHtml) {
   const zap = (texto) => `https://wa.me/55${fone}?text=${encodeURIComponent(texto)}`;
   const cartao = (p) => {
     const pedir = fone && p.modelo ? `<a class="btn btn-card" href="${esc(zap(d.mensagens.modelo.replace("{modelo}", p.modelo)))}" ${externo} aria-label="${esc(`${r.queroUm}: ${p.titulo}`)}">${esc(r.queroUm)}</a>` : "";
+    const [nome, tipo] = partesTitulo(p.titulo);
     const link = (texto, url) => !pendente(url) && `<a href="${esc(url)}" ${externo}>${esc(texto)}</a>`;
-    const links = [link(r.verOnline, p.demo), link(r.codigo, p.codigo), ...(p.links || []).map((l) => link(l.texto, l.url))].filter(Boolean).join("");
-    const img = p.imagem ? `<img class="card-img" src="${esc(p.imagem)}" alt="${esc(p.titulo)}" loading="lazy">` : `<div class="card-img">&lt;/&gt;</div>`;
-    return `<article class="card revelar">${img}<div class="card-corpo"><h3>${esc(p.titulo)}</h3><p>${esc(p.descricao)}</p>${tags(p.tecnologias)}${links && `<div class="card-links">${links}</div>`}${pedir}${p.aviso ? `<small class="card-aviso">${esc(p.aviso)}</small>` : ""}</div></article>`;
+    // nos destaques, só a demonstração: código e API ficam nos demais cards
+    const extras = p.destaque ? [] : [link(r.codigo, p.codigo), ...(p.links || []).map((l) => link(l.texto, l.url))];
+    const links = [link(r.verOnline, p.demo), ...extras].filter(Boolean).join("");
+    const img = p.imagem ? `<img class="card-img" src="${esc(p.imagem)}" alt="" loading="lazy">` : `<div class="card-img sem-img" aria-hidden="true">${esc(nome)}</div>`;
+    return `<article class="card" id="${ancora(p.titulo)}">${img}<div class="card-corpo"><h3>${esc(nome)}</h3>${tipo && `<p class="card-tipo">${esc(tipo)}</p>`}<p class="card-texto">${esc(p.descricao)}</p>${tags(p.tecnologias.slice(0, 3))}${links && `<div class="card-links">${links}</div>`}${pedir}${p.aviso ? `<small class="card-aviso">${esc(p.aviso)}</small>` : ""}</div></article>`;
   };
   const outros = d.projetos.filter((p) => !p.destaque);
   const partes = {
@@ -76,12 +85,19 @@ function gerar(arqDados, arqHtml) {
   `,
     logo: `${iniciais}<span>.</span>`,
     nome: esc(d.nome),
+    cargo: esc(d.oferta),
     chamada: esc(d.chamada),
+    palcoAbas: noPalco.map((p, i) => `<a href="${esc(p.demo)}" data-img="${esc(p.imagem || "")}"${i ? "" : ' aria-current="true"'}>${esc(partesTitulo(p.titulo)[0])}</a>`).join(""),
+    palcoPoster: noPalco[0] && noPalco[0].imagem ? `<img src="${esc(noPalco[0].imagem)}" alt="">` : "",
+    palcoLink: noPalco[0] ? esc(noPalco[0].demo) : "#projetos",
     zapTopo: fone ? `<a class="btn" href="${esc(zap(d.mensagens.geral))}" ${externo}>${d.idioma === "en" ? "Message me on WhatsApp" : "Falar no WhatsApp"}</a>` : "",
     resumo: esc(d.resumo),
     avatar: d.foto ? `<img src="${esc(d.foto)}" alt="${esc(r.fotoDe)} ${esc(d.nome)}">` : iniciais,
     sobreTexto: d.sobre.map((t) => `<p>${esc(t)}</p>`).join("\n"),
-    habilidades: Object.entries(d.habilidades).map(([g, l]) => `<div><h3>${esc(g)}</h3>${tags(l)}</div>`).join("\n"),
+    habilidades: [
+      ...Object.entries(d.habilidades).map(([g, l]) => `<div><h3>${esc(g)}</h3><ul class="itens">${l.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`),
+      `<div class="tec"><h3>${esc(tec.titulo)}</h3>${tags(tec.principais)}<details><summary>${esc(tec.verTodas)} (${[tec.principais, ...Object.values(tec.grupos)].flat().length})</summary>${Object.entries(tec.grupos).map(([g, l]) => `<h4>${esc(g)}</h4>${tags(l)}`).join("")}</details></div>`,
+    ].join("\n"),
     listaProjetos: d.projetos.filter((p) => p.destaque).map(cartao).join("\n"),
     servicos: PUBLICOS.map((s) => `<a href="${s.pasta}/">${esc(s.menu)}</a>`).join(""),
     maisProjetos: `${esc(r.maisProjetos)} (${outros.length})`,
@@ -140,6 +156,9 @@ function gerarServico(s, d) {
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Unbounded:wght@500..800&display=swap">
   <link rel="stylesheet" href="../style.css">
   <script>
     (function () {

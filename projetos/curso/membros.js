@@ -184,7 +184,7 @@ const VIEWS = {
           <p class="dica" id="aulas-feitas">${feitas} de ${CURSO.aulasPrincipais.length} aulas · ${lib ? 'módulo bônus liberado' : 'bônus libera em 50%'}</p>
         </section>
         <section class="cartao continuar" aria-labelledby="h-cont">
-          ${nx ? `<small>${p.concluidas.length ? 'Continuar de onde parou' : 'Comece por aqui'}</small><h2 id="h-cont">${esc(nx.titulo)}</h2><small>${esc(nx.modulo.titulo)} · ${nx.dur}</small><a class="btn" id="continuar" href="#/aula/${nx.id}">${p.concluidas.length ? 'Continuar aula' : 'Assistir primeira aula'}</a>`
+          ${nx ? `<small>${p.concluidas.length ? 'Continuar de onde parou' : 'Comece por aqui'}</small><h2 id="h-cont">${esc(nx.titulo)}</h2><small>${esc(nx.modulo.titulo)} · ${nx.dur}</small><a class="btn" id="continuar" href="#/aula/${nx.id}">${p.concluidas.length ? 'Continuar aula' : 'Assistir à primeira aula'}</a>`
                : `<small>Tudo concluído</small><h2 id="h-cont">Você terminou a Trilha!</h2><a class="btn" id="continuar" href="#/certificado">Ver certificado</a>`}
         </section>
       </div>
@@ -310,7 +310,7 @@ const VIEWS = {
       e.preventDefault();
       const resp = qs.map((_, i) => { const r = app.querySelector(`[name=q${i}]:checked`); return r ? Number(r.value) : null; });
       const falta = resp.findIndex((r) => r === null);
-      if (falta >= 0) { $('quiz-erro').textContent = `Responda a pergunta ${falta + 1} antes de enviar.`; app.querySelector(`[name=q${falta}]`).focus(); return; }
+      if (falta >= 0) { $('quiz-erro').textContent = `Responda à pergunta ${falta + 1} antes de enviar.`; app.querySelector(`[name=q${falta}]`).focus(); return; }
       $('quiz-erro').textContent = '';
       const acertos = resp.filter((r, i) => r === qs[i].c).length, nota = Math.round((acertos / qs.length) * 100) / 10;
       const pp = prog(), ant = pp.quiz[mid];
@@ -353,7 +353,7 @@ const VIEWS = {
             <div class="campo"><label for="pf-nome">Nome (aparece no certificado)</label><input type="text" id="pf-nome" autocomplete="name" value="${esc(a.nome)}" aria-describedby="pf-nome-e"><span class="erro" id="pf-nome-e"></span></div>
             <dl class="dl"><dt>E-mail</dt><dd>${esc(a.email)}</dd><dt>Aluna(o) desde</dt><dd>${T.dataFmt.format(new Date(a.criado))}</dd>
             ${ped ? `<dt>Pedido</dt><dd>${esc(ped.id)} · ${brl(ped.valor)} · ${ped.metodo === 'pix' ? 'Pix' : ped.parcelas + '× cartão'}</dd>` : ''}
-            <dt>Progresso</dt><dd>${pct(p)}% · ${Object.keys(p.quiz).length} quiz feitos</dd></dl>
+            <dt>Progresso</dt><dd>${pct(p)}% · quizzes feitos: ${Object.keys(p.quiz).length}</dd></dl>
             <button class="btn" type="submit">Salvar nome</button>
             <p class="ok" id="pf-msg" aria-live="polite"></p>
           </form>
