@@ -23,9 +23,9 @@
   $('#fechar-carrinho').addEventListener('click', () => $('#carrinho').close());
   $('#carrinho').addEventListener('click', (e) => { if (e.target.id === 'carrinho') e.target.close(); });
   $('#restaurar').addEventListener('click', async () => {
-    if (!(await G.confirmar('Restaurar dados do demo?', 'Contas criadas, pedidos, carrinhos e assinaturas voltam ao estado inicial. Você sai da conta.', 'Restaurar', true))) return;
+    if (!(await G.confirmar('Restaurar dados da demonstração?', 'Contas criadas, pedidos, carrinhos e assinaturas voltam ao estado inicial. Você sai da conta.', 'Restaurar', true))) return;
     await G.restaurar();
-    G.avisar('Dados do demo restaurados.');
+    G.avisar('Dados da demonstração restaurados.');
     G.ir('/');
   });
   window.addEventListener('hashchange', G.render);

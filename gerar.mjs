@@ -7,6 +7,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 // Partes que a página pode não ter (por exemplo, a seção de experiência foi tirada).
 const OPCIONAIS = ["listaExperiencia", "servicos"];
 const SERVICOS = new Function(readFileSync("servicos.js", "utf8") + "\nreturn SERVICOS;")();
+// Páginas de público feitas à mão, com visual próprio: entram só nos links e no sitemap.
+const PUBLICOS = [...SERVICOS, { pasta: "psicologos", menu: "Psicólogo" }];
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const RAIZ = "https://greghiapm.github.io/";
 const IDIOMAS = [
@@ -30,6 +32,7 @@ function gerar(arqDados, arqHtml) {
   // Demonstrações que rodam dentro do próprio site: as cinco primeiras vão para o palco da abertura.
   const noPalco = d.projetos.filter((p) => !pendente(p.demo) && !/^https?:/.test(p.demo)).slice(0, 5);
 
+  const tec = d.tecnologias;
   const pessoa = {
     "@type": "Person",
     "@id": b.endereco + "#pessoa",
@@ -39,7 +42,7 @@ function gerar(arqDados, arqHtml) {
     url: b.endereco,
     address: { "@type": "PostalAddress", addressLocality: b.cidade, addressRegion: b.estado, addressCountry: "BR" },
     alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade Tecnológica Federal do Paraná (UTFPR)" },
-    knowsAbout: Object.values(d.habilidades).slice(0, 2).flat(),
+    knowsAbout: [Object.values(d.habilidades)[0], d.tecnologias.principais].flat(),
     sameAs: [d.contato.github, d.contato.linkedin].filter((v) => !pendente(v)),
   };
   const ld = {
@@ -91,9 +94,12 @@ function gerar(arqDados, arqHtml) {
     resumo: esc(d.resumo),
     avatar: d.foto ? `<img src="${esc(d.foto)}" alt="${esc(r.fotoDe)} ${esc(d.nome)}">` : iniciais,
     sobreTexto: d.sobre.map((t) => `<p>${esc(t)}</p>`).join("\n"),
-    habilidades: Object.entries(d.habilidades).map(([g, l]) => `<div><h3>${esc(g)}</h3>${tags(l)}</div>`).join("\n"),
+    habilidades: [
+      ...Object.entries(d.habilidades).map(([g, l]) => `<div><h3>${esc(g)}</h3><ul class="itens">${l.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`),
+      `<div class="tec"><h3>${esc(tec.titulo)}</h3>${tags(tec.principais)}<details><summary>${esc(tec.verTodas)} (${[tec.principais, ...Object.values(tec.grupos)].flat().length})</summary>${Object.entries(tec.grupos).map(([g, l]) => `<h4>${esc(g)}</h4>${tags(l)}`).join("")}</details></div>`,
+    ].join("\n"),
     listaProjetos: d.projetos.filter((p) => p.destaque).map(cartao).join("\n"),
-    servicos: SERVICOS.map((s) => `<a href="${s.pasta}/">${esc(s.menu)}</a>`).join(""),
+    servicos: PUBLICOS.map((s) => `<a href="${s.pasta}/">${esc(s.menu)}</a>`).join(""),
     maisProjetos: `${esc(r.maisProjetos)} (${outros.length})`,
     listaOutros: outros.map(cartao).join("\n"),
     listaExperiencia: d.experiencia.map((x) => `<li class="revelar"><span class="periodo">${esc(x.periodo)}</span><h3>${esc(x.cargo)}${x.empresa ? ` <span class="empresa">· ${esc(x.empresa)}</span>` : ""}</h3><p>${esc(x.descricao)}</p></li>`).join("\n"),
@@ -216,7 +222,7 @@ function gerarServico(s, d) {
       <h2 class="titulo">Quer um assim para o seu negócio?</h2>
       <p>${esc(d.nome)}, engenheira de software formada pela UTFPR. Atendimento remoto, a partir de Piraju (SP).</p>
       <div class="acoes centro"><a class="btn" href="${zap}" ${externo}>Pedir orçamento no WhatsApp</a></div>
-      <p class="sv-outros">Veja também: ${SERVICOS.filter((o) => o !== s).map((o) => `<a href="../${o.pasta}/">${esc(o.menu)}</a>`).join("")}<a href="../#projetos">Outros modelos</a></p>
+      <p class="sv-outros">Veja também: ${PUBLICOS.filter((o) => o !== s).map((o) => `<a href="../${o.pasta}/">${esc(o.menu)}</a>`).join("")}<a href="../#projetos">Outros modelos</a></p>
     </section>
   </main>
   <footer class="rodape"><p>© ${new Date().getFullYear()} ${esc(d.nome)}</p></footer>
@@ -228,7 +234,7 @@ function gerarServico(s, d) {
 const gerados = IDIOMAS.map((i) => gerar(i.dados, i.html));
 SERVICOS.forEach((s) => gerarServico(s, gerados[0]));
 const hoje = new Date().toISOString().slice(0, 10);
-const paginas = [...IDIOMAS.map((i) => i.pasta), ...SERVICOS.map((s) => `${s.pasta}/`)];
+const paginas = [...IDIOMAS.map((i) => i.pasta), ...PUBLICOS.map((s) => `${s.pasta}/`)];
 writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paginas.map((p) => `  <url><loc>${RAIZ}${p}</loc><lastmod>${hoje}</lastmod></url>`).join("\n")}

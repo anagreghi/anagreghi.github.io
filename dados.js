@@ -34,22 +34,26 @@ const DADOS = {
   curriculo: "", // opcional: "assets/curriculo.pdf"
 
   sobre: [
-    "Sou desenvolvedora full stack, formada em Engenharia de Software pela UTFPR (2023). " +
-      "Gosto de trabalhar nas duas pontas do sistema: desenhar APIs bem estruturadas e " +
-      "construir interfaces responsivas, claras e fáceis de usar.",
-    "Como desenvolvedora full stack, projetei e implementei APIs de integração entre front-end e " +
-      "back-end e desenvolvi interfaces com C#, HTML, CSS e JavaScript. Também tenho experiência com " +
-      "desenvolvimento mobile, metodologias ágeis e testes de software, em ambientes Windows e Linux.",
-    "No TCC, desenvolvi uma aplicação web para a UTFPR em PHP com Laravel, explorando Realidade " +
-      "Virtual e Inteligência Artificial. Na graduação, participei da liderança de diretórios " +
-      "estudantis, o que fortaleceu minha organização e comunicação em equipe.",
+    "Eu faço sites, lojas virtuais e sistemas para quem cuida do próprio negócio e não quer depender de termos técnicos para ter um bom site.",
+    "Você me conta pelo WhatsApp como atende hoje. Eu mando uma proposta por escrito, com o que está incluído, o prazo e o valor. Depois, você acompanha tudo em um link de teste, pede os ajustes, e o site só vai ao ar com a sua aprovação.",
+    "Você fala direto comigo do começo ao fim. Sou formada em Engenharia de Software pela UTFPR (2023) e cuido tanto da parte que o seu cliente vê quanto da que funciona por trás, como pedidos, agendamentos e painéis.",
   ],
 
   habilidades: {
-    "Front-end": ["HTML", "CSS", "JavaScript", "Design responsivo"],
-    "Back-end": ["C#", ".NET", "Blazor", "PHP", "Laravel", "APIs REST"],
-    "Práticas": ["Metodologias ágeis", "Testes de software", "Desenvolvimento mobile"],
-    "Ferramentas": ["Wix Headless", "Wix CMS", "Git", "GitHub", "Windows", "Linux"],
+    "O que eu faço": ["Sites para empresas", "Lojas virtuais", "Cardápio digital", "Agendamento online"],
+    "O que você recebe": ["Site que funciona no celular", "Contato direto pelo WhatsApp", "Visual com a sua marca"],
+    "Como eu trabalho": ["Proposta por escrito", "Link de teste para acompanhar", "Só publico com a sua aprovação"],
+  },
+
+  // "principais" fica sempre à vista; "grupos" abre no botão. Em "já usei", só o que aparece em algum projeto publicado.
+  tecnologias: {
+    titulo: "Tecnologias",
+    principais: ["HTML", "CSS", "JavaScript", "C#", ".NET", "PHP", "Laravel", "Wix"],
+    verTodas: "Ver todas",
+    grupos: {
+      "Já usei em projetos": ["TypeScript", "Node.js", "Fastify", "ASP.NET Core", "Blazor", "EF Core", "PostgreSQL", "SQLite", "WordPress", "WooCommerce", "Rust", "Typst", "SVG", "OpenAPI", "Docker", "Git", "GitHub Actions", "Render"],
+      "Também posso usar no seu projeto": ["React", "Next.js", "Vue", "Astro", "Tailwind CSS", "Bootstrap", "Python", "MySQL", "Supabase", "Firebase", "Shopify", "Vercel"],
+    },
   },
 
   // "destaque: true" aparece primeiro; os outros ficam em "Ver mais projetos". "links" e "aviso" são opcionais.
@@ -120,7 +124,7 @@ const DADOS = {
       titulo: "Telhado Claro · Landing page de energia solar",
       modelo: "página de captação de clientes",
       descricao:
-        "O visitante faz a conta com os próprios números e já deixa o contato. Você recebe um pedido com as informações que precisa para responder. Empresa de energia solar fictícia.",
+        "O visitante faz a conta com os próprios números e já deixa o contato. Você recebe um pedido com as informações de que precisa para responder. Empresa de energia solar fictícia.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "projetos/energia-solar/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",

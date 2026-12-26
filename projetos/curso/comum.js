@@ -44,7 +44,7 @@ const CURSO = {
   ],
   quiz: {
     m1: [
-      { p: 'Qual papel é o mais indicado para começar em aquarela?', o: ['Sulfite comum', 'Papel próprio para aquarela, 300 g/m²', 'Papel cartão brilhante'], c: 1 },
+      { p: 'Qual papel é o mais indicado para começar em aquarela?', o: ['Sulfite comum', 'Papel próprio para aquarela, 300 g/m²', 'Papel-cartão brilhante'], c: 1 },
       { p: 'Para que serve a segunda vasilha de água?', o: ['Para deixar a tinta mais forte', 'Para enxaguar o pincel e ter água limpa para diluir', 'Não serve para nada'], c: 1 },
       { p: 'Ao fazer pinceladas básicas, o que define a espessura do traço?', o: ['A pressão sobre o pincel', 'A cor da tinta', 'O tamanho da mesa'], c: 0 },
     ],
@@ -198,7 +198,7 @@ function guiaMateriais(nome) {
     '• Se puder, uma folha de 100% algodão para os projetos finais.',
     { t: '2. Tintas', b: 1, s: 13 },
     '• Estojo escolar de pastilhas serve para começar; o importante é praticar.',
-    '• Paleta mínima: amarelo limão, magenta, azul ciano, terra de siena queimada.',
+    '• Paleta mínima: amarelo-limão, magenta, azul-ciano, terra de siena queimada.',
     { t: '3. Pincéis', b: 1, s: 13 },
     '• Redondo nº 8 sintético (faz quase tudo) e redondo nº 2 para detalhes.',
     '• Um pincel chato de 2 cm para lavagens grandes.',

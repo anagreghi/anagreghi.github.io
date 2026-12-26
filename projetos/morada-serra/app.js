@@ -170,7 +170,7 @@
     const [caminho, qs = ''] = h.split('?');
     const partes = caminho.split('/').filter(Boolean);
     if (!partes.length) return { nome: 'busca', qs };
-    if (partes[0] === 'imovel' && partes[1]) return { nome: 'imovel', id: decodeURIComponent(partes[1]) };
+    if (partes[0] === 'imovel' && partes[1]) { let id = partes[1]; try { id = decodeURIComponent(id); } catch (e) { /* endereço cortado: cai em "não disponível" */ } return { nome: 'imovel', id }; }
     if (['favoritos', 'comparar', 'visitas', 'alertas', 'anuncie', 'corretor'].includes(partes[0])) return { nome: partes[0] };
     return { nome: 'busca', qs: '' };
   }
@@ -543,7 +543,7 @@
   function visitaHTML(im) {
     return `<section class="cartao" aria-labelledby="h-vis"><h2 id="h-vis">Agendar visita</h2>
       <form id="visForm" class="form" novalidate>
-        <p class="nota" id="vis-dica">Segunda a sexta, 9h às 18h · sábados só pela manhã.</p>
+        <p class="nota" id="vis-dica">Segunda a sexta, das 9h às 18h · sábados, só pela manhã.</p>
         <div><p class="sr" id="vis-dias-l">Escolha o dia</p><div class="dias" id="vis-dias" role="group" aria-labelledby="vis-dias-l"></div></div>
         <div><p id="vis-horas-l"><strong>Horário</strong></p><div class="slots" id="vis-horas" role="group" aria-labelledby="vis-horas-l"><p class="nota">Escolha um dia para ver os horários.</p></div></div>
         <label for="vis-nome">Seu nome<input id="vis-nome" type="text" autocomplete="name" required minlength="3" maxlength="60"></label>

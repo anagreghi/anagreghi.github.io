@@ -49,10 +49,20 @@ function montar(d) {
     $("habilidades").append(
       el("div", {}, [
         el("h3", { textContent: grupo }),
-        el("ul", { className: "tags" }, itens.map((i) => el("li", { textContent: i }))),
+        el("ul", { className: "itens" }, itens.map((i) => el("li", { textContent: i }))),
       ])
     );
   }
+  const t = d.tecnologias, etiquetas = (l) => el("ul", { className: "tags" }, l.map((i) => el("li", { textContent: i })));
+  const total = [t.principais, ...Object.values(t.grupos)].flat().length;
+  $("habilidades").append(el("div", { className: "tec" }, [
+    el("h3", { textContent: t.titulo }),
+    etiquetas(t.principais),
+    el("details", {}, [
+      el("summary", { textContent: `${t.verTodas} (${total})` }),
+      ...Object.entries(t.grupos).flatMap(([g, l]) => [el("h4", { textContent: g }), etiquetas(l)]),
+    ]),
+  ]));
 
   // palco: as cinco primeiras demonstrações que rodam dentro do próprio site
   const noPalco = d.projetos.filter((p) => !pendente(p.demo) && !/^https?:/.test(p.demo)).slice(0, 5);

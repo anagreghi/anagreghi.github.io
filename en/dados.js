@@ -32,22 +32,26 @@ const DADOS = {
   curriculo: "",
 
   sobre: [
-    "I am a full stack developer with a Bachelor's degree in Software Engineering from UTFPR (2023). " +
-      "I enjoy working on both ends of a system: designing well-structured APIs and building " +
-      "responsive interfaces that are clear and easy to use.",
-    "As a full stack developer, I designed and implemented APIs connecting front end and back end, and " +
-      "built interfaces with C#, HTML, CSS and JavaScript. I also have experience with mobile development, " +
-      "agile methodologies and software testing, on both Windows and Linux.",
-    "For my final-year project, I built a web application for UTFPR in PHP with Laravel, exploring Virtual " +
-      "Reality and Artificial Intelligence. During my degree, I was part of the leadership of student " +
-      "associations, which strengthened my organization and teamwork skills.",
+    "I build websites, online stores and web systems for people who run their own business and want a good website without the technical jargon.",
+    "You tell me how your business works today. I send a written proposal with what is included, the timeline and the price. Then you follow the progress on a test link and ask for changes, and the site only goes live once you approve it.",
+    "You talk directly to me from start to finish. I have a degree in Software Engineering from UTFPR, Brazil (2023), and I take care of both what your customers see and what runs behind it, such as orders, bookings and dashboards.",
   ],
 
   habilidades: {
-    "Front end": ["HTML", "CSS", "JavaScript", "Responsive design"],
-    "Back end": ["C#", ".NET", "Blazor", "PHP", "Laravel", "REST APIs"],
-    "Practices": ["Agile methodologies", "Software testing", "Mobile development"],
-    "Tools": ["Wix Headless", "Wix CMS", "Git", "GitHub", "Windows", "Linux"],
+    "What I build": ["Business websites", "Online stores", "Digital menus", "Online booking"],
+    "What you get": ["A site that works on phones", "Direct contact via WhatsApp", "A look that fits your brand"],
+    "How I work": ["Written proposal", "Test link to follow along", "Live only once you approve"],
+  },
+
+  // "principais" fica sempre à vista; "grupos" abre no botão. Em "já usei", só o que aparece em algum projeto publicado.
+  tecnologias: {
+    titulo: "Technologies",
+    principais: ["HTML", "CSS", "JavaScript", "C#", ".NET", "PHP", "Laravel", "Wix"],
+    verTodas: "See all",
+    grupos: {
+      "Used in my projects": ["TypeScript", "Node.js", "Fastify", "ASP.NET Core", "Blazor", "EF Core", "PostgreSQL", "SQLite", "WordPress", "WooCommerce", "Rust", "Typst", "SVG", "OpenAPI", "Docker", "Git", "GitHub Actions", "Render"],
+      "Also available for your project": ["React", "Next.js", "Vue", "Astro", "Tailwind CSS", "Bootstrap", "Python", "MySQL", "Supabase", "Firebase", "Shopify", "Vercel"],
+    },
   },
 
   // The project demos themselves are in Portuguese.
@@ -90,7 +94,7 @@ const DADOS = {
       titulo: "Acolher · Clinic with online booking",
       modelo: "clinic website with booking",
       descricao:
-        "Patients book on their own and two never land on the same slot. The team sees the schedule in a dashboard with a login per professional. Fictional clinic.",
+        "Patients book on their own and two never land on the same slot. The team sees the schedule in a dashboard with a separate login for each professional. Fictional clinic.",
       tecnologias: ["C#", ".NET 10", "Blazor WebAssembly", "ASP.NET Core", "EF Core", "xUnit", "Docker"],
       demo: "https://greghiapm.github.io/clinic-site/",
       codigo: "https://github.com/greghiapm/clinic-site",
@@ -117,7 +121,7 @@ const DADOS = {
       titulo: "Telhado Claro · Solar energy landing page",
       modelo: "lead generation page",
       descricao:
-        "Visitors run the numbers with their own bill and leave their contact. You receive a request with the details you need to reply. Fictional solar company.",
+        "Visitors run the numbers with their own bill and leave their contact details. You receive a request with the details you need to reply. Fictional solar company.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG"],
       demo: "../projetos/energia-solar/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/energia-solar",
@@ -137,7 +141,7 @@ const DADOS = {
       titulo: "Pousada Remanso · Room rates and booking requests",
       modelo: "inn website with booking requests",
       descricao:
-        "Guests see the free dates, know what they will pay and send a ready-made booking request on WhatsApp. Fictional inn, in Portuguese.",
+        "Guests see the available dates, know what they will pay and send a ready-made booking request on WhatsApp. Fictional inn, in Portuguese.",
       tecnologias: ["HTML", "CSS", "JavaScript", "SVG", "Content Security Policy"],
       demo: "../projetos/pousada/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/pousada",
@@ -284,14 +288,14 @@ const DADOS = {
       titulo: "Lá 440 · Piano tuner booking",
       modelo: "website with booking",
       descricao:
-        "Clients pick a free day and time and see the price including travel to their home. Fictional piano tuner.",
+        "Clients pick an available day and time and see the price including travel to their home. Fictional piano tuner.",
       tecnologias: ["HTML", "CSS", "JavaScript", "Web Audio API"],
       demo: "../projetos/piano/index.html",
       codigo: "https://github.com/greghiapm/greghiapm.github.io/tree/main/projetos/piano",
       imagem: "../assets/piano.jpg",
     },
     {
-      titulo: "Micélio · Growing magazine",
+      titulo: "Micélio · Mushroom growing magazine",
       modelo: "blog or online magazine",
       descricao:
         "Organize your articles so readers can find a topic, save it for later and come back. Fictional magazine.",
